@@ -1,0 +1,24 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and build output
+**/node_modules/
+client/dist/
+client/android/.gradle/
+client/android/local.properties
+client/android/**/build/
+client/.android-toolchain/
+
+# Private uploads and local logs
+server/uploads/
+.runlogs/
+*.log
+allow-wish-local-network.ps1
+
+# Large local wallpaper archive (wallpaper assets in client/public remain tracked)
+/wallpaper-pack.zip

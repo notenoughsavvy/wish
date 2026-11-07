@@ -1,0 +1,2956 @@
+{
+  "themes": {
+    "ninja": [
+      {
+        "id": "local-ninja-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/ninja/01.jpg",
+        "thumbnail": "/wallpapers/ninja/01.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/ninja/02.jpg",
+        "thumbnail": "/wallpapers/ninja/02.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/ninja/03.jpg",
+        "thumbnail": "/wallpapers/ninja/03.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/ninja/04.jpg",
+        "thumbnail": "/wallpapers/ninja/04.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/ninja/05.jpg",
+        "thumbnail": "/wallpapers/ninja/05.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/ninja/06.jpg",
+        "thumbnail": "/wallpapers/ninja/06.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/ninja/07.jpg",
+        "thumbnail": "/wallpapers/ninja/07.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/ninja/08.jpg",
+        "thumbnail": "/wallpapers/ninja/08.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/ninja/09.jpg",
+        "thumbnail": "/wallpapers/ninja/09.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      },
+      {
+        "id": "local-ninja-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/ninja/10.jpg",
+        "thumbnail": "/wallpapers/ninja/10.jpg",
+        "source": "https://wallhaven.cc/search?q=ninja%20wallpaper"
+      }
+    ],
+    "rain": [
+      {
+        "id": "local-rain-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/rain/01.jpg",
+        "thumbnail": "/wallpapers/rain/01.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/rain/02.jpg",
+        "thumbnail": "/wallpapers/rain/02.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/rain/03.jpg",
+        "thumbnail": "/wallpapers/rain/03.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/rain/04.jpg",
+        "thumbnail": "/wallpapers/rain/04.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/rain/05.jpg",
+        "thumbnail": "/wallpapers/rain/05.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/rain/06.jpg",
+        "thumbnail": "/wallpapers/rain/06.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/rain/07.jpg",
+        "thumbnail": "/wallpapers/rain/07.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/rain/08.jpg",
+        "thumbnail": "/wallpapers/rain/08.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/rain/09.jpg",
+        "thumbnail": "/wallpapers/rain/09.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      },
+      {
+        "id": "local-rain-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/rain/10.jpg",
+        "thumbnail": "/wallpapers/rain/10.jpg",
+        "source": "https://wallhaven.cc/search?q=rain%20wallpaper"
+      }
+    ],
+    "galaxy": [
+      {
+        "id": "local-galaxy-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/galaxy/01.jpg",
+        "thumbnail": "/wallpapers/galaxy/01.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/galaxy/02.jpg",
+        "thumbnail": "/wallpapers/galaxy/02.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/galaxy/03.jpg",
+        "thumbnail": "/wallpapers/galaxy/03.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/galaxy/04.jpg",
+        "thumbnail": "/wallpapers/galaxy/04.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/galaxy/05.jpg",
+        "thumbnail": "/wallpapers/galaxy/05.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/galaxy/06.jpg",
+        "thumbnail": "/wallpapers/galaxy/06.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/galaxy/07.jpg",
+        "thumbnail": "/wallpapers/galaxy/07.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/galaxy/08.jpg",
+        "thumbnail": "/wallpapers/galaxy/08.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/galaxy/09.jpg",
+        "thumbnail": "/wallpapers/galaxy/09.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      },
+      {
+        "id": "local-galaxy-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/galaxy/10.jpg",
+        "thumbnail": "/wallpapers/galaxy/10.jpg",
+        "source": "https://wallhaven.cc/search?q=space%20galaxy%20wallpaper"
+      }
+    ],
+    "sakura": [
+      {
+        "id": "local-sakura-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/sakura/01.jpg",
+        "thumbnail": "/wallpapers/sakura/01.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/sakura/02.jpg",
+        "thumbnail": "/wallpapers/sakura/02.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/sakura/03.jpg",
+        "thumbnail": "/wallpapers/sakura/03.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/sakura/04.jpg",
+        "thumbnail": "/wallpapers/sakura/04.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/sakura/05.jpg",
+        "thumbnail": "/wallpapers/sakura/05.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/sakura/06.jpg",
+        "thumbnail": "/wallpapers/sakura/06.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/sakura/07.jpg",
+        "thumbnail": "/wallpapers/sakura/07.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/sakura/08.jpg",
+        "thumbnail": "/wallpapers/sakura/08.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/sakura/09.jpg",
+        "thumbnail": "/wallpapers/sakura/09.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      },
+      {
+        "id": "local-sakura-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/sakura/10.jpg",
+        "thumbnail": "/wallpapers/sakura/10.jpg",
+        "source": "https://wallhaven.cc/search?q=sakura%20wallpaper"
+      }
+    ],
+    "ocean": [
+      {
+        "id": "local-ocean-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/ocean/01.jpg",
+        "thumbnail": "/wallpapers/ocean/01.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/ocean/02.jpg",
+        "thumbnail": "/wallpapers/ocean/02.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/ocean/03.jpg",
+        "thumbnail": "/wallpapers/ocean/03.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/ocean/04.jpg",
+        "thumbnail": "/wallpapers/ocean/04.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/ocean/05.jpg",
+        "thumbnail": "/wallpapers/ocean/05.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/ocean/06.jpg",
+        "thumbnail": "/wallpapers/ocean/06.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/ocean/07.jpg",
+        "thumbnail": "/wallpapers/ocean/07.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/ocean/08.jpg",
+        "thumbnail": "/wallpapers/ocean/08.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/ocean/09.jpg",
+        "thumbnail": "/wallpapers/ocean/09.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      },
+      {
+        "id": "local-ocean-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/ocean/10.jpg",
+        "thumbnail": "/wallpapers/ocean/10.jpg",
+        "source": "https://wallhaven.cc/search?q=ocean%20wallpaper"
+      }
+    ],
+    "aurora": [
+      {
+        "id": "local-aurora-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/aurora/01.jpg",
+        "thumbnail": "/wallpapers/aurora/01.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/aurora/02.jpg",
+        "thumbnail": "/wallpapers/aurora/02.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/aurora/03.jpg",
+        "thumbnail": "/wallpapers/aurora/03.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/aurora/04.jpg",
+        "thumbnail": "/wallpapers/aurora/04.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/aurora/05.jpg",
+        "thumbnail": "/wallpapers/aurora/05.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/aurora/06.jpg",
+        "thumbnail": "/wallpapers/aurora/06.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/aurora/07.jpg",
+        "thumbnail": "/wallpapers/aurora/07.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/aurora/08.jpg",
+        "thumbnail": "/wallpapers/aurora/08.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/aurora/09.jpg",
+        "thumbnail": "/wallpapers/aurora/09.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      },
+      {
+        "id": "local-aurora-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/aurora/10.jpg",
+        "thumbnail": "/wallpapers/aurora/10.jpg",
+        "source": "https://wallhaven.cc/search?q=aurora%20wallpaper"
+      }
+    ],
+    "clouds": [
+      {
+        "id": "local-clouds-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/clouds/01.jpg",
+        "thumbnail": "/wallpapers/clouds/01.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/clouds/02.jpg",
+        "thumbnail": "/wallpapers/clouds/02.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/clouds/03.jpg",
+        "thumbnail": "/wallpapers/clouds/03.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/clouds/04.jpg",
+        "thumbnail": "/wallpapers/clouds/04.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/clouds/05.jpg",
+        "thumbnail": "/wallpapers/clouds/05.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/clouds/06.jpg",
+        "thumbnail": "/wallpapers/clouds/06.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/clouds/07.jpg",
+        "thumbnail": "/wallpapers/clouds/07.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/clouds/08.jpg",
+        "thumbnail": "/wallpapers/clouds/08.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/clouds/09.jpg",
+        "thumbnail": "/wallpapers/clouds/09.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      },
+      {
+        "id": "local-clouds-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/clouds/10.jpg",
+        "thumbnail": "/wallpapers/clouds/10.jpg",
+        "source": "https://wallhaven.cc/search?q=clouds%20wallpaper"
+      }
+    ],
+    "mountains": [
+      {
+        "id": "local-mountains-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/mountains/01.jpg",
+        "thumbnail": "/wallpapers/mountains/01.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/mountains/02.jpg",
+        "thumbnail": "/wallpapers/mountains/02.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/mountains/03.jpg",
+        "thumbnail": "/wallpapers/mountains/03.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/mountains/04.jpg",
+        "thumbnail": "/wallpapers/mountains/04.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/mountains/05.jpg",
+        "thumbnail": "/wallpapers/mountains/05.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/mountains/06.jpg",
+        "thumbnail": "/wallpapers/mountains/06.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/mountains/07.jpg",
+        "thumbnail": "/wallpapers/mountains/07.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/mountains/08.jpg",
+        "thumbnail": "/wallpapers/mountains/08.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/mountains/09.jpg",
+        "thumbnail": "/wallpapers/mountains/09.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      },
+      {
+        "id": "local-mountains-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/mountains/10.jpg",
+        "thumbnail": "/wallpapers/mountains/10.jpg",
+        "source": "https://wallhaven.cc/search?q=mountains%20wallpaper"
+      }
+    ],
+    "cyber": [
+      {
+        "id": "local-cyber-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/cyber/01.jpg",
+        "thumbnail": "/wallpapers/cyber/01.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/cyber/02.jpg",
+        "thumbnail": "/wallpapers/cyber/02.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/cyber/03.jpg",
+        "thumbnail": "/wallpapers/cyber/03.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/cyber/04.jpg",
+        "thumbnail": "/wallpapers/cyber/04.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/cyber/05.jpg",
+        "thumbnail": "/wallpapers/cyber/05.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/cyber/06.jpg",
+        "thumbnail": "/wallpapers/cyber/06.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/cyber/07.jpg",
+        "thumbnail": "/wallpapers/cyber/07.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/cyber/08.jpg",
+        "thumbnail": "/wallpapers/cyber/08.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/cyber/09.jpg",
+        "thumbnail": "/wallpapers/cyber/09.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      },
+      {
+        "id": "local-cyber-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/cyber/10.jpg",
+        "thumbnail": "/wallpapers/cyber/10.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%20city%20wallpaper"
+      }
+    ],
+    "sunset": [
+      {
+        "id": "local-sunset-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/sunset/01.jpg",
+        "thumbnail": "/wallpapers/sunset/01.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/sunset/02.jpg",
+        "thumbnail": "/wallpapers/sunset/02.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/sunset/03.jpg",
+        "thumbnail": "/wallpapers/sunset/03.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/sunset/04.jpg",
+        "thumbnail": "/wallpapers/sunset/04.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/sunset/05.jpg",
+        "thumbnail": "/wallpapers/sunset/05.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/sunset/06.jpg",
+        "thumbnail": "/wallpapers/sunset/06.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/sunset/07.jpg",
+        "thumbnail": "/wallpapers/sunset/07.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/sunset/08.jpg",
+        "thumbnail": "/wallpapers/sunset/08.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/sunset/09.jpg",
+        "thumbnail": "/wallpapers/sunset/09.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      },
+      {
+        "id": "local-sunset-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/sunset/10.jpg",
+        "thumbnail": "/wallpapers/sunset/10.jpg",
+        "source": "https://wallhaven.cc/search?q=sunset%20wallpaper"
+      }
+    ],
+    "rdr2": [
+      {
+        "id": "local-rdr2-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/rdr2/gamewallpapers-rdr2.jpg",
+        "thumbnail": "/wallpapers/rdr2/gamewallpapers-rdr2.jpg",
+        "source": "https://www.gamewallpapers.com/viewwallpaper.php?normal=1&nummer=01&titel=Red+Dead+Redemption+2&wallpaper=wallpaper_red_dead_redemption_2_01"
+      },
+      {
+        "id": "local-rdr2-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/rdr2/02.jpg",
+        "thumbnail": "/wallpapers/rdr2/02.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/rdr2/03.jpg",
+        "thumbnail": "/wallpapers/rdr2/03.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/rdr2/04.jpg",
+        "thumbnail": "/wallpapers/rdr2/04.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/rdr2/05.jpg",
+        "thumbnail": "/wallpapers/rdr2/05.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/rdr2/06.jpg",
+        "thumbnail": "/wallpapers/rdr2/06.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/rdr2/07.jpg",
+        "thumbnail": "/wallpapers/rdr2/07.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/rdr2/08.jpg",
+        "thumbnail": "/wallpapers/rdr2/08.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/rdr2/09.jpg",
+        "thumbnail": "/wallpapers/rdr2/09.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      },
+      {
+        "id": "local-rdr2-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/rdr2/10.jpg",
+        "thumbnail": "/wallpapers/rdr2/10.jpg",
+        "source": "https://wallhaven.cc/search?q=red%20dead%20redemption%202"
+      }
+    ],
+    "cyberpunk2077": [
+      {
+        "id": "local-cyberpunk2077-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/cyberpunk2077/gamewallpapers-cyberpunk2077.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/gamewallpapers-cyberpunk2077.jpg",
+        "source": "https://www.gamewallpapers.com/viewwallpaper.php?normal=1&nummer=01&titel=Cyberpunk+2077&wallpaper=wallpaper_cyberpunk_2077_01"
+      },
+      {
+        "id": "local-cyberpunk2077-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/cyberpunk2077/02.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/02.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/cyberpunk2077/03.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/03.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/cyberpunk2077/04.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/04.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/cyberpunk2077/05.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/05.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/cyberpunk2077/06.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/06.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/cyberpunk2077/07.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/07.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/cyberpunk2077/08.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/08.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/cyberpunk2077/09.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/09.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      },
+      {
+        "id": "local-cyberpunk2077-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/cyberpunk2077/10.jpg",
+        "thumbnail": "/wallpapers/cyberpunk2077/10.jpg",
+        "source": "https://wallhaven.cc/search?q=cyberpunk%202077"
+      }
+    ],
+    "gta": [
+      {
+        "id": "local-gta-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/gta/gamewallpapers-gta6.jpg",
+        "thumbnail": "/wallpapers/gta/gamewallpapers-gta6.jpg",
+        "source": "https://www.gamewallpapers.com/viewwallpaper.php?normal=1&nummer=01&titel=Grand+Theft+Auto+6&wallpaper=wallpaper_grand_theft_auto_6_01"
+      },
+      {
+        "id": "local-gta-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/gta/02.jpg",
+        "thumbnail": "/wallpapers/gta/02.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/gta/03.jpg",
+        "thumbnail": "/wallpapers/gta/03.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/gta/04.jpg",
+        "thumbnail": "/wallpapers/gta/04.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/gta/05.jpg",
+        "thumbnail": "/wallpapers/gta/05.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/gta/06.jpg",
+        "thumbnail": "/wallpapers/gta/06.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/gta/07.jpg",
+        "thumbnail": "/wallpapers/gta/07.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/gta/08.jpg",
+        "thumbnail": "/wallpapers/gta/08.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/gta/09.jpg",
+        "thumbnail": "/wallpapers/gta/09.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      },
+      {
+        "id": "local-gta-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/gta/10.jpg",
+        "thumbnail": "/wallpapers/gta/10.jpg",
+        "source": "https://wallhaven.cc/search?q=grand%20theft%20auto"
+      }
+    ],
+    "minecraft": [
+      {
+        "id": "local-minecraft-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/minecraft/01.jpg",
+        "thumbnail": "/wallpapers/minecraft/01.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/minecraft/02.jpg",
+        "thumbnail": "/wallpapers/minecraft/02.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/minecraft/03.jpg",
+        "thumbnail": "/wallpapers/minecraft/03.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/minecraft/04.jpg",
+        "thumbnail": "/wallpapers/minecraft/04.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/minecraft/05.jpg",
+        "thumbnail": "/wallpapers/minecraft/05.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/minecraft/06.jpg",
+        "thumbnail": "/wallpapers/minecraft/06.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/minecraft/07.jpg",
+        "thumbnail": "/wallpapers/minecraft/07.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/minecraft/08.jpg",
+        "thumbnail": "/wallpapers/minecraft/08.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/minecraft/09.jpg",
+        "thumbnail": "/wallpapers/minecraft/09.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      },
+      {
+        "id": "local-minecraft-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/minecraft/10.jpg",
+        "thumbnail": "/wallpapers/minecraft/10.jpg",
+        "source": "https://wallhaven.cc/search?q=minecraft%20game"
+      }
+    ],
+    "eldenring": [
+      {
+        "id": "local-eldenring-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/eldenring/01.jpg",
+        "thumbnail": "/wallpapers/eldenring/01.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/eldenring/02.jpg",
+        "thumbnail": "/wallpapers/eldenring/02.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/eldenring/03.jpg",
+        "thumbnail": "/wallpapers/eldenring/03.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/eldenring/04.jpg",
+        "thumbnail": "/wallpapers/eldenring/04.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/eldenring/05.jpg",
+        "thumbnail": "/wallpapers/eldenring/05.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/eldenring/06.jpg",
+        "thumbnail": "/wallpapers/eldenring/06.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/eldenring/07.jpg",
+        "thumbnail": "/wallpapers/eldenring/07.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/eldenring/08.jpg",
+        "thumbnail": "/wallpapers/eldenring/08.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/eldenring/09.jpg",
+        "thumbnail": "/wallpapers/eldenring/09.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      },
+      {
+        "id": "local-eldenring-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/eldenring/10.jpg",
+        "thumbnail": "/wallpapers/eldenring/10.jpg",
+        "source": "https://wallhaven.cc/search?q=elden%20ring"
+      }
+    ],
+    "valorant": [
+      {
+        "id": "local-valorant-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/valorant/01.jpg",
+        "thumbnail": "/wallpapers/valorant/01.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/valorant/02.jpg",
+        "thumbnail": "/wallpapers/valorant/02.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/valorant/03.jpg",
+        "thumbnail": "/wallpapers/valorant/03.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/valorant/04.jpg",
+        "thumbnail": "/wallpapers/valorant/04.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/valorant/05.jpg",
+        "thumbnail": "/wallpapers/valorant/05.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/valorant/06.jpg",
+        "thumbnail": "/wallpapers/valorant/06.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/valorant/07.jpg",
+        "thumbnail": "/wallpapers/valorant/07.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/valorant/08.jpg",
+        "thumbnail": "/wallpapers/valorant/08.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/valorant/09.jpg",
+        "thumbnail": "/wallpapers/valorant/09.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      },
+      {
+        "id": "local-valorant-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/valorant/10.jpg",
+        "thumbnail": "/wallpapers/valorant/10.jpg",
+        "source": "https://wallhaven.cc/search?q=valorant%20game"
+      }
+    ],
+    "fortnite": [
+      {
+        "id": "local-fortnite-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/fortnite/01.jpg",
+        "thumbnail": "/wallpapers/fortnite/01.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/fortnite/02.jpg",
+        "thumbnail": "/wallpapers/fortnite/02.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/fortnite/03.jpg",
+        "thumbnail": "/wallpapers/fortnite/03.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/fortnite/04.jpg",
+        "thumbnail": "/wallpapers/fortnite/04.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/fortnite/05.jpg",
+        "thumbnail": "/wallpapers/fortnite/05.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/fortnite/06.jpg",
+        "thumbnail": "/wallpapers/fortnite/06.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/fortnite/07.jpg",
+        "thumbnail": "/wallpapers/fortnite/07.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/fortnite/08.jpg",
+        "thumbnail": "/wallpapers/fortnite/08.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/fortnite/09.jpg",
+        "thumbnail": "/wallpapers/fortnite/09.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      },
+      {
+        "id": "local-fortnite-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/fortnite/10.jpg",
+        "thumbnail": "/wallpapers/fortnite/10.jpg",
+        "source": "https://wallhaven.cc/search?q=fortnite%20game"
+      }
+    ],
+    "callofduty": [
+      {
+        "id": "local-callofduty-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/callofduty/01.jpg",
+        "thumbnail": "/wallpapers/callofduty/01.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/callofduty/02.jpg",
+        "thumbnail": "/wallpapers/callofduty/02.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/callofduty/03.jpg",
+        "thumbnail": "/wallpapers/callofduty/03.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/callofduty/04.jpg",
+        "thumbnail": "/wallpapers/callofduty/04.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/callofduty/05.jpg",
+        "thumbnail": "/wallpapers/callofduty/05.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/callofduty/06.jpg",
+        "thumbnail": "/wallpapers/callofduty/06.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/callofduty/07.jpg",
+        "thumbnail": "/wallpapers/callofduty/07.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/callofduty/08.jpg",
+        "thumbnail": "/wallpapers/callofduty/08.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/callofduty/09.jpg",
+        "thumbnail": "/wallpapers/callofduty/09.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      },
+      {
+        "id": "local-callofduty-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/callofduty/10.jpg",
+        "thumbnail": "/wallpapers/callofduty/10.jpg",
+        "source": "https://wallhaven.cc/search?q=call%20of%20duty%20game"
+      }
+    ],
+    "witcher": [
+      {
+        "id": "local-witcher-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/witcher/01.jpg",
+        "thumbnail": "/wallpapers/witcher/01.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/witcher/02.jpg",
+        "thumbnail": "/wallpapers/witcher/02.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/witcher/03.jpg",
+        "thumbnail": "/wallpapers/witcher/03.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/witcher/04.jpg",
+        "thumbnail": "/wallpapers/witcher/04.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/witcher/05.jpg",
+        "thumbnail": "/wallpapers/witcher/05.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/witcher/06.jpg",
+        "thumbnail": "/wallpapers/witcher/06.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/witcher/07.jpg",
+        "thumbnail": "/wallpapers/witcher/07.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/witcher/08.jpg",
+        "thumbnail": "/wallpapers/witcher/08.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/witcher/09.jpg",
+        "thumbnail": "/wallpapers/witcher/09.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      },
+      {
+        "id": "local-witcher-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/witcher/10.jpg",
+        "thumbnail": "/wallpapers/witcher/10.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20witcher%20game"
+      }
+    ],
+    "ghosttsushima": [
+      {
+        "id": "local-ghosttsushima-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/ghosttsushima/01.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/01.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/ghosttsushima/02.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/02.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/ghosttsushima/03.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/03.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/ghosttsushima/04.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/04.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/ghosttsushima/05.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/05.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/ghosttsushima/06.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/06.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/ghosttsushima/07.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/07.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/ghosttsushima/08.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/08.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/ghosttsushima/09.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/09.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      },
+      {
+        "id": "local-ghosttsushima-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/ghosttsushima/10.jpg",
+        "thumbnail": "/wallpapers/ghosttsushima/10.jpg",
+        "source": "https://wallhaven.cc/search?q=ghost%20of%20tsushima%20game"
+      }
+    ],
+    "forza": [
+      {
+        "id": "local-forza-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/forza/01.jpg",
+        "thumbnail": "/wallpapers/forza/01.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/forza/02.jpg",
+        "thumbnail": "/wallpapers/forza/02.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/forza/03.jpg",
+        "thumbnail": "/wallpapers/forza/03.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/forza/04.jpg",
+        "thumbnail": "/wallpapers/forza/04.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/forza/05.jpg",
+        "thumbnail": "/wallpapers/forza/05.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/forza/06.jpg",
+        "thumbnail": "/wallpapers/forza/06.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/forza/07.jpg",
+        "thumbnail": "/wallpapers/forza/07.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/forza/08.jpg",
+        "thumbnail": "/wallpapers/forza/08.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/forza/09.jpg",
+        "thumbnail": "/wallpapers/forza/09.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      },
+      {
+        "id": "local-forza-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/forza/10.jpg",
+        "thumbnail": "/wallpapers/forza/10.jpg",
+        "source": "https://wallhaven.cc/search?q=forza%20horizon%20game"
+      }
+    ],
+    "godofwar": [
+      {
+        "id": "local-godofwar-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/godofwar/01.jpg",
+        "thumbnail": "/wallpapers/godofwar/01.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/godofwar/02.jpg",
+        "thumbnail": "/wallpapers/godofwar/02.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/godofwar/03.jpg",
+        "thumbnail": "/wallpapers/godofwar/03.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/godofwar/04.jpg",
+        "thumbnail": "/wallpapers/godofwar/04.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/godofwar/05.jpg",
+        "thumbnail": "/wallpapers/godofwar/05.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/godofwar/06.jpg",
+        "thumbnail": "/wallpapers/godofwar/06.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/godofwar/07.jpg",
+        "thumbnail": "/wallpapers/godofwar/07.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/godofwar/08.jpg",
+        "thumbnail": "/wallpapers/godofwar/08.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/godofwar/09.jpg",
+        "thumbnail": "/wallpapers/godofwar/09.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      },
+      {
+        "id": "local-godofwar-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/godofwar/10.jpg",
+        "thumbnail": "/wallpapers/godofwar/10.jpg",
+        "source": "https://wallhaven.cc/search?q=god%20of%20war%20game"
+      }
+    ],
+    "assassinscreed": [
+      {
+        "id": "local-assassinscreed-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/assassinscreed/01.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/01.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/assassinscreed/02.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/02.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/assassinscreed/03.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/03.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/assassinscreed/04.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/04.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/assassinscreed/05.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/05.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/assassinscreed/06.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/06.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/assassinscreed/07.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/07.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/assassinscreed/08.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/08.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/assassinscreed/09.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/09.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      },
+      {
+        "id": "local-assassinscreed-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/assassinscreed/10.jpg",
+        "thumbnail": "/wallpapers/assassinscreed/10.jpg",
+        "source": "https://wallhaven.cc/search?q=assassins%20creed%20game"
+      }
+    ],
+    "resident-evil": [
+      {
+        "id": "local-resident-evil-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/resident-evil/01.jpg",
+        "thumbnail": "/wallpapers/resident-evil/01.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/resident-evil/02.jpg",
+        "thumbnail": "/wallpapers/resident-evil/02.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/resident-evil/03.jpg",
+        "thumbnail": "/wallpapers/resident-evil/03.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/resident-evil/04.jpg",
+        "thumbnail": "/wallpapers/resident-evil/04.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/resident-evil/05.jpg",
+        "thumbnail": "/wallpapers/resident-evil/05.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/resident-evil/06.jpg",
+        "thumbnail": "/wallpapers/resident-evil/06.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/resident-evil/07.jpg",
+        "thumbnail": "/wallpapers/resident-evil/07.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/resident-evil/08.jpg",
+        "thumbnail": "/wallpapers/resident-evil/08.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/resident-evil/09.jpg",
+        "thumbnail": "/wallpapers/resident-evil/09.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      },
+      {
+        "id": "local-resident-evil-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/resident-evil/10.jpg",
+        "thumbnail": "/wallpapers/resident-evil/10.jpg",
+        "source": "https://wallhaven.cc/search?q=resident%20evil%20game"
+      }
+    ],
+    "lastofus": [
+      {
+        "id": "local-lastofus-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/lastofus/01.jpg",
+        "thumbnail": "/wallpapers/lastofus/01.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/lastofus/02.jpg",
+        "thumbnail": "/wallpapers/lastofus/02.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/lastofus/03.jpg",
+        "thumbnail": "/wallpapers/lastofus/03.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/lastofus/04.jpg",
+        "thumbnail": "/wallpapers/lastofus/04.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/lastofus/05.jpg",
+        "thumbnail": "/wallpapers/lastofus/05.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/lastofus/06.jpg",
+        "thumbnail": "/wallpapers/lastofus/06.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/lastofus/07.jpg",
+        "thumbnail": "/wallpapers/lastofus/07.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/lastofus/08.jpg",
+        "thumbnail": "/wallpapers/lastofus/08.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/lastofus/09.jpg",
+        "thumbnail": "/wallpapers/lastofus/09.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      },
+      {
+        "id": "local-lastofus-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/lastofus/10.jpg",
+        "thumbnail": "/wallpapers/lastofus/10.jpg",
+        "source": "https://wallhaven.cc/search?q=the%20last%20of%20us%20game"
+      }
+    ],
+    "dandadan": [
+      {
+        "id": "local-dandadan-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/dandadan/01.jpg",
+        "thumbnail": "/wallpapers/dandadan/01.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/dandadan/02.jpg",
+        "thumbnail": "/wallpapers/dandadan/02.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/dandadan/03.jpg",
+        "thumbnail": "/wallpapers/dandadan/03.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/dandadan/04.jpg",
+        "thumbnail": "/wallpapers/dandadan/04.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/dandadan/05.jpg",
+        "thumbnail": "/wallpapers/dandadan/05.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/dandadan/06.jpg",
+        "thumbnail": "/wallpapers/dandadan/06.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/dandadan/07.jpg",
+        "thumbnail": "/wallpapers/dandadan/07.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/dandadan/08.jpg",
+        "thumbnail": "/wallpapers/dandadan/08.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/dandadan/09.jpg",
+        "thumbnail": "/wallpapers/dandadan/09.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      },
+      {
+        "id": "local-dandadan-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/dandadan/10.jpg",
+        "thumbnail": "/wallpapers/dandadan/10.jpg",
+        "source": "https://wallhaven.cc/search?q=dandadan%20anime"
+      }
+    ],
+    "naruto": [
+      {
+        "id": "local-naruto-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/naruto/01.jpg",
+        "thumbnail": "/wallpapers/naruto/01.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/naruto/02.jpg",
+        "thumbnail": "/wallpapers/naruto/02.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/naruto/03.jpg",
+        "thumbnail": "/wallpapers/naruto/03.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/naruto/04.jpg",
+        "thumbnail": "/wallpapers/naruto/04.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/naruto/05.jpg",
+        "thumbnail": "/wallpapers/naruto/05.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/naruto/06.jpg",
+        "thumbnail": "/wallpapers/naruto/06.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/naruto/07.jpg",
+        "thumbnail": "/wallpapers/naruto/07.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/naruto/08.jpg",
+        "thumbnail": "/wallpapers/naruto/08.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/naruto/09.jpg",
+        "thumbnail": "/wallpapers/naruto/09.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      },
+      {
+        "id": "local-naruto-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/naruto/10.jpg",
+        "thumbnail": "/wallpapers/naruto/10.jpg",
+        "source": "https://wallhaven.cc/search?q=naruto%20anime"
+      }
+    ],
+    "jujutsukaisen": [
+      {
+        "id": "local-jujutsukaisen-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/jujutsukaisen/01.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/01.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/jujutsukaisen/02.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/02.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/jujutsukaisen/03.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/03.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/jujutsukaisen/04.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/04.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/jujutsukaisen/05.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/05.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/jujutsukaisen/06.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/06.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/jujutsukaisen/07.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/07.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/jujutsukaisen/08.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/08.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/jujutsukaisen/09.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/09.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      },
+      {
+        "id": "local-jujutsukaisen-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/jujutsukaisen/10.jpg",
+        "thumbnail": "/wallpapers/jujutsukaisen/10.jpg",
+        "source": "https://wallhaven.cc/search?q=jujutsu%20kaisen%20anime"
+      }
+    ],
+    "demonslayer": [
+      {
+        "id": "local-demonslayer-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/demonslayer/01.jpg",
+        "thumbnail": "/wallpapers/demonslayer/01.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/demonslayer/02.jpg",
+        "thumbnail": "/wallpapers/demonslayer/02.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/demonslayer/03.jpg",
+        "thumbnail": "/wallpapers/demonslayer/03.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/demonslayer/04.jpg",
+        "thumbnail": "/wallpapers/demonslayer/04.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/demonslayer/05.jpg",
+        "thumbnail": "/wallpapers/demonslayer/05.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/demonslayer/06.jpg",
+        "thumbnail": "/wallpapers/demonslayer/06.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/demonslayer/07.jpg",
+        "thumbnail": "/wallpapers/demonslayer/07.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/demonslayer/08.jpg",
+        "thumbnail": "/wallpapers/demonslayer/08.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/demonslayer/09.jpg",
+        "thumbnail": "/wallpapers/demonslayer/09.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      },
+      {
+        "id": "local-demonslayer-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/demonslayer/10.jpg",
+        "thumbnail": "/wallpapers/demonslayer/10.jpg",
+        "source": "https://wallhaven.cc/search?q=demon%20slayer%20anime"
+      }
+    ],
+    "onepiece": [
+      {
+        "id": "local-onepiece-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/onepiece/01.jpg",
+        "thumbnail": "/wallpapers/onepiece/01.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/onepiece/02.jpg",
+        "thumbnail": "/wallpapers/onepiece/02.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/onepiece/03.jpg",
+        "thumbnail": "/wallpapers/onepiece/03.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/onepiece/04.jpg",
+        "thumbnail": "/wallpapers/onepiece/04.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/onepiece/05.jpg",
+        "thumbnail": "/wallpapers/onepiece/05.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/onepiece/06.jpg",
+        "thumbnail": "/wallpapers/onepiece/06.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/onepiece/07.jpg",
+        "thumbnail": "/wallpapers/onepiece/07.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/onepiece/08.jpg",
+        "thumbnail": "/wallpapers/onepiece/08.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/onepiece/09.jpg",
+        "thumbnail": "/wallpapers/onepiece/09.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      },
+      {
+        "id": "local-onepiece-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/onepiece/10.jpg",
+        "thumbnail": "/wallpapers/onepiece/10.jpg",
+        "source": "https://wallhaven.cc/search?q=one%20piece%20anime"
+      }
+    ],
+    "dragonball": [
+      {
+        "id": "local-dragonball-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/dragonball/01.jpg",
+        "thumbnail": "/wallpapers/dragonball/01.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/dragonball/02.jpg",
+        "thumbnail": "/wallpapers/dragonball/02.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/dragonball/03.jpg",
+        "thumbnail": "/wallpapers/dragonball/03.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/dragonball/04.jpg",
+        "thumbnail": "/wallpapers/dragonball/04.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/dragonball/05.jpg",
+        "thumbnail": "/wallpapers/dragonball/05.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/dragonball/06.jpg",
+        "thumbnail": "/wallpapers/dragonball/06.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/dragonball/07.jpg",
+        "thumbnail": "/wallpapers/dragonball/07.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/dragonball/08.jpg",
+        "thumbnail": "/wallpapers/dragonball/08.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/dragonball/09.jpg",
+        "thumbnail": "/wallpapers/dragonball/09.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      },
+      {
+        "id": "local-dragonball-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/dragonball/10.jpg",
+        "thumbnail": "/wallpapers/dragonball/10.jpg",
+        "source": "https://wallhaven.cc/search?q=dragon%20ball%20anime"
+      }
+    ],
+    "attackontitan": [
+      {
+        "id": "local-attackontitan-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/attackontitan/01.jpg",
+        "thumbnail": "/wallpapers/attackontitan/01.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/attackontitan/02.jpg",
+        "thumbnail": "/wallpapers/attackontitan/02.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/attackontitan/03.jpg",
+        "thumbnail": "/wallpapers/attackontitan/03.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/attackontitan/04.jpg",
+        "thumbnail": "/wallpapers/attackontitan/04.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/attackontitan/05.jpg",
+        "thumbnail": "/wallpapers/attackontitan/05.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/attackontitan/06.jpg",
+        "thumbnail": "/wallpapers/attackontitan/06.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/attackontitan/07.jpg",
+        "thumbnail": "/wallpapers/attackontitan/07.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/attackontitan/08.jpg",
+        "thumbnail": "/wallpapers/attackontitan/08.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/attackontitan/09.jpg",
+        "thumbnail": "/wallpapers/attackontitan/09.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      },
+      {
+        "id": "local-attackontitan-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/attackontitan/10.jpg",
+        "thumbnail": "/wallpapers/attackontitan/10.jpg",
+        "source": "https://wallhaven.cc/search?q=attack%20on%20titan%20anime"
+      }
+    ],
+    "sololeveling": [
+      {
+        "id": "local-sololeveling-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/sololeveling/01.jpg",
+        "thumbnail": "/wallpapers/sololeveling/01.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/sololeveling/02.jpg",
+        "thumbnail": "/wallpapers/sololeveling/02.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/sololeveling/03.jpg",
+        "thumbnail": "/wallpapers/sololeveling/03.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/sololeveling/04.jpg",
+        "thumbnail": "/wallpapers/sololeveling/04.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/sololeveling/05.jpg",
+        "thumbnail": "/wallpapers/sololeveling/05.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/sololeveling/06.jpg",
+        "thumbnail": "/wallpapers/sololeveling/06.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/sololeveling/07.jpg",
+        "thumbnail": "/wallpapers/sololeveling/07.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/sololeveling/08.jpg",
+        "thumbnail": "/wallpapers/sololeveling/08.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/sololeveling/09.jpg",
+        "thumbnail": "/wallpapers/sololeveling/09.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      },
+      {
+        "id": "local-sololeveling-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/sololeveling/10.jpg",
+        "thumbnail": "/wallpapers/sololeveling/10.jpg",
+        "source": "https://wallhaven.cc/search?q=solo%20leveling%20anime"
+      }
+    ],
+    "chainsawman": [
+      {
+        "id": "local-chainsawman-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/chainsawman/01.jpg",
+        "thumbnail": "/wallpapers/chainsawman/01.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/chainsawman/02.jpg",
+        "thumbnail": "/wallpapers/chainsawman/02.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/chainsawman/03.jpg",
+        "thumbnail": "/wallpapers/chainsawman/03.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/chainsawman/04.jpg",
+        "thumbnail": "/wallpapers/chainsawman/04.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/chainsawman/05.jpg",
+        "thumbnail": "/wallpapers/chainsawman/05.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/chainsawman/06.jpg",
+        "thumbnail": "/wallpapers/chainsawman/06.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/chainsawman/07.jpg",
+        "thumbnail": "/wallpapers/chainsawman/07.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/chainsawman/08.jpg",
+        "thumbnail": "/wallpapers/chainsawman/08.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/chainsawman/09.jpg",
+        "thumbnail": "/wallpapers/chainsawman/09.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      },
+      {
+        "id": "local-chainsawman-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/chainsawman/10.jpg",
+        "thumbnail": "/wallpapers/chainsawman/10.jpg",
+        "source": "https://wallhaven.cc/search?q=chainsaw%20man%20anime"
+      }
+    ],
+    "spyxfamily": [
+      {
+        "id": "local-spyxfamily-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/spyxfamily/01.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/01.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/spyxfamily/02.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/02.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/spyxfamily/03.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/03.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/spyxfamily/04.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/04.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/spyxfamily/05.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/05.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/spyxfamily/06.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/06.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/spyxfamily/07.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/07.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/spyxfamily/08.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/08.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/spyxfamily/09.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/09.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      },
+      {
+        "id": "local-spyxfamily-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/spyxfamily/10.jpg",
+        "thumbnail": "/wallpapers/spyxfamily/10.jpg",
+        "source": "https://wallhaven.cc/search?q=spy%20x%20family%20anime"
+      }
+    ],
+    "myheroacademia": [
+      {
+        "id": "local-myheroacademia-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/myheroacademia/01.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/01.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/myheroacademia/02.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/02.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/myheroacademia/03.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/03.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/myheroacademia/04.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/04.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/myheroacademia/05.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/05.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/myheroacademia/06.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/06.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/myheroacademia/07.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/07.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/myheroacademia/08.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/08.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/myheroacademia/09.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/09.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      },
+      {
+        "id": "local-myheroacademia-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/myheroacademia/10.jpg",
+        "thumbnail": "/wallpapers/myheroacademia/10.jpg",
+        "source": "https://wallhaven.cc/search?q=my%20hero%20academia%20anime"
+      }
+    ],
+    "bleach": [
+      {
+        "id": "local-bleach-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/bleach/01.jpg",
+        "thumbnail": "/wallpapers/bleach/01.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/bleach/02.jpg",
+        "thumbnail": "/wallpapers/bleach/02.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/bleach/03.jpg",
+        "thumbnail": "/wallpapers/bleach/03.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/bleach/04.jpg",
+        "thumbnail": "/wallpapers/bleach/04.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/bleach/05.jpg",
+        "thumbnail": "/wallpapers/bleach/05.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/bleach/06.jpg",
+        "thumbnail": "/wallpapers/bleach/06.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/bleach/07.jpg",
+        "thumbnail": "/wallpapers/bleach/07.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/bleach/08.jpg",
+        "thumbnail": "/wallpapers/bleach/08.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/bleach/09.jpg",
+        "thumbnail": "/wallpapers/bleach/09.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      },
+      {
+        "id": "local-bleach-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/bleach/10.jpg",
+        "thumbnail": "/wallpapers/bleach/10.jpg",
+        "source": "https://wallhaven.cc/search?q=bleach%20anime"
+      }
+    ],
+    "haikyuu": [
+      {
+        "id": "local-haikyuu-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/haikyuu/01.jpg",
+        "thumbnail": "/wallpapers/haikyuu/01.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/haikyuu/02.jpg",
+        "thumbnail": "/wallpapers/haikyuu/02.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/haikyuu/03.jpg",
+        "thumbnail": "/wallpapers/haikyuu/03.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/haikyuu/04.jpg",
+        "thumbnail": "/wallpapers/haikyuu/04.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/haikyuu/05.jpg",
+        "thumbnail": "/wallpapers/haikyuu/05.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/haikyuu/06.jpg",
+        "thumbnail": "/wallpapers/haikyuu/06.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/haikyuu/07.jpg",
+        "thumbnail": "/wallpapers/haikyuu/07.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/haikyuu/08.jpg",
+        "thumbnail": "/wallpapers/haikyuu/08.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/haikyuu/09.jpg",
+        "thumbnail": "/wallpapers/haikyuu/09.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      },
+      {
+        "id": "local-haikyuu-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/haikyuu/10.jpg",
+        "thumbnail": "/wallpapers/haikyuu/10.jpg",
+        "source": "https://wallhaven.cc/search?q=haikyuu%20anime"
+      }
+    ],
+    "sailormoon": [
+      {
+        "id": "local-sailormoon-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/sailormoon/01.jpg",
+        "thumbnail": "/wallpapers/sailormoon/01.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/sailormoon/02.jpg",
+        "thumbnail": "/wallpapers/sailormoon/02.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/sailormoon/03.jpg",
+        "thumbnail": "/wallpapers/sailormoon/03.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/sailormoon/04.jpg",
+        "thumbnail": "/wallpapers/sailormoon/04.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/sailormoon/05.jpg",
+        "thumbnail": "/wallpapers/sailormoon/05.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/sailormoon/06.jpg",
+        "thumbnail": "/wallpapers/sailormoon/06.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/sailormoon/07.jpg",
+        "thumbnail": "/wallpapers/sailormoon/07.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/sailormoon/08.jpg",
+        "thumbnail": "/wallpapers/sailormoon/08.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/sailormoon/09.jpg",
+        "thumbnail": "/wallpapers/sailormoon/09.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      },
+      {
+        "id": "local-sailormoon-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/sailormoon/10.jpg",
+        "thumbnail": "/wallpapers/sailormoon/10.jpg",
+        "source": "https://wallhaven.cc/search?q=sailor%20moon%20anime"
+      }
+    ],
+    "frieren": [
+      {
+        "id": "local-frieren-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/frieren/01.jpg",
+        "thumbnail": "/wallpapers/frieren/01.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/frieren/02.jpg",
+        "thumbnail": "/wallpapers/frieren/02.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/frieren/03.jpg",
+        "thumbnail": "/wallpapers/frieren/03.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/frieren/04.jpg",
+        "thumbnail": "/wallpapers/frieren/04.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/frieren/05.jpg",
+        "thumbnail": "/wallpapers/frieren/05.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/frieren/06.jpg",
+        "thumbnail": "/wallpapers/frieren/06.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/frieren/07.jpg",
+        "thumbnail": "/wallpapers/frieren/07.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/frieren/08.jpg",
+        "thumbnail": "/wallpapers/frieren/08.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/frieren/09.jpg",
+        "thumbnail": "/wallpapers/frieren/09.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      },
+      {
+        "id": "local-frieren-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/frieren/10.jpg",
+        "thumbnail": "/wallpapers/frieren/10.jpg",
+        "source": "https://wallhaven.cc/search?q=frieren%20anime"
+      }
+    ],
+    "spyfamily": [
+      {
+        "id": "local-spyfamily-1",
+        "name": "Wallpaper 1",
+        "image": "/wallpapers/spyfamily/01.jpg",
+        "thumbnail": "/wallpapers/spyfamily/01.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-2",
+        "name": "Wallpaper 2",
+        "image": "/wallpapers/spyfamily/02.jpg",
+        "thumbnail": "/wallpapers/spyfamily/02.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-3",
+        "name": "Wallpaper 3",
+        "image": "/wallpapers/spyfamily/03.jpg",
+        "thumbnail": "/wallpapers/spyfamily/03.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-4",
+        "name": "Wallpaper 4",
+        "image": "/wallpapers/spyfamily/04.jpg",
+        "thumbnail": "/wallpapers/spyfamily/04.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-5",
+        "name": "Wallpaper 5",
+        "image": "/wallpapers/spyfamily/05.jpg",
+        "thumbnail": "/wallpapers/spyfamily/05.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-6",
+        "name": "Wallpaper 6",
+        "image": "/wallpapers/spyfamily/06.jpg",
+        "thumbnail": "/wallpapers/spyfamily/06.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-7",
+        "name": "Wallpaper 7",
+        "image": "/wallpapers/spyfamily/07.jpg",
+        "thumbnail": "/wallpapers/spyfamily/07.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-8",
+        "name": "Wallpaper 8",
+        "image": "/wallpapers/spyfamily/08.jpg",
+        "thumbnail": "/wallpapers/spyfamily/08.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-9",
+        "name": "Wallpaper 9",
+        "image": "/wallpapers/spyfamily/09.jpg",
+        "thumbnail": "/wallpapers/spyfamily/09.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      },
+      {
+        "id": "local-spyfamily-10",
+        "name": "Wallpaper 10",
+        "image": "/wallpapers/spyfamily/10.jpg",
+        "thumbnail": "/wallpapers/spyfamily/10.jpg",
+        "source": "https://wallhaven.cc/search?q=anime%20pastel%20wallpaper"
+      }
+    ]
+  }
+}

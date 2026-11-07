@@ -1,0 +1,177 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import socket from './socket'
+
+const WIDGETS = [
+  ['clock', 'Local clock', '◷'], ['game', 'Current game', '🎮'], ['playtime', 'Session time', '◴'], ['fps', 'Game FPS', '▦'], ['cpu', 'CPU usage', '⌁'],
+  ['gpu', 'GPU usage', '◈'], ['temperature', 'GPU temperature', '♨'], ['vram', 'VRAM usage', '▤'],
+  ['memory', 'Memory usage', '▥'], ['specs', 'My PC specs', '⌘'],
+]
+const DEFAULT_WIDGETS = ['clock', 'fps', 'cpu', 'gpu', 'temperature', 'vram', 'memory', 'specs']
+const fmt = (value, unit = '') => Number.isFinite(value) ? `${Math.round(value * 10) / 10}${unit}` : 'PC companion needed'
+
+function readBrowserDevice() {
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+  const ua = navigator.userAgent || ''
+  const deviceType = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? 'Tablet' : /Mobi|Android|iPhone|iPod/i.test(ua) ? 'Phone' : 'PC browser'
+  const osName = navigator.userAgentData?.platform || navigator.platform || 'Browser device'
+  const deviceMemoryGB = Number.isFinite(navigator.deviceMemory) ? navigator.deviceMemory : 0
+  const logicalProcessors = Number.isFinite(navigator.hardwareConcurrency) ? navigator.hardwareConcurrency : 0
+  return {
+    hardware: {
+      pcName: deviceType === 'PC browser' ? 'Browser session' : `${deviceType} session`,
+      cpuModel: logicalProcessors ? `Browser reports ${logicalProcessors} logical cores (estimate)` : '',
+      cpuCores: logicalProcessors,
+      gpuModel: '',
+      totalRamGB: deviceMemoryGB,
+      deviceType,
+      logicalProcessors,
+      deviceMemoryGB,
+      osName,
+      networkType: connection?.effectiveType || '',
+      networkDownlinkMbps: Number.isFinite(connection?.downlink) ? connection.downlink : null,
+      screenWidth: window.screen?.width || 0,
+      screenHeight: window.screen?.height || 0,
+    },
+    usage: {
+      memoryUsedGB: Number.isFinite(deviceMemoryGB) ? deviceMemoryGB : null,
+    },
+    game: null,
+  }
+}
+
+function Metric({ id, usage, hardware, game }) {
+  const values = {
+    clock: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+    fps: fmt(usage?.gameFps, ' FPS'), game: game?.name || 'No game detected',
+    playtime: game ? `${Math.floor(game.playedMinutes / 60)}h ${game.playedMinutes % 60}m` : 'Not playing',
+    cpu: fmt(usage?.cpuPercent, '%'), gpu: fmt(usage?.gpuPercent, '%'),
+    temperature: fmt(usage?.gpuTemperatureC, '°C'), vram: usage?.vramUsedMB == null ? 'PC companion needed' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware?.totalVramMB / 1024, ' GB'))}`,
+    memory: usage?.memoryUsedGB == null ? 'PC companion needed' : `${fmt(usage.memoryUsedGB, ' / ' + fmt(hardware?.totalRamGB, ' GB'))}`,
+    specs: `${hardware?.cpuModel || 'CPU unavailable'} · ${hardware?.gpuModel || 'GPU unavailable'} · ${fmt(hardware?.totalRamGB, ' GB RAM')}`,
+  }
+  return <>{values[id] ?? 'PC companion needed'}</>
+}
+
+export default function GamingAnalysis({ api, friends, userId }) {
+  const [profile, setProfile] = useState(null)
+  const [ownHardware, setOwnHardware] = useState(null)
+  const [ownUsage, setOwnUsage] = useState({})
+  const [ownGame, setOwnGame] = useState(null)
+  const [friendStats, setFriendStats] = useState({})
+  const [sharedProfiles, setSharedProfiles] = useState({})
+  const [online, setOnline] = useState(false)
+  const [companionError, setCompanionError] = useState('')
+  const [clock, setClock] = useState(new Date())
+  const [browserDevice] = useState(readBrowserDevice)
+  const [networkStatus, setNetworkStatus] = useState(() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+    return { type: connection?.effectiveType || '', downlink: Number.isFinite(connection?.downlink) ? connection.downlink : null }
+  })
+  const storageKey = `wishGamingWidgets:${userId}`
+  const [widgets, setWidgets] = useState(() => {
+    try { const stored = JSON.parse(localStorage.getItem(storageKey)); return Array.isArray(stored) ? stored.filter((id) => WIDGETS.some(([key]) => key === id)) : DEFAULT_WIDGETS } catch { return DEFAULT_WIDGETS }
+  })
+  const shareRef = useRef(false)
+  const companionRef = useRef(false)
+  const friendIds = useMemo(() => new Set(friends.map((friend) => friend._id)), [friends])
+
+  useEffect(() => { const timer = window.setInterval(() => setClock(new Date()), 1000); return () => window.clearInterval(timer) }, [])
+  useEffect(() => {
+    const update = () => {
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+      setNetworkStatus({ type: connection?.effectiveType || '', downlink: Number.isFinite(connection?.downlink) ? connection.downlink : null })
+    }
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+    connection?.addEventListener?.('change', update)
+    return () => connection?.removeEventListener?.('change', update)
+  }, [])
+  useEffect(() => { localStorage.setItem(storageKey, JSON.stringify(widgets)) }, [widgets, storageKey])
+
+  const loadProfile = useCallback(async () => {
+    const data = await api('/gaming/profile')
+    const next = data.gamingProfile || {}
+    setProfile(next)
+    shareRef.current = Boolean(next.shareWithFriends)
+  }, [api])
+  useEffect(() => { const timer = window.setTimeout(() => loadProfile().catch(() => {}), 0); return () => window.clearTimeout(timer) }, [loadProfile])
+
+  useEffect(() => {
+    let cancelled = false
+    api('/gaming/friends').then((data) => {
+      if (!cancelled) setSharedProfiles(Object.fromEntries((data.friends || []).map((friend) => [friend._id, friend.gamingProfile || {}])))
+    }).catch(() => {})
+    return () => { cancelled = true }
+  }, [api, friends])
+
+  useEffect(() => {
+    const receive = (entry) => {
+      if (!entry?.userId || !friendIds.has(entry.userId)) return
+      setFriendStats((current) => ({ ...current, [entry.userId]: entry }))
+    }
+    const offline = ({ userId: id }) => setFriendStats((current) => { const copy = { ...current }; delete copy[id]; return copy })
+    const sharing = ({ userId: id, shared }) => { if (!shared) offline({ userId: id }) }
+    const refresh = () => socket.emit('gaming:telemetry:list', (result) => {
+      if (result?.friends) setFriendStats(Object.fromEntries(result.friends.map((entry) => [entry.userId, entry])))
+    })
+    socket.on('gaming:telemetry:update', receive)
+    socket.on('gaming:telemetry:offline', offline)
+    socket.on('gaming:sharing:changed', sharing)
+    socket.on('connect', refresh)
+    if (socket.connected) refresh()
+    return () => { socket.off('gaming:telemetry:update', receive); socket.off('gaming:telemetry:offline', offline); socket.off('gaming:sharing:changed', sharing); socket.off('connect', refresh) }
+  }, [friendIds])
+
+  useEffect(() => {
+    let cancelled = false
+    let timer
+    const poll = async () => {
+      try {
+        const response = await fetch('http://127.0.0.1:43721/metrics', { cache: 'no-store' })
+        if (!response.ok) throw new Error('Companion could not read hardware counters.')
+        const data = await response.json()
+        if (cancelled) return
+        setOnline(true); setCompanionError(''); setOwnHardware(data.hardware); setOwnUsage(data.usage || {}); setOwnGame(data.game || null)
+        companionRef.current = true
+        if (shareRef.current) socket.emit('gaming:telemetry:share', data)
+      } catch {
+        if (cancelled) return
+        companionRef.current = false
+        setOnline(false); setCompanionError('Companion is offline. Start it from the client folder to share hardware readings.')
+      } finally { if (!cancelled) timer = window.setTimeout(poll, 3000) }
+    }
+    poll()
+    return () => { cancelled = true; window.clearTimeout(timer) }
+  }, [])
+
+  useEffect(() => {
+    const shareBrowserDevice = () => {
+      if (shareRef.current && !companionRef.current) socket.emit('gaming:telemetry:share', browserDevice)
+    }
+    shareBrowserDevice()
+    const timer = window.setInterval(shareBrowserDevice, 10000)
+    return () => window.clearInterval(timer)
+  }, [browserDevice])
+
+  async function toggleSharing(event) {
+    const enabled = event.target.checked
+    try {
+      const data = await api('/gaming/profile', { method: 'PUT', body: JSON.stringify({ ...profile, ...browserDevice.hardware, shareWithFriends: enabled }) })
+      setProfile(data.gamingProfile); shareRef.current = enabled
+      if (!enabled) socket.emit('gaming:telemetry:stop')
+      else if (!companionRef.current) socket.emit('gaming:telemetry:share', browserDevice)
+    } catch (error) { event.target.checked = !enabled; setCompanionError(error.message) }
+  }
+  const toggleWidget = (id) => setWidgets((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
+
+  return <section className="gaming-analysis">
+    <div className="gaming-overview"><div><span className="wish-eyebrow">YOUR CREW · LIVE SETUP</span><h2>Gaming Analysis</h2><p>Hardware, performance, and what your friends are gaming on.</p></div><div className={`gaming-live-pill ${online ? 'online' : ''}`}><i />{online ? 'PC companion live' : `${browserDevice.hardware.deviceType} connected`}</div></div>
+    <div className="gaming-share-card"><div><strong>Share my device and PC stats</strong><p>Accepted friends see browser device info from your phone. Game, FPS, CPU/GPU load, and PC temperatures need the Windows companion.</p></div><label className="gaming-switch"><input type="checkbox" checked={Boolean(profile?.shareWithFriends)} onChange={toggleSharing} /><span /></label></div>
+    {!online && <div className="gaming-agent-hint"><b>Connect your PC</b><span>{companionError || 'Start the WISH Gaming Companion to read local specs and the active game. Sharing remains opt in.'}</span><code>npm run gaming-agent</code></div>}
+    <div className="gaming-agent-hint"><b>Enable live game stats</b><span>On your Windows gaming PC, install PresentMon, then run the companion as administrator. It reads the foreground game, session time, and FPS. Phone browsers can share estimated device details, but Android does not expose game FPS or GPU sensors to a website.</span><a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a><code>npm run gaming-agent:admin</code></div>
+    {companionError && <p className="gaming-error">{companionError}</p>}
+    <div className="gaming-widget-toolbar"><div><span>YOUR DASHBOARD</span><h3>Widgets</h3></div><details><summary>＋ Add widgets</summary><div className="gaming-widget-menu">{WIDGETS.map(([id, title]) => <label key={id}><input type="checkbox" checked={widgets.includes(id)} onChange={() => toggleWidget(id)} />{title}</label>)}</div></details></div>
+    <div className="gaming-widget-grid">{widgets.map((id) => { const item = WIDGETS.find(([key]) => key === id); const ownHardwareView = ownHardware || browserDevice.hardware; return <article className={`gaming-widget gaming-widget-${id}`} key={id}><header><span>{item[2]} {item[1]}</span><button aria-label={`Remove ${item[1]} widget`} onClick={() => toggleWidget(id)}>×</button></header><strong>{id === 'clock' ? clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : id === 'specs' && !ownHardware ? `${browserDevice.hardware.deviceType} · ${browserDevice.hardware.cpuCores || '—'} cores · ${browserDevice.hardware.deviceMemoryGB || '—'} GB RAM estimate` : <Metric id={id} usage={ownUsage} hardware={ownHardwareView} game={ownGame} />}</strong>{id === 'network' && <small>{networkStatus.type ? `${networkStatus.type.toUpperCase()} · ` : ''}{networkStatus.downlink == null ? 'Live network speed unavailable in this browser' : `${networkStatus.downlink.toFixed(1)} Mbps estimated link speed`}</small>}{id === 'fps' && !ownUsage.gameFps && <small>True game FPS needs PresentMon installed and the companion running as administrator. <a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a></small>}{id === 'specs' && !ownHardware && <small>Phone and tablet figures are limited browser estimates. No mobile game FPS or GPU sensors are available to a website.</small>}</article> })}</div>
+    <div className="gaming-widget-toolbar friends"><div><span>FRIENDS ONLY · OPT IN</span><h3>Gaming setups</h3></div><span>{friends.length} friends</span></div>
+    <div className="gaming-friend-grid">{friends.map((friend) => { const stats = friendStats[friend._id]; const hardware = stats?.hardware || sharedProfiles[friend._id] || {}; const usage = stats?.usage || {}; const game = stats?.game; const fresh = stats && clock.getTime() - stats.timestamp < 15000; const mobileDevice = ['Phone', 'Tablet'].includes(hardware.deviceType); return <article className="gaming-friend-card" key={friend._id}><header><div className="gaming-friend-avatar">{friend.name?.[0]?.toUpperCase() || 'W'}</div><div><strong>{friend.name}</strong><small>{fresh ? 'Live device stats' : stats ? 'Last seen recently' : hardware.shareWithFriends === false ? 'Stats sharing is off' : 'Waiting for their device stats'}</small></div><i className={fresh ? 'online' : ''} /></header><p>{hardware.deviceType ? `${hardware.deviceType} · ${hardware.osName || 'Browser device'}` : hardware.pcName || 'Device not reported'}</p>{hardware.cpuModel && <p>{hardware.cpuModel}</p>}{hardware.gpuModel && <p>{hardware.gpuModel}</p>}<div className="gaming-friend-metrics"><span>Now playing<b>{game?.name || 'Not reported'}</b></span><span>Session<b>{game ? `${Math.floor(game.playedMinutes / 60)}h ${game.playedMinutes % 60}m` : '—'}</b></span><span>Game FPS<b>{fmt(usage.gameFps, '')}</b></span><span>CPU / GPU<b>{fmt(usage.cpuPercent, '%')} / {fmt(usage.gpuPercent, '%')}</b></span><span>GPU temp<b>{fmt(usage.gpuTemperatureC, '°C')}</b></span><span>VRAM<b>{usage.vramUsedMB == null ? 'Unavailable' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware.totalVramMB / 1024, ' GB'))}`}</b></span>{hardware.deviceMemoryGB > 0 && <span>Device RAM<b>About {hardware.deviceMemoryGB} GB</b></span>}{hardware.logicalProcessors > 0 && <span>Browser CPU<b>{hardware.logicalProcessors} logical cores</b></span>}{hardware.networkDownlinkMbps > 0 && <span>Network link<b>~{hardware.networkDownlinkMbps} Mbps · {hardware.networkType || 'reported'}</b></span>}{hardware.screenWidth > 0 && <span>Screen<b>{hardware.screenWidth} × {hardware.screenHeight}</b></span>}{mobileDevice && <span className="gaming-mobile-note">Phone browsers don’t expose actual game FPS, GPU load, or temperature.</span>}</div></article> })}{!friends.length && <p className="gaming-empty">Add friends to compare gaming setups. Sharing is always opt in.</p>}</div>
+  </section>
+}

@@ -1,0 +1,430 @@
+import { useEffect, useRef, useState } from 'react'
+import socket from './socket'
+
+const peerConfig = {
+  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+}
+
+export default function useVoice(userId) {
+  const [rooms, setRooms] = useState([])
+  const [room, setRoom] = useState(null)
+  const [localStream, setLocalStream] = useState(null)
+  const [remoteStreams, setRemoteStreams] = useState({})
+  const [listenOnly, setListenOnly] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [cameraOn, setCameraOn] = useState(false)
+  const [callState, setCallState] = useState('')
+  const [incomingCall, setIncomingCall] = useState(null)
+  const [error, setError] = useState('')
+
+  const currentRoomRef = useRef(null)
+  const currentCallRef = useRef(null)
+  const joiningRoomRef = useRef(false)
+  const joinAttemptRef = useRef(0)
+  const localStreamRef = useRef(null)
+  const listenOnlyRef = useRef(false)
+  const peersRef = useRef(new Map())
+  const candidateQueueRef = useRef(new Map())
+
+  function refreshRooms() {
+    if (!socket.connected) return
+    socket.emit('voice:rooms:list', (result) => setRooms(result?.rooms || []))
+  }
+
+  function resetLocalVoice() {
+    joinAttemptRef.current += 1
+    joiningRoomRef.current = false
+    for (const peer of peersRef.current.values()) peer.close()
+    peersRef.current.clear()
+    candidateQueueRef.current.clear()
+    localStreamRef.current?.getTracks().forEach((track) => track.stop())
+    localStreamRef.current = null
+    listenOnlyRef.current = false
+    currentRoomRef.current = null
+    currentCallRef.current = null
+    setLocalStream(null)
+    setListenOnly(false)
+    setRemoteStreams({})
+    setRoom(null)
+    setMuted(false)
+    setCameraOn(false)
+    setCallState('')
+    setIncomingCall(null)
+  }
+
+  function makePeerConnection(peerId, roomId) {
+    const existing = peersRef.current.get(peerId)
+    if (existing) return existing
+
+    const connection = new RTCPeerConnection(peerConfig)
+    const tracks = localStreamRef.current?.getTracks() || []
+    if (tracks.length) tracks.forEach((track) => connection.addTrack(track, localStreamRef.current))
+    else connection.addTransceiver('audio', { direction: 'recvonly' })
+    connection.onicecandidate = ({ candidate }) => {
+      if (candidate) socket.emit('voice:signal', { roomId, toUserId: peerId, candidate })
+    }
+    connection.ontrack = ({ streams }) => {
+      if (streams[0]) setRemoteStreams((current) => ({ ...current, [peerId]: streams[0] }))
+    }
+    connection.onconnectionstatechange = () => {
+      if (connection.connectionState === 'connected' && currentRoomRef.current?.directCall) {
+        setCallState('connected')
+      }
+      if (connection.connectionState === 'failed') {
+        connection.close()
+        peersRef.current.delete(peerId)
+        setRemoteStreams((current) => {
+          const next = { ...current }
+          delete next[peerId]
+          return next
+        })
+        setError('Voice connection failed. Check your network and try joining again.')
+      }
+    }
+    peersRef.current.set(peerId, connection)
+    return connection
+  }
+
+  async function createOffer(peerId, roomId) {
+    const connection = makePeerConnection(peerId, roomId)
+    if (connection.signalingState !== 'stable') return
+    try {
+      const offer = await connection.createOffer()
+      await connection.setLocalDescription(offer)
+      socket.emit('voice:signal', { roomId, toUserId: peerId, description: connection.localDescription })
+    } catch (offerError) {
+      setError(offerError.message || 'Could not start the voice connection.')
+    }
+  }
+
+  async function joinRoom(roomId, roomName, directCall = false, callRole = 'caller', joinListenOnly = false) {
+    setError('')
+    if (currentRoomRef.current?.id === roomId) return true
+    if (joiningRoomRef.current) return false
+    if (currentRoomRef.current) {
+      socket.emit('voice:room:leave', { roomId: currentRoomRef.current.id })
+      resetLocalVoice()
+    }
+    joiningRoomRef.current = true
+    const joinAttempt = ++joinAttemptRef.current
+
+    try {
+      const stream = joinListenOnly
+        ? null
+        : await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+      if (joinAttempt !== joinAttemptRef.current) {
+        stream?.getTracks().forEach((track) => track.stop())
+        return false
+      }
+      localStreamRef.current = stream
+      listenOnlyRef.current = joinListenOnly
+      setLocalStream(stream)
+      setListenOnly(joinListenOnly)
+      return await new Promise((resolve) => {
+        socket.emit('voice:room:join', { roomId, hasMic: Boolean(stream?.getAudioTracks().length) }, (result) => {
+          if (joinAttempt !== joinAttemptRef.current) {
+            socket.emit('voice:room:leave', { roomId })
+            stream?.getTracks().forEach((track) => track.stop())
+            resolve(false)
+            return
+          }
+          joiningRoomRef.current = false
+          if (result?.error) {
+            stream?.getTracks().forEach((track) => track.stop())
+            localStreamRef.current = null
+            listenOnlyRef.current = false
+            setLocalStream(null)
+            setListenOnly(false)
+            setError(result.error)
+            setCallState('')
+            if (directCall && currentCallRef.current) {
+              socket.emit(callRole === 'callee' ? 'voice:call:decline' : 'voice:call:cancel', {
+                callId: currentCallRef.current,
+              })
+            }
+            currentCallRef.current = null
+            resolve(false)
+            return
+          }
+
+          currentRoomRef.current = {
+            id: result.room.id,
+            name: result.room.name || roomName,
+            directCall,
+            listenOnly: joinListenOnly,
+            participants: result.room.participants,
+          }
+          setRoom(currentRoomRef.current)
+          setCallState(directCall ? 'connecting' : '')
+          for (const peer of result.peers || []) {
+            if (userId < peer.userId) createOffer(peer.userId, roomId)
+            else makePeerConnection(peer.userId, roomId)
+          }
+          refreshRooms()
+          resolve(true)
+        })
+      })
+    } catch (mediaError) {
+      if (joinAttempt !== joinAttemptRef.current) return false
+      joiningRoomRef.current = false
+      setCallState('')
+      if (directCall && currentCallRef.current) {
+        socket.emit(callRole === 'callee' ? 'voice:call:decline' : 'voice:call:cancel', {
+          callId: currentCallRef.current,
+        })
+        currentCallRef.current = null
+      }
+      setError(mediaError.name === 'NotAllowedError'
+        ? 'Allow microphone access in your browser to join voice.'
+        : 'Could not access a microphone on this device.')
+      return false
+    }
+  }
+
+  async function handleSignal({ roomId, fromUserId, description, candidate }) {
+    if (currentRoomRef.current?.id !== roomId) return
+    const connection = makePeerConnection(fromUserId, roomId)
+    try {
+      if (description) {
+        await connection.setRemoteDescription(description)
+        const queued = candidateQueueRef.current.get(fromUserId) || []
+        candidateQueueRef.current.delete(fromUserId)
+        for (const item of queued) await connection.addIceCandidate(item)
+
+        if (description.type === 'offer') {
+          const answer = await connection.createAnswer()
+          await connection.setLocalDescription(answer)
+          socket.emit('voice:signal', { roomId, toUserId: fromUserId, description: connection.localDescription })
+        }
+      }
+      if (candidate) {
+        if (connection.remoteDescription) await connection.addIceCandidate(candidate)
+        else candidateQueueRef.current.set(fromUserId, [...(candidateQueueRef.current.get(fromUserId) || []), candidate])
+      }
+    } catch (signalError) {
+      setError(signalError.message || 'Could not connect voice participants.')
+    }
+  }
+
+  useEffect(() => {
+    const onRoomsUpdated = () => refreshRooms()
+    const onPeerJoined = ({ roomId, userId: peerId, name, hasMic, muted }) => {
+      if (currentRoomRef.current?.id !== roomId) return
+      setRoom((current) => current ? {
+        ...current,
+        participants: [...current.participants.filter((person) => person.userId !== peerId), { userId: peerId, name, hasMic: Boolean(hasMic), muted: Boolean(muted) }],
+      } : current)
+      if (userId < peerId) createOffer(peerId, roomId)
+      else makePeerConnection(peerId, roomId)
+    }
+    const onPeerStatus = ({ roomId, userId: peerId, hasMic, muted }) => {
+      if (currentRoomRef.current?.id !== roomId) return
+      setRoom((current) => current ? {
+        ...current,
+        participants: current.participants.map((person) => person.userId === peerId ? { ...person, hasMic: Boolean(hasMic), muted: Boolean(muted) } : person),
+      } : current)
+    }
+    const onPeerLeft = ({ roomId, userId: peerId }) => {
+      if (currentRoomRef.current?.id !== roomId) return
+      peersRef.current.get(peerId)?.close()
+      peersRef.current.delete(peerId)
+      candidateQueueRef.current.delete(peerId)
+      setRemoteStreams((current) => {
+        const next = { ...current }
+        delete next[peerId]
+        return next
+      })
+      setRoom((current) => current ? {
+        ...current,
+        participants: current.participants.filter((person) => person.userId !== peerId),
+      } : current)
+    }
+    const onIncomingCall = (call) => {
+      currentCallRef.current = call.callId
+      setIncomingCall(call)
+      setCallState('incoming')
+    }
+    const onCallAccepted = ({ callId, roomId, roomName }) => {
+      if (currentCallRef.current !== callId) return
+      joinRoom(roomId, roomName, true)
+    }
+    const onCallDeclined = ({ callId }) => {
+      if (currentCallRef.current !== callId) return
+      resetLocalVoice()
+      setError('Your friend couldn’t take the call.')
+    }
+    const onCallEnded = ({ callId }) => {
+      if (currentCallRef.current !== callId) return
+      resetLocalVoice()
+    }
+    const onPresenceConnection = () => refreshRooms()
+
+    socket.on('voice:rooms:updated', onRoomsUpdated)
+    socket.on('voice:peer-joined', onPeerJoined)
+    socket.on('voice:peer-left', onPeerLeft)
+    socket.on('voice:peer-status', onPeerStatus)
+    socket.on('voice:signal', handleSignal)
+    socket.on('voice:call:incoming', onIncomingCall)
+    socket.on('voice:call:accepted', onCallAccepted)
+    socket.on('voice:call:declined', onCallDeclined)
+    socket.on('voice:call:ended', onCallEnded)
+    socket.on('connect', onPresenceConnection)
+    if (socket.connected) refreshRooms()
+
+    return () => {
+      socket.off('voice:rooms:updated', onRoomsUpdated)
+      socket.off('voice:peer-joined', onPeerJoined)
+      socket.off('voice:peer-left', onPeerLeft)
+      socket.off('voice:peer-status', onPeerStatus)
+      socket.off('voice:signal', handleSignal)
+      socket.off('voice:call:incoming', onIncomingCall)
+      socket.off('voice:call:accepted', onCallAccepted)
+      socket.off('voice:call:declined', onCallDeclined)
+      socket.off('voice:call:ended', onCallEnded)
+      socket.off('connect', onPresenceConnection)
+      resetLocalVoice()
+    }
+  // Socket listeners live for the signed-in user's session.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId])
+
+  function createRoom(name) {
+    return new Promise((resolve, reject) => {
+      socket.emit('voice:room:create', { name }, (result) => {
+        if (result?.error) {
+          setError(result.error)
+          reject(new Error(result.error))
+        } else {
+          resolve(result.room)
+        }
+      })
+    })
+  }
+
+  async function createAndJoinRoom(name, joinListenOnly = false) {
+    try {
+      const created = await createRoom(name)
+      const joined = await joinRoom(created.id, created.name, false, 'caller', joinListenOnly)
+      if (!joined) socket.emit('voice:room:delete', { roomId: created.id }, () => refreshRooms())
+      return joined
+    } catch {
+      return false
+    }
+  }
+
+  async function joinListedRoom(voiceRoom, joinListenOnly = false) {
+    return joinRoom(voiceRoom.id, voiceRoom.name, false, 'caller', joinListenOnly)
+  }
+
+  function startCall(friend, joinListenOnly = false) {
+    setError('')
+    socket.emit('voice:call:start', { friendId: friend._id }, (result) => {
+      if (result?.error) return setError(result.error)
+      currentCallRef.current = result.callId
+      setCallState('calling')
+      joinRoom(`CALL-${result.callId}`, `Call with ${friend.name}`, true, 'caller', joinListenOnly)
+    })
+  }
+
+  function acceptCall(joinListenOnly = false) {
+    if (!incomingCall) return
+    socket.emit('voice:call:accept', { callId: incomingCall.callId }, (result) => {
+      if (result?.error) return setError(result.error)
+      currentCallRef.current = incomingCall.callId
+      setIncomingCall(null)
+      joinRoom(result.roomId, result.roomName, true, 'callee', joinListenOnly)
+    })
+  }
+
+  function declineCall() {
+    if (incomingCall) socket.emit('voice:call:decline', { callId: incomingCall.callId })
+    resetLocalVoice()
+  }
+
+  function endVoice() {
+    if (incomingCall) {
+      socket.emit('voice:call:decline', { callId: incomingCall.callId })
+    } else if (currentRoomRef.current) {
+      socket.emit('voice:room:leave', { roomId: currentRoomRef.current.id })
+    } else if (currentCallRef.current) {
+      socket.emit('voice:call:cancel', { callId: currentCallRef.current })
+    }
+    resetLocalVoice()
+    refreshRooms()
+  }
+
+  function toggleMute() {
+    if (listenOnlyRef.current) return
+    const nextMuted = !muted
+    localStreamRef.current?.getAudioTracks().forEach((track) => { track.enabled = !nextMuted })
+    setMuted(nextMuted)
+    if (currentRoomRef.current) socket.emit('voice:mic:update', { roomId: currentRoomRef.current.id, muted: nextMuted })
+  }
+
+  async function toggleCamera() {
+    if (!currentRoomRef.current) return
+    const roomId = currentRoomRef.current.id
+    if (cameraOn) {
+      const currentStream = localStreamRef.current
+      for (const [peerId, connection] of peersRef.current) {
+        for (const sender of connection.getSenders()) {
+          if (sender.track?.kind === 'video') connection.removeTrack(sender)
+        }
+        createOffer(peerId, roomId)
+      }
+      currentStream?.getVideoTracks().forEach((track) => track.stop())
+      const nextStream = new MediaStream(currentStream?.getAudioTracks() || [])
+      localStreamRef.current = nextStream.getTracks().length ? nextStream : null
+      setLocalStream(localStreamRef.current)
+      setCameraOn(false)
+      return
+    }
+
+    try {
+      const videoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+      const videoTrack = videoStream.getVideoTracks()[0]
+      if (!videoTrack || !currentRoomRef.current || currentRoomRef.current.id !== roomId) {
+        videoTrack?.stop()
+        return
+      }
+      const nextStream = new MediaStream([...(localStreamRef.current?.getTracks() || []), videoTrack])
+      localStreamRef.current = nextStream
+      setLocalStream(nextStream)
+      setCameraOn(true)
+      for (const [peerId, connection] of peersRef.current) {
+        connection.addTrack(videoTrack, nextStream)
+        createOffer(peerId, roomId)
+      }
+    } catch (cameraError) {
+      setError(cameraError.name === 'NotAllowedError' ? 'Allow camera access in your browser to share video.' : 'Could not access a camera on this device.')
+    }
+  }
+
+  function clearError() {
+    setError('')
+  }
+
+  return {
+    userId,
+    rooms,
+    room,
+    localStream,
+    remoteStreams,
+    listenOnly,
+    muted,
+    cameraOn,
+    callState,
+    incomingCall,
+    error,
+    clearError,
+    refreshRooms,
+    createAndJoinRoom,
+    joinListedRoom,
+    startCall,
+    acceptCall,
+    declineCall,
+    endVoice,
+    toggleMute,
+    toggleCamera,
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WISH</string>
+    <string name="title_activity_main">WISH</string>
+    <string name="package_name">com.wish.social</string>
+    <string name="custom_url_scheme">com.wish.social</string>
+</resources>
