@@ -284,6 +284,12 @@ export default function useVoice(userId) {
       resetLocalVoice()
     }
     const onPresenceConnection = () => refreshRooms()
+    const onSocketDisconnect = () => {
+      if (currentRoomRef.current || joiningRoomRef.current) {
+        resetLocalVoice()
+        setError('Connection lost. Your voice session ended; rejoin the room when you are back online.')
+      }
+    }
 
     socket.on('voice:rooms:updated', onRoomsUpdated)
     socket.on('voice:peer-joined', onPeerJoined)
@@ -295,6 +301,7 @@ export default function useVoice(userId) {
     socket.on('voice:call:declined', onCallDeclined)
     socket.on('voice:call:ended', onCallEnded)
     socket.on('connect', onPresenceConnection)
+    socket.on('disconnect', onSocketDisconnect)
     if (socket.connected) refreshRooms()
 
     return () => {
@@ -308,6 +315,7 @@ export default function useVoice(userId) {
       socket.off('voice:call:declined', onCallDeclined)
       socket.off('voice:call:ended', onCallEnded)
       socket.off('connect', onPresenceConnection)
+      socket.off('disconnect', onSocketDisconnect)
       resetLocalVoice()
     }
   // Socket listeners live for the signed-in user's session.
