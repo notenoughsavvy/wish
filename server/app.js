@@ -11,6 +11,7 @@ const calendarRoutes = require('./routes/calendar')
 const notificationRoutes = require('./routes/notifications')
 const gamingRoutes = require('./routes/gaming')
 const gifRoutes = require('./routes/gifs')
+const voiceRoutes = require('./routes/voice')
 
 const app = express()
 
@@ -55,6 +56,7 @@ app.use('/api/calendar/events', calendarRoutes)
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/gaming', gamingRoutes)
 app.use('/api/gifs', gifRoutes)
+app.use('/api/voice', voiceRoutes)
 
 const clientDist = path.resolve(__dirname, '../client/dist')
 app.use(express.static(clientDist, { index: false }))
