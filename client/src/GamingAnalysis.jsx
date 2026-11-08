@@ -9,7 +9,8 @@ const WIDGETS = [
   ['gpu', 'GPU usage', '◈'], ['temperature', 'GPU temperature', '♨'], ['vram', 'VRAM usage', '▤'],
   ['memory', 'Memory usage', '▥'], ['network', 'Network link', '⌁'], ['specs', 'Device specs', '⌘'],
 ]
-const DEFAULT_WIDGETS = ['clock', 'fps', 'cpu', 'gpu', 'temperature', 'vram', 'memory', 'specs']
+const DEFAULT_WIDGETS = ['clock', 'game', 'playtime', 'fps', 'cpu', 'gpu', 'temperature', 'vram', 'memory', 'network', 'specs']
+const MOBILE_DEFAULT_WIDGETS = ['clock', 'game', 'playtime', 'network', 'specs']
 const fmt = (value, unit = '') => Number.isFinite(value) ? `${Math.round(value * 10) / 10}${unit}` : 'PC companion needed'
 
 function readBrowserDevice() {
@@ -79,7 +80,7 @@ export default function GamingAnalysis({ api, friends, userId }) {
   })
   const storageKey = `wishGamingWidgets:${userId}`
   const [widgets, setWidgets] = useState(() => {
-    try { const stored = JSON.parse(localStorage.getItem(storageKey)); return Array.isArray(stored) ? stored.filter((id) => WIDGETS.some(([key]) => key === id)) : DEFAULT_WIDGETS } catch { return DEFAULT_WIDGETS }
+    try { const stored = JSON.parse(localStorage.getItem(storageKey)); return Array.isArray(stored) ? stored.filter((id) => WIDGETS.some(([key]) => key === id)) : ['Phone', 'Tablet'].includes(browserDevice.hardware.deviceType) ? MOBILE_DEFAULT_WIDGETS : DEFAULT_WIDGETS } catch { return DEFAULT_WIDGETS }
   })
   const shareRef = useRef(false)
   const companionRef = useRef(false)
