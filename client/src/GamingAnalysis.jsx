@@ -144,10 +144,11 @@ export default function GamingAnalysis({ api, friends, userId }) {
     const refreshWhenVisible = () => {
       if (document.visibilityState === 'visible') refreshAndroidGames()
     }
-    refreshAndroidGames()
+    const initialRefresh = window.setTimeout(() => refreshAndroidGames(), 0)
     window.addEventListener('focus', refreshWhenVisible)
     document.addEventListener('visibilitychange', refreshWhenVisible)
     return () => {
+      window.clearTimeout(initialRefresh)
       window.removeEventListener('focus', refreshWhenVisible)
       document.removeEventListener('visibilitychange', refreshWhenVisible)
     }
@@ -212,7 +213,9 @@ export default function GamingAnalysis({ api, friends, userId }) {
   }, [browserDevice, isAndroid])
 
   useEffect(() => {
-    if (isAndroid && profile?.shareWithFriends) refreshAndroidGames()
+    if (!isAndroid || !profile?.shareWithFriends) return undefined
+    const timer = window.setTimeout(() => refreshAndroidGames(), 0)
+    return () => window.clearTimeout(timer)
   }, [isAndroid, profile?.shareWithFriends, refreshAndroidGames])
 
   async function toggleSharing(event) {
