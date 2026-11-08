@@ -11,3 +11,5 @@ body {
   background: #0d0d14;
   color: white;
 }
+
+body { margin:0; min-width:320px; min-height:100vh; background:#100d20; color:#f4efff; font-family:Inter,Arial,sans-serif; }
