@@ -7,7 +7,6 @@ import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
 import CalendarView from './CalendarView'
 import GamingAnalysis from './GamingAnalysis'
-import MessageWidgets from './MessageWidgets'
 import { apiFetch } from './apiFetch'
 import './App.css'
 import './Dribbble.css'
@@ -72,6 +71,8 @@ export default function ChatApp({ user, onLogout }) {
   const themeUserKey = user?._id || user?.id || 'default'
   const [profile, setProfile] = useState(user || {})
   const [friends, setFriends] = useState([])
+  const [homeSearch, setHomeSearch] = useState('')
+  const [likedMessages, setLikedMessages] = useState({})
   const [unreadCounts, setUnreadCounts] = useState({})
   const [onlineIds, setOnlineIds] = useState(() => new Set())
   const [requests, setRequests] = useState([])
@@ -669,6 +670,7 @@ export default function ChatApp({ user, onLogout }) {
 
   const clearCalendarTarget = useCallback(() => setCalendarTargetEventId(''), [])
 
+  const homeFriends = [...friends].filter((friend) => `${friend.name || ''} ${friend.wishId || ''} ${friend.email || ''}`.toLowerCase().includes(homeSearch.trim().toLowerCase())).sort((a, b) => Number(onlineIds.has(b._id)) - Number(onlineIds.has(a._id)) || (a.name || '').localeCompare(b.name || ''))
   const incomingIds = new Set(requests.map((request) => request.from?._id))
   const totalUnread = Object.values(unreadCounts).reduce((total, count) => total + count, 0)
   const activeTheme = messageThemes.find((item) => item.id === messageTheme) || messageThemes[0]
@@ -878,7 +880,6 @@ export default function ChatApp({ user, onLogout }) {
           </section>
         ) : (
           <section className="wish-chat-area">
-            <MessageWidgets userId={myId} />
             {selectedFriend ? (
               <>
                 <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
@@ -901,6 +902,7 @@ export default function ChatApp({ user, onLogout }) {
                           {item.text && <p style={MESSAGE_FONT_STYLES[item.fontStyle] || MESSAGE_FONT_STYLES.default}>{item.text}</p>}
                         </>}
                         <time>{new Date(item.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
+                        <button type="button" className={likedMessages[item.id || item._id] ? 'wish-message-like liked' : 'wish-message-like'} aria-label={likedMessages[item.id || item._id] ? 'Unlike message' : 'Like message'} aria-pressed={Boolean(likedMessages[item.id || item._id])} onClick={() => setLikedMessages((current) => ({ ...current, [item.id || item._id]: !current[item.id || item._id] }))}>{likedMessages[item.id || item._id] ? '♥' : '♡'}</button>
                       </div>
                     }) : <div className="wish-chat-empty"><span>🌷</span><h3>Say hello to {selectedFriend.name}</h3><p>Your messages will stay here so you can pick up anytime.</p></div>}
                   <span className="wish-messages-end" ref={messagesEndRef} />
@@ -931,7 +933,23 @@ export default function ChatApp({ user, onLogout }) {
                 </form>
               </>
             ) : (
-              <div className="wish-chat-empty wish-first-chat"><span>💌</span><h2>Your conversations start here</h2><p>Pick a friend from your sidebar to start chatting. Add people from Friends &amp; discovery whenever you’re ready.</p></div>
+              <section className="wish-home-view">
+                <div className="wish-home-intro">
+                  <div><span className="wish-eyebrow">YOUR LITTLE UNIVERSE</span><h2>People you love, <em>all here.</em></h2><p>Your friends are one tap away. Pick someone and say hello.</p></div>
+                  <button type="button" className="wish-home-add" onClick={() => navigateTo('friends')}>＋ Find friends</button>
+                </div>
+                <div className="wish-home-toolbar">
+                  <div><strong>Your friends</strong><span>{friends.length} in your circle</span></div>
+                  <label className="wish-home-search"><span>⌕</span><input value={homeSearch} onChange={(event) => setHomeSearch(event.target.value)} placeholder="Search friends" aria-label="Search your friends" /></label>
+                </div>
+                {friends.length ? homeFriends.length ? <div className="wish-home-friends">
+                  {homeFriends.map((friend) => <button type="button" className="wish-home-friend" key={friend._id} onClick={() => openConversation(friend)}>
+                    <span className="wish-home-avatar"><Avatar person={friend} /><i className={onlineIds.has(friend._id) ? 'online' : ''} /></span>
+                    <span className="wish-home-friend-copy"><strong>{friend.name}</strong><small>{onlineIds.has(friend._id) ? '● Online now' : friend.wishId || friend.email || 'Your WISH friend'}</small></span>
+                    {unreadCounts[friend._id] > 0 ? <span className="wish-home-unread">{unreadCounts[friend._id]} new</span> : <span className="wish-home-arrow">↗</span>}
+                  </button>)}
+                </div> : <p className="wish-home-empty">No friends match that search.</p> : <div className="wish-home-empty"><span>✦</span><h3>Your circle starts here</h3><p>Add your first friend and your private chats will live here.</p><button type="button" onClick={() => navigateTo('friends')}>Discover friends</button></div>}
+              </section>
             )}
           </section>
         )}
