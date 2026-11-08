@@ -297,3 +297,47 @@
   .wish-app:not(.chat-open) .wish-header p { font-size:10px; }
   .wish-app:not(.chat-open) .wish-theme-trigger { max-width:38px; overflow:hidden; white-space:nowrap; }
 }
+
+
+/* WISH home — friend-first landing, using the real friends and presence data. */
+.wish-app .wish-home-view { position:relative; z-index:1; width:min(100%,920px); margin:0 auto; padding:clamp(18px,3vw,34px) 0 42px; }
+.wish-app .wish-home-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:8px 0 28px; }
+.wish-app .wish-home-intro h2 { margin:9px 0 7px; color:#f7f2ff; font-size:clamp(27px,4vw,42px); line-height:1.08; letter-spacing:-.065em; }
+.wish-app .wish-home-intro h2 em { color:#c5aaff; font-style:normal; }
+.wish-app .wish-home-intro p { color:#a79bb9; font-size:12px; }
+.wish-app .wish-home-add,.wish-app .wish-home-empty button { padding:11px 15px; border:1px solid #c6adff35; border-radius:12px; color:#f6efff; background:linear-gradient(120deg,#a78bfa,#7654d5); font-size:11px; font-weight:750; white-space:nowrap; }
+.wish-app .wish-home-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 12px; }
+.wish-app .wish-home-toolbar>div { display:grid; gap:3px; }
+.wish-app .wish-home-toolbar strong { color:#f4efff; font-size:15px; }
+.wish-app .wish-home-toolbar>div span { color:#9287a5; font-size:10px; }
+.wish-app .wish-home-search { display:flex; align-items:center; gap:8px; width:min(250px,52%); padding:0 12px; border:1px solid var(--wish-line); border-radius:12px; background:#171321; color:#b9a9d3; }
+.wish-app .wish-home-search input { width:100%; min-width:0; padding:10px 0; border:0; outline:0; background:transparent; color:#f7f2ff; font-size:11px; }
+.wish-app .wish-home-friends { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.wish-app .wish-home-friend { display:flex; align-items:center; gap:12px; min-width:0; padding:13px; border:1px solid var(--wish-line); border-radius:16px; text-align:left; background:linear-gradient(145deg,#211b30,#15121f); color:#f7f2ff; }
+.wish-app .wish-home-friend:hover { border-color:#b99aff66; background:#29213b; transform:translateY(-1px); }
+.wish-app .wish-home-avatar { position:relative; flex:0 0 46px; }
+.wish-app .wish-home-avatar .wish-avatar { width:46px; height:46px; }
+.wish-app .wish-home-avatar i { position:absolute; right:0; bottom:1px; width:11px; height:11px; border:2px solid #211b30; border-radius:50%; background:#655d70; }
+.wish-app .wish-home-avatar i.online { background:#55e5a2; box-shadow:0 0 10px #55e5a2aa; }
+.wish-app .wish-home-friend-copy { display:grid; min-width:0; flex:1; gap:5px; }
+.wish-app .wish-home-friend-copy strong { overflow:hidden; color:#f7f2ff; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.wish-app .wish-home-friend-copy small { overflow:hidden; color:#a89db9; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+.wish-app .wish-home-arrow { color:#bca5ee; font-size:17px; }
+.wish-app .wish-home-unread { padding:5px 7px; border-radius:99px; background:#8d5cf6; color:white; font-size:9px; white-space:nowrap; }
+.wish-app .wish-home-empty { display:grid; justify-items:center; gap:9px; padding:42px 18px; border:1px dashed #b99aff35; border-radius:18px; color:#a89db9; text-align:center; }
+.wish-app .wish-home-empty>span { color:#c5aaff; font-size:28px; }
+.wish-app .wish-home-empty h3 { color:#f5efff; font-size:17px; }
+.wish-app .wish-home-empty p { max-width:34ch; font-size:11px; line-height:1.6; }
+.wish-app .wish-message-like { float:right; margin:5px 0 0 10px; padding:2px 5px; border:0; border-radius:8px; background:transparent; color:#c7badc; font-size:17px; line-height:1; }
+.wish-app .wish-message-like.liked { color:#ff8aa8; background:#ff8aa81c; }
+.wish-app.chat-open .wish-message-like { display:inline-grid; place-items:center; }
+@media(max-width:700px) {
+ .wish-app .wish-home-view { padding:18px 0 28px; }
+ .wish-app .wish-home-intro { align-items:flex-start; flex-direction:column; gap:14px; padding:6px 0 22px; }
+ .wish-app .wish-home-intro h2 { font-size:30px; }
+ .wish-app .wish-home-add { padding:10px 13px; }
+ .wish-app .wish-home-toolbar { align-items:flex-start; flex-direction:column; }
+ .wish-app .wish-home-search { width:100%; }
+ .wish-app .wish-home-friends { grid-template-columns:1fr; gap:8px; }
+ .wish-app .wish-home-friend { padding:11px; border-radius:14px; }
+}
