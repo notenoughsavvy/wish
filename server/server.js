@@ -181,7 +181,9 @@ io.on('connection', (socket) => {
           vramUsedMB: number(usage.vramUsedMB, 1048576), gpuTemperatureC: number(usage.gpuTemperatureC, 150), thermalZoneC: number(usage.thermalZoneC, 150), fps: number(usage.fps, 1000),
         },
         game: payload.game && typeof payload.game.name === 'string' ? {
-          name: string(payload.game.name, 100), playedMinutes: number(payload.game.playedMinutes, 10000000),
+          name: string(payload.game.name, 100),
+          playedMinutes: number(payload.game.playedMinutes, 10000000),
+          status: payload.game.status === 'recent' ? 'recent' : 'live',
         } : null,
         timestamp: Date.now(),
       }
