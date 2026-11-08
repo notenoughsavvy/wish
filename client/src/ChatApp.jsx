@@ -10,6 +10,7 @@ import GamingAnalysis from './GamingAnalysis'
 import MessageWidgets from './MessageWidgets'
 import { apiFetch } from './apiFetch'
 import './App.css'
+import './Dribbble.css'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
@@ -678,7 +679,7 @@ export default function ChatApp({ user, onLogout }) {
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
 
   return (
-    <div className="wish-app" ref={appRef} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
+    <div className={`wish-app ${selectedFriend && activeView === 'messages' ? 'chat-open' : ''}`} ref={appRef} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
       {cursorTrail && activeView === 'messages' && <CursorTrail targetRef={appRef} effect={cursorEffect} />}
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
@@ -880,7 +881,7 @@ export default function ChatApp({ user, onLogout }) {
             <MessageWidgets userId={myId} />
             {selectedFriend ? (
               <>
-                <div className="wish-conversation-heading"><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
+                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
                 <div className="wish-messages" aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
