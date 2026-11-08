@@ -9,6 +9,11 @@ const wallpapers = [
   { id: 'mountains', name: 'Mountains', category: 'Nature', icon: '▲', caption: 'Misty layers at dawn' },
   { id: 'cyber', name: 'Cyber city', category: 'Neon', icon: '⌁', caption: 'Neon lines pulsing after dark' },
   { id: 'sunset', name: 'Sunset', category: 'Calm', icon: '☼', caption: 'A warm horizon glow' },
+  { id: 'pixel-bloom', name: 'Pixel Bloom', category: 'Android', icon: '✿', caption: 'Soft botanical shapes with a Pixel-inspired glow' },
+  { id: 'material-flow', name: 'Material Flow', category: 'Android', icon: '◌', caption: 'Fluid Material You color fields' },
+  { id: 'pixel-sky', name: 'Pixel Sky', category: 'Android', icon: '☁', caption: 'Airy sky gradients and sculpted clouds' },
+  { id: 'android-aurora', name: 'Android Aurora', category: 'Android', icon: '〰', caption: 'Layered aurora ribbons in rich color' },
+  { id: 'pixel-prism', name: 'Pixel Prism', category: 'Android', icon: '◇', caption: 'Geometric light and glassy color' },
   { id: 'rdr2', name: 'Red Dead Redemption', category: 'Gaming', icon: '🤠', caption: 'Frontier dusk, dust, and campfire glow' },
   { id: 'cyberpunk2077', name: 'Cyberpunk 2077', category: 'Gaming', icon: '◉', caption: 'Neon rain and Night City energy' },
   { id: 'gta', name: 'Grand Theft Auto', category: 'Gaming', icon: '🚘', caption: 'Violet city lights and sunset drives' },
@@ -74,6 +79,9 @@ const sceneTints = [
   ['#111521', '#363a62', '#f1e1b0'], ['#1e2631', '#466758', '#c3dd9d'], ['#1d192b', '#734768', '#f3a5c7'], ['#111a28', '#555b78', '#bcd9fb'],
 ]
 const franchiseTints = {
+  'pixel-bloom': ['#172a32', '#397b75', '#c3e9b5'], 'material-flow': ['#211b35', '#7456a8', '#e1b9f3'],
+  'pixel-sky': ['#172b45', '#477eaa', '#d5edff'], 'android-aurora': ['#111d36', '#356b82', '#8de8d1'],
+  'pixel-prism': ['#211d38', '#6b559b', '#f1c8ed'],
   rdr2: ['#241914', '#80502d', '#ffd080'], cyberpunk2077: ['#080d28', '#6b1c76', '#30efff'],
   gta: ['#20152f', '#ad3f76', '#ffd27d'], minecraft: ['#10241b', '#4a7d43', '#d5ea9c'],
   eldenring: ['#201c18', '#78633a', '#ffe4a0'], valorant: ['#171629', '#a33450', '#ff6681'],
