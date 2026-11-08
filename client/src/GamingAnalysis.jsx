@@ -4,7 +4,7 @@ import socket from './socket'
 const WIDGETS = [
   ['clock', 'Local clock', '◷'], ['game', 'Current game', '🎮'], ['playtime', 'Session time', '◴'], ['fps', 'Game FPS', '▦'], ['cpu', 'CPU usage', '⌁'],
   ['gpu', 'GPU usage', '◈'], ['temperature', 'GPU temperature', '♨'], ['vram', 'VRAM usage', '▤'],
-  ['memory', 'Memory usage', '▥'], ['specs', 'My PC specs', '⌘'],
+  ['memory', 'Memory usage', '▥'], ['network', 'Network link', '⌁'], ['specs', 'Device specs', '⌘'],
 ]
 const DEFAULT_WIDGETS = ['clock', 'fps', 'cpu', 'gpu', 'temperature', 'vram', 'memory', 'specs']
 const fmt = (value, unit = '') => Number.isFinite(value) ? `${Math.round(value * 10) / 10}${unit}` : 'PC companion needed'
@@ -42,10 +42,13 @@ function readBrowserDevice() {
 function Metric({ id, usage, hardware, game }) {
   const values = {
     clock: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-    fps: fmt(usage?.gameFps, ' FPS'), game: game?.name || 'No game detected',
+    fps: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.gameFps, ' FPS'),
+    game: game?.name || (['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Game activity unavailable' : 'No game detected'),
     playtime: game ? `${Math.floor(game.playedMinutes / 60)}h ${game.playedMinutes % 60}m` : 'Not playing',
-    cpu: fmt(usage?.cpuPercent, '%'), gpu: fmt(usage?.gpuPercent, '%'),
-    temperature: fmt(usage?.gpuTemperatureC, '°C'), vram: usage?.vramUsedMB == null ? 'PC companion needed' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware?.totalVramMB / 1024, ' GB'))}`,
+    cpu: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.cpuPercent, '%'),
+    gpu: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.gpuPercent, '%'),
+    temperature: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.gpuTemperatureC, '°C'),
+    vram: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : usage?.vramUsedMB == null ? 'PC companion needed' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware?.totalVramMB / 1024, ' GB'))}`,
     memory: usage?.memoryUsedGB == null ? 'PC companion needed' : `${fmt(usage.memoryUsedGB, ' / ' + fmt(hardware?.totalRamGB, ' GB'))}`,
     specs: `${hardware?.cpuModel || 'CPU unavailable'} · ${hardware?.gpuModel || 'GPU unavailable'} · ${fmt(hardware?.totalRamGB, ' GB RAM')}`,
   }
@@ -122,6 +125,7 @@ export default function GamingAnalysis({ api, friends, userId }) {
   }, [friendIds])
 
   useEffect(() => {
+    if (browserDevice.hardware.deviceType !== 'PC browser') return undefined
     let cancelled = false
     let timer
     const poll = async () => {
@@ -141,7 +145,7 @@ export default function GamingAnalysis({ api, friends, userId }) {
     }
     poll()
     return () => { cancelled = true; window.clearTimeout(timer) }
-  }, [])
+  }, [browserDevice.hardware.deviceType])
 
   useEffect(() => {
     const shareBrowserDevice = () => {
@@ -165,9 +169,10 @@ export default function GamingAnalysis({ api, friends, userId }) {
 
   return <section className="gaming-analysis">
     <div className="gaming-overview"><div><span className="wish-eyebrow">YOUR CREW · LIVE SETUP</span><h2>Gaming Analysis</h2><p>Hardware, performance, and what your friends are gaming on.</p></div><div className={`gaming-live-pill ${online ? 'online' : ''}`}><i />{online ? 'PC companion live' : `${browserDevice.hardware.deviceType} connected`}</div></div>
-    <div className="gaming-share-card"><div><strong>Share my device and PC stats</strong><p>Accepted friends see browser device info from your phone. Game, FPS, CPU/GPU load, and PC temperatures need the Windows companion.</p></div><label className="gaming-switch"><input type="checkbox" checked={Boolean(profile?.shareWithFriends)} onChange={toggleSharing} /><span /></label></div>
-    {!online && <div className="gaming-agent-hint"><b>Connect your PC</b><span>{companionError || 'Start the WISH Gaming Companion to read local specs and the active game. Sharing remains opt in.'}</span><code>npm run gaming-agent</code></div>}
-    <div className="gaming-agent-hint"><b>Enable live game stats</b><span>On your Windows gaming PC, install PresentMon, then run the companion as administrator. It reads the foreground game, session time, and FPS. Phone browsers can share estimated device details, but Android does not expose game FPS or GPU sensors to a website.</span><a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a><code>npm run gaming-agent:admin</code></div>
+    <div className="gaming-share-card"><div><strong>Share my device and gaming stats</strong><p>Accepted friends can see the device information this app is allowed to access. PC game/FPS telemetry needs the optional Windows companion; Android does not expose other apps’ live FPS to a website.</p></div><label className="gaming-switch"><input type="checkbox" checked={Boolean(profile?.shareWithFriends)} onChange={toggleSharing} /><span /></label></div>
+    {browserDevice.hardware.deviceType === 'PC browser' && !online && <div className="gaming-agent-hint"><b>Optional PC companion</b><span>{companionError || 'Start the WISH Gaming Companion to read local specs and the active game. Sharing remains opt in.'}</span><code>npm run gaming-agent</code></div>}
+    {browserDevice.hardware.deviceType === 'PC browser' && <div className="gaming-agent-hint"><b>Enable live PC game stats</b><span>On your Windows gaming PC, install PresentMon, then run the companion as administrator. This is optional and only needed for PC process/FPS telemetry.</span><a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a><code>npm run gaming-agent:admin</code></div>}
+    {['Phone', 'Tablet'].includes(browserDevice.hardware.deviceType) && <div className="gaming-agent-hint"><b>No extra companion app needed</b><span>WISH can share browser-reported device details. Android does not let a website inspect another app’s live game, FPS, GPU load, or temperature. Automatic mobile game detection would need a native Android feature and your explicit Usage Access permission.</span></div>}
     {companionError && <p className="gaming-error">{companionError}</p>}
     <div className="gaming-widget-toolbar"><div><span>YOUR DASHBOARD</span><h3>Widgets</h3></div><details><summary>＋ Add widgets</summary><div className="gaming-widget-menu">{WIDGETS.map(([id, title]) => <label key={id}><input type="checkbox" checked={widgets.includes(id)} onChange={() => toggleWidget(id)} />{title}</label>)}</div></details></div>
     <div className="gaming-widget-grid">{widgets.map((id) => { const item = WIDGETS.find(([key]) => key === id); const ownHardwareView = ownHardware || browserDevice.hardware; return <article className={`gaming-widget gaming-widget-${id}`} key={id}><header><span>{item[2]} {item[1]}</span><button aria-label={`Remove ${item[1]} widget`} onClick={() => toggleWidget(id)}>×</button></header><strong>{id === 'clock' ? clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : id === 'specs' && !ownHardware ? `${browserDevice.hardware.deviceType} · ${browserDevice.hardware.cpuCores || '—'} cores · ${browserDevice.hardware.deviceMemoryGB || '—'} GB RAM estimate` : <Metric id={id} usage={ownUsage} hardware={ownHardwareView} game={ownGame} />}</strong>{id === 'network' && <small>{networkStatus.type ? `${networkStatus.type.toUpperCase()} · ` : ''}{networkStatus.downlink == null ? 'Live network speed unavailable in this browser' : `${networkStatus.downlink.toFixed(1)} Mbps estimated link speed`}</small>}{id === 'fps' && !ownUsage.gameFps && <small>True game FPS needs PresentMon installed and the companion running as administrator. <a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a></small>}{id === 'specs' && !ownHardware && <small>Phone and tablet figures are limited browser estimates. No mobile game FPS or GPU sensors are available to a website.</small>}</article> })}</div>
