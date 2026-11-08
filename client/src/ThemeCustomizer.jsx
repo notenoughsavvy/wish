@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { messageThemes } from './messageThemes'
 
-const categories = ['All', 'Gaming', 'Anime', 'Calm', 'Dark', 'Nature', 'Cosmic', 'Neon']
+const categories = ['All', 'Android', 'Gaming', 'Anime', 'Calm', 'Dark', 'Nature', 'Cosmic', 'Neon']
 
 export default function ThemeCustomizer({ theme, onThemeChange, wallpaperSelection, onWallpaperSelectionChange, userKey, motion, onMotionChange, cursorTrail, onCursorTrailChange, cursorEffect, onCursorEffectChange, onClose }) {
   const [category, setCategory] = useState('All')
