@@ -3,7 +3,10 @@ import socket from './socket'
 
 const peerConfig = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+  iceCandidatePoolSize: 4,
 }
+
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 export default function useVoice(userId) {
   const [rooms, setRooms] = useState([])
@@ -25,6 +28,25 @@ export default function useVoice(userId) {
   const listenOnlyRef = useRef(false)
   const peersRef = useRef(new Map())
   const candidateQueueRef = useRef(new Map())
+  const iceServersRef = useRef(peerConfig.iceServers)
+
+  async function loadIceServers() {
+    const token = localStorage.getItem('wishToken')
+    if (!token) return
+
+    try {
+      const response = await fetch(`${API}/voice/ice-servers`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      if (!response.ok) return
+      const data = await response.json()
+      if (Array.isArray(data.iceServers) && data.iceServers.length) {
+        iceServersRef.current = data.iceServers
+      }
+    } catch {
+      // Keep the public STUN fallback when the ICE configuration endpoint is unavailable.
+    }
+  }
 
   function refreshRooms() {
     if (!socket.connected) return
@@ -56,15 +78,18 @@ export default function useVoice(userId) {
     const existing = peersRef.current.get(peerId)
     if (existing) return existing
 
-    const connection = new RTCPeerConnection(peerConfig)
+    const connection = new RTCPeerConnection({ ...peerConfig, iceServers: iceServersRef.current })
     const tracks = localStreamRef.current?.getTracks() || []
     if (tracks.length) tracks.forEach((track) => connection.addTrack(track, localStreamRef.current))
     else connection.addTransceiver('audio', { direction: 'recvonly' })
     connection.onicecandidate = ({ candidate }) => {
       if (candidate) socket.emit('voice:signal', { roomId, toUserId: peerId, candidate })
     }
-    connection.ontrack = ({ streams }) => {
-      if (streams[0]) setRemoteStreams((current) => ({ ...current, [peerId]: streams[0] }))
+    connection.ontrack = (event) => {
+      const remoteStream = event.streams?.[0] || new MediaStream([event.track])
+      setRemoteStreams((current) => current[peerId] === remoteStream
+        ? current
+        : { ...current, [peerId]: remoteStream })
     }
     connection.onconnectionstatechange = () => {
       if (connection.connectionState === 'connected' && currentRoomRef.current?.directCall) {
@@ -109,9 +134,10 @@ export default function useVoice(userId) {
     const joinAttempt = ++joinAttemptRef.current
 
     try {
+      await loadIceServers()
       const stream = joinListenOnly
         ? null
-        : await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+        : await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false })
       if (joinAttempt !== joinAttemptRef.current) {
         stream?.getTracks().forEach((track) => track.stop())
         return false
