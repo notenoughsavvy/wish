@@ -5,7 +5,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 const GamingStats = registerPlugin('GamingStats')
 
 const WIDGETS = [
-  ['clock', 'Local clock', '◷'], ['game', 'Current game', '🎮'], ['playtime', 'Session time', '◴'], ['fps', 'Game FPS', '▦'], ['cpu', 'CPU usage', '⌁'],
+  ['clock', 'Local clock', '◷'], ['game', 'Game activity', '🎮'], ['playtime', 'Playtime', '◴'], ['fps', 'Game FPS', '▦'], ['cpu', 'CPU usage', '⌁'],
   ['gpu', 'GPU usage', '◈'], ['temperature', 'GPU temperature', '♨'], ['vram', 'VRAM usage', '▤'],
   ['memory', 'Memory usage', '▥'], ['network', 'Network link', '⌁'], ['specs', 'Device specs', '⌘'],
 ]
@@ -36,7 +36,7 @@ function readBrowserDevice() {
       screenHeight: window.screen?.height || 0,
     },
     usage: {
-      memoryUsedGB: Number.isFinite(deviceMemoryGB) ? deviceMemoryGB : null,
+      memoryUsedGB: null,
     },
     game: null,
   }
@@ -52,7 +52,7 @@ function Metric({ id, usage, hardware, game }) {
     gpu: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.gpuPercent, '%'),
     temperature: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : fmt(usage?.gpuTemperatureC, '°C'),
     vram: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : usage?.vramUsedMB == null ? 'PC companion needed' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware?.totalVramMB / 1024, ' GB'))}`,
-    memory: usage?.memoryUsedGB == null ? 'PC companion needed' : `${fmt(usage.memoryUsedGB, ' / ' + fmt(hardware?.totalRamGB, ' GB'))}`,
+    memory: ['Phone', 'Tablet'].includes(hardware?.deviceType) ? 'Not exposed by Android' : usage?.memoryUsedGB == null ? 'PC companion needed' : `${fmt(usage.memoryUsedGB, ' / ' + fmt(hardware?.totalRamGB, ' GB'))}`,
     specs: `${hardware?.cpuModel || 'CPU unavailable'} · ${hardware?.gpuModel || 'GPU unavailable'} · ${fmt(hardware?.totalRamGB, ' GB RAM')}`,
   }
   return <>{values[id] ?? 'PC companion needed'}</>
@@ -203,12 +203,16 @@ export default function GamingAnalysis({ api, friends, userId }) {
 
   useEffect(() => {
     const shareBrowserDevice = () => {
-      if (shareRef.current && !companionRef.current) socket.emit('gaming:telemetry:share', browserDevice)
+      if (!isAndroid && shareRef.current && !companionRef.current) socket.emit('gaming:telemetry:share', browserDevice)
     }
     shareBrowserDevice()
     const timer = window.setInterval(shareBrowserDevice, 10000)
     return () => window.clearInterval(timer)
-  }, [browserDevice])
+  }, [browserDevice, isAndroid])
+
+  useEffect(() => {
+    if (isAndroid && profile?.shareWithFriends) refreshAndroidGames()
+  }, [isAndroid, profile?.shareWithFriends, refreshAndroidGames])
 
   async function toggleSharing(event) {
     const enabled = event.target.checked
