@@ -2584,7 +2584,8 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
 }
 
 
-/* WISH mobile-first layout: compact bottom navigation and full-width views. */
+
+/* WISH mobile experience: responsive app shell, thumb navigation and page layouts. */
 @media (max-width: 760px) {
   html, body, #root {
     width: 100%;
@@ -2601,6 +2602,7 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     overflow: hidden;
   }
 
+  /* Persistent bottom navigation replaces the desktop rail. */
   .wish-sidebar {
     position: fixed;
     z-index: 1000;
@@ -2608,12 +2610,12 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     display: block;
     width: 100%;
     min-width: 0;
-    height: calc(68px + env(safe-area-inset-bottom, 0px));
+    height: calc(70px + env(safe-area-inset-bottom, 0px));
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--theme-border, rgba(255,255,255,.14));
-    border-right: 0;
-    background: var(--theme-panel-solid, #211d2b);
-    box-shadow: 0 -8px 28px rgba(0,0,0,.18);
+    border: 0;
+    border-top: 1px solid var(--theme-border);
+    background: var(--theme-panel-solid);
+    box-shadow: 0 -8px 28px rgba(0,0,0,.2);
     backdrop-filter: blur(22px);
   }
 
@@ -2641,7 +2643,7 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     display: flex;
     flex: 1 1 0;
     min-width: 0;
-    min-height: 50px;
+    min-height: 52px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -2649,29 +2651,29 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     margin: 0;
     padding: 5px 2px;
     border-radius: 13px;
-    color: var(--theme-muted, #c2b8d2);
+    color: var(--theme-muted);
     font-size: 10px;
     line-height: 1.1;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .wish-sidebar .wish-menu-item span:first-child {
     display: block;
     font-size: 19px;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .wish-sidebar .wish-menu-item.active {
-    background: var(--theme-soft, rgba(181,154,228,.16));
-    color: var(--theme-accent-strong, #c2a8ff);
+    background: var(--theme-soft);
+    color: var(--theme-accent-strong);
     box-shadow: none;
   }
 
   .wish-sidebar .wish-count {
     position: absolute;
-    top: 1px;
-    right: calc(50% - 23px);
+    top: 0;
+    right: calc(50% - 25px);
     min-width: 16px;
     height: 16px;
     margin: 0;
@@ -2680,17 +2682,20 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
   }
 
   .wish-main {
+    display: flex;
     width: 100%;
     height: 100dvh;
     min-width: 0;
     min-height: 0;
-    padding: max(12px, env(safe-area-inset-top, 0px)) 14px calc(84px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 14px calc(82px + env(safe-area-inset-bottom, 0px));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior-y: contain;
   }
 
   .wish-header {
+    flex: 0 0 auto;
     align-items: flex-start;
     gap: 10px;
     padding-bottom: 14px;
@@ -2717,51 +2722,141 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     gap: 7px;
   }
 
+  .wish-profile-button,
+  .wish-theme-trigger {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
   .wish-logout {
     display: none !important;
   }
 
+  /* Chat gets its own scroll region; composer stays visible above navigation. */
+  .wish-main:has(.wish-chat-area) {
+    overflow: hidden;
+  }
+
   .wish-chat-area {
+    display: flex;
+    flex: 1 1 auto;
     min-height: 0;
     height: auto;
+    flex-direction: column;
+  }
+
+  .wish-conversation-heading {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .wish-conversation-heading > div {
+    min-width: 0;
+  }
+
+  .wish-conversation-heading button {
+    min-height: 34px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .wish-conversation-heading .wish-call-button {
+    margin-left: auto;
   }
 
   .wish-messages {
-    min-height: 180px;
-    overflow-wrap: anywhere;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 12px 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .wish-message {
     max-width: min(86%, 420px);
+    overflow-wrap: anywhere;
+  }
+
+  .wish-message-image,
+  .wish-message-gif {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .wish-message-composer-tools {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 6px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .wish-message-composer-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wish-message-composer-tools button,
+  .wish-message-composer-tools select {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 12px;
   }
 
   .wish-message-form {
-    position: sticky;
-    z-index: 20;
-    bottom: -1px;
+    position: static;
+    display: flex;
+    flex: 0 0 auto;
     gap: 7px;
-    margin-top: 10px;
+    margin: 0;
     padding: 8px;
-    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    background: var(--theme-panel-solid);
   }
 
   .wish-message-form input {
-    width: 0;
-    padding: 9px 6px;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 10px 8px;
+    font-size: 14px;
   }
 
   .wish-message-form button {
     flex: 0 0 auto;
-    padding: 10px 13px;
+    min-height: 40px;
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+
+  .wish-emoji-picker,
+  .wish-gif-picker {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .wish-gif-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wish-discovery-view {
-    padding-top: 16px;
-    padding-bottom: 20px;
+    min-width: 0;
+    padding: 16px 0 22px;
   }
 
   .wish-discovery-card,
-  .wish-profile-panel {
+  .wish-profile-panel,
+  .wish-voice-create-card,
+  .wish-voice-list-card,
+  .wish-active-voice {
     width: 100%;
     min-width: 0;
     margin: 12px 0;
@@ -2769,45 +2864,140 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     border-radius: 18px;
   }
 
-  .wish-request-grid,
-  .wish-friends-grid,
-  .gaming-widget-grid,
-  .gaming-friend-grid {
+  .wish-friends-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .wish-person-row {
     min-width: 0;
     flex-wrap: wrap;
+    gap: 10px;
   }
 
   .wish-person-details {
     min-width: 0;
+    flex: 1 1 150px;
   }
 
-  .wish-theme-picker {
-    position: fixed;
-    z-index: 1100;
-    top: max(72px, env(safe-area-inset-top, 0px));
+  .wish-person-row > button {
+    max-width: 100%;
+  }
+
+  .wish-search-box {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .wish-search-box input {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+
+  .wish-voice-view {
+    gap: 13px;
+    padding: 16px 0 24px;
+  }
+
+  .wish-voice-intro {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wish-voice-intro h2 {
+    font-size: 22px;
+  }
+
+  .wish-voice-create-card form {
+    flex-wrap: wrap;
+  }
+
+  .wish-voice-create-card form input {
+    flex: 1 1 160px;
+  }
+
+  .wish-voice-room-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .wish-voice-room-row > div {
+    flex: 1 1 150px;
+  }
+
+  .wish-voice-room-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-left: 51px;
+  }
+
+  .wish-voice-participants {
+    gap: 8px;
+    margin: 15px 0;
+  }
+
+  .wish-voice-person {
+    flex: 1 1 95px;
+    min-width: 0;
+    padding: 12px 8px;
+  }
+
+  .wish-voice-controls {
+    flex-wrap: wrap;
+  }
+
+  .wish-voice-controls > span {
+    flex-basis: 100%;
+  }
+
+  .wish-voice-dock {
     right: 10px;
-    width: min(370px, calc(100vw - 20px));
-    max-height: calc(100dvh - 160px);
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    max-width: none;
+    justify-content: space-between;
   }
 
+  .wish-call-backdrop {
+    z-index: 1200;
+    padding: 12px;
+  }
+
+  .wish-call-dialog {
+    width: min(100%, 420px);
+    max-height: calc(100dvh - 24px);
+    padding: 24px 18px;
+    overflow-y: auto;
+  }
+
+  .wish-call-dialog > div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Calendar stacks into a readable month card and day agenda. */
   .wish-calendar {
     width: 100%;
     min-width: 0;
+    min-height: 0;
     padding: 0;
+    border-radius: 18px;
   }
 
   .wish-calendar-topline {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    margin-bottom: 14px;
   }
 
   .wish-calendar-topline h2 {
     font-size: clamp(22px, 6vw, 29px);
+  }
+
+  .wish-calendar-topline p {
+    font-size: 12px;
+    line-height: 1.45;
   }
 
   .wish-calendar-controls {
@@ -2818,42 +3008,54 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
   }
 
   .wish-calendar-controls > button {
-    flex: 1 1 auto;
+    flex: 1 1 135px;
     min-width: 0;
   }
 
   .wish-calendar-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
   }
 
   .wish-calendar-board,
   .wish-calendar-agenda {
     width: 100%;
     min-width: 0;
-    padding: 14px;
-    border-radius: 18px;
+    padding: 13px;
+    border-radius: 17px;
   }
 
   .wish-calendar-month {
     display: grid;
-    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
     align-items: center;
     gap: 5px;
+    margin-bottom: 12px;
   }
 
   .wish-calendar-month h3 {
     min-width: 0;
-    font-size: 17px;
+    font-size: 16px;
     text-align: center;
     white-space: nowrap;
+  }
+
+  .wish-calendar-month > button {
+    min-width: 0;
+    width: 36px;
+    height: 36px;
   }
 
   .wish-calendar-month .wish-cal-today {
     grid-column: 1 / -1;
     justify-self: center;
-    margin-top: 4px;
+    width: auto;
+    min-width: 72px;
+    height: 30px;
+    margin-top: 1px;
+    padding: 0 10px;
+    font-size: 11px;
   }
 
   .wish-calendar-grid {
@@ -2864,16 +3066,21 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
 
   .wish-calendar-weekday {
     min-width: 0;
+    padding: 6px 0;
     font-size: 10px;
     text-align: center;
   }
 
-  .wish-cal-day {
+  .wish-cal-day,
+  .wish-cal-blank {
     min-width: 0;
-    min-height: 42px;
+    min-height: 39px;
+  }
+
+  .wish-cal-day {
     padding: 4px 1px;
-    border-radius: 10px;
-    font-size: 13px;
+    border-radius: 9px;
+    font-size: 12px;
   }
 
   .wish-cal-day i {
@@ -2889,7 +3096,7 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
   }
 
   .wish-calendar-agenda h3 {
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.25;
   }
 
@@ -2907,27 +3114,146 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     flex: 1 1 150px;
   }
 
+  .wish-cal-modal-backdrop {
+    z-index: 1300;
+    padding: 12px;
+  }
+
+  .wish-cal-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  /* Gaming dashboard cards use the full phone width without cramped columns. */
   .gaming-analysis {
-    padding: 14px 0 20px;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0 24px;
+    overflow: visible;
   }
 
   .gaming-overview {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .gaming-overview h2 {
+    font-size: 25px;
+  }
+
+  .gaming-overview p,
+  .gaming-share-card p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .gaming-live-pill {
+    align-self: flex-start;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .gaming-share-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .gaming-share-card > div {
+    min-width: 0;
+  }
+
+  .gaming-widget-toolbar {
+    align-items: flex-end;
+    gap: 10px;
+    margin: 20px 0 12px;
+  }
+
+  .gaming-widget-toolbar h3 {
+    font-size: 18px;
+  }
+
+  .gaming-widget-grid,
+  .gaming-friend-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
-  .wish-voice-dock {
-    max-width: calc(100vw - 24px);
+  .gaming-widget,
+  .gaming-friend-card {
+    min-width: 0;
+    padding: 14px;
   }
 
-  .wish-call-dialog,
-  .wish-cal-modal {
-    width: min(100% - 24px, 480px);
-    max-height: calc(100dvh - 32px);
+  .gaming-widget > strong,
+  .gaming-friend-metrics b {
+    overflow-wrap: anywhere;
+  }
+
+  .gaming-friend-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gaming-widget-menu {
+    right: 0;
+    width: min(240px, calc(100vw - 36px));
+  }
+
+  .wish-theme-picker,
+  .wish-notification-popper {
+    position: fixed;
+    z-index: 1100;
+    top: max(72px, env(safe-area-inset-top, 0px));
+    right: 10px;
+    left: auto;
+    width: min(370px, calc(100vw - 20px));
+    max-height: calc(100dvh - 160px);
     overflow-y: auto;
+  }
+
+  .wish-alert {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .wish-profile-panel {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+
+  .wish-profile-actions {
+    flex-wrap: wrap;
+  }
+
+  .wish-profile-logout {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .wish-profile-logout button {
+    min-height: 40px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    background: color-mix(in srgb, #ef718e 14%, var(--theme-panel));
+    color: #e98ba4;
+    font-weight: 800;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 390px) {
+  .wish-main {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
   .wish-sidebar {
     padding-right: 4px;
     padding-left: 4px;
@@ -2941,18 +3267,22 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     font-size: 17px;
   }
 
-  .wish-main {
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-
   .wish-calendar-board,
   .wish-calendar-agenda {
     padding: 10px;
   }
 
-  .wish-cal-day {
-    min-height: 36px;
-    font-size: 12px;
+  .wish-cal-day,
+  .wish-cal-blank {
+    min-height: 35px;
+  }
+
+  .wish-calendar-month h3 {
+    font-size: 15px;
+  }
+
+  .wish-message-form button {
+    padding-right: 10px;
+    padding-left: 10px;
   }
 }
