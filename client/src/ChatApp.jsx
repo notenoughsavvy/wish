@@ -129,6 +129,8 @@ export default function ChatApp({ user, onLogout }) {
   const friendsRef = useRef(friends)
   const attachmentInputRef = useRef(null)
   const audioRecorderRef = useRef(null)
+  const remoteAudioRefs = useRef(new Map())
+  const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
 
@@ -168,6 +170,12 @@ export default function ChatApp({ user, onLogout }) {
   const activeConversationRef = useRef(null)
   const currentUserIdRef = useRef(myId)
   const voice = useVoice(myId)
+
+  function resumeRemoteAudio() {
+    const players = [...remoteAudioRefs.current.values()]
+    Promise.all(players.map((player) => player.play().catch(() => false)))
+      .then((results) => setAudioPlaybackBlocked(results.some((result) => result === false)))
+  }
   const pendingTargetIds = useMemo(
     () => new Set(sentRequests.map((request) => request.to?._id)),
     [sentRequests]
@@ -927,12 +935,21 @@ export default function ChatApp({ user, onLogout }) {
 
       <button className="wish-logout" onClick={onLogout}>Log out</button>
 
-      <div className="wish-remote-audio" aria-hidden="true">
+      <div className="wish-remote-audio">
         {Object.entries(voice.remoteStreams).map(([peerId, stream]) => (
           <audio key={peerId} autoPlay playsInline ref={(element) => {
-            if (element && element.srcObject !== stream) element.srcObject = stream
+            if (!element) {
+              remoteAudioRefs.current.delete(peerId)
+              return
+            }
+            remoteAudioRefs.current.set(peerId, element)
+            if (element.srcObject !== stream) {
+              element.srcObject = stream
+              element.play().then(() => setAudioPlaybackBlocked(false)).catch(() => setAudioPlaybackBlocked(true))
+            }
           }} />
         ))}
+        {audioPlaybackBlocked && <button type="button" onClick={resumeRemoteAudio}>Tap to enable voice audio</button>}
       </div>
 
       {voice.incomingCall && (
