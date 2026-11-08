@@ -297,3 +297,51 @@
   .wish-app:not(.chat-open) .wish-header p { font-size:10px; }
   .wish-app:not(.chat-open) .wish-theme-trigger { max-width:38px; overflow:hidden; white-space:nowrap; }
 }
+
+
+/* Notification popover: tap-outside dismissal and comfortable mobile sizing */
+.wish-app .wish-notification-wrap { position:relative; }
+.wish-app .wish-notification-popper {
+  z-index:60;
+  max-height:min(70dvh,620px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#66518b transparent;
+}
+@media (max-width:700px) {
+  .wish-app:not(.chat-open) .wish-notification-popper {
+    position:fixed;
+    top:calc(58px + env(safe-area-inset-top,0px));
+    right:10px;
+    left:10px;
+    width:auto;
+    max-width:none;
+    max-height:calc(100dvh - 150px - env(safe-area-inset-top,0px));
+    padding:14px;
+    border-radius:18px;
+    box-shadow:0 22px 70px #000b;
+  }
+  .wish-app:not(.chat-open) .wish-notification-popper > div:first-child {
+    position:sticky;
+    top:-14px;
+    z-index:1;
+    padding:4px 0 12px;
+    background:#171322;
+  }
+  .wish-app:not(.chat-open) .wish-notification-popper > button {
+    width:100%;
+    min-height:64px;
+    padding:13px 10px;
+    text-align:left;
+    border-radius:12px;
+  }
+  .wish-app:not(.chat-open) .wish-notification-popper > button:active {
+    background:rgba(176,145,255,.12);
+  }
+}
+@media (max-width:390px) {
+  .wish-app:not(.chat-open) .wish-notification-popper {
+    right:8px; left:8px; padding:12px;
+  }
+}
