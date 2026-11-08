@@ -10,6 +10,9 @@ WISH is prepared as one Render web service: it serves the React app, REST API, a
 4. When prompted, enter the Atlas connection string as the `MONGODB_URI` secret. Render generates `JWT_SECRET`. Keep both values in Render’s environment settings; do not commit or send them in chat.
 5. Wait for the health check at `/api/health` to return `{"status":"ok"}`. The Render service URL is then the WISH website and API.
 
+6. In the Render service environment settings, add `GIPHY_API_KEY` using your GIPHY developer key. The key stays on the server; signed-in WISH users share the GIF search service without entering their own key.
+7. For reliable voice rooms across restrictive networks, configure a TURN provider and add its values as `TURN_URLS`, `TURN_USERNAME`, and `TURN_CREDENTIAL`. `TURN_URLS` accepts a comma-separated list of TURN URLs. Keep credentials private.
+
 ## Android APK
 
 After Render provides its HTTPS URL, build the Android client with `VITE_API_URL` set to `<Render URL>/api`, then install that newly built APK. The APK must be rebuilt once with the public URL; subsequent backend redeployments do not require an APK update.
