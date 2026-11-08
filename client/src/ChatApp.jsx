@@ -805,6 +805,9 @@ export default function ChatApp({ user, onLogout }) {
                 <button type="submit" className="wish-save" disabled={saving}>{saving ? 'Saving...' : 'Save profile ✨'}</button>
               </div>
             </form>
+            <div className="wish-profile-logout">
+              <button type="button" onClick={onLogout}>Log out of WISH</button>
+            </div>
           </section>
         ) : activeView === 'calendar' ? (
           <CalendarView api={api} friends={friends} userId={myId} onShare={shareEventInChat} jumpToEventId={calendarTargetEventId} onJumpConsumed={clearCalendarTarget} />
