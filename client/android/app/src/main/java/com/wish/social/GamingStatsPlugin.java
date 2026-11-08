@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Process;
+import android.os.Build;
 import android.provider.Settings;
 
 import com.getcapacitor.JSArray;
@@ -23,6 +24,16 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+class GameUsage {
+    long totalTimeMs;
+    long lastTimeUsed;
+
+    GameUsage(long totalTimeMs, long lastTimeUsed) {
+        this.totalTimeMs = totalTimeMs;
+        this.lastTimeUsed = lastTimeUsed;
+    }
+}
 
 @CapacitorPlugin(name = "GamingStats")
 public class GamingStatsPlugin extends Plugin {
@@ -73,49 +84,54 @@ public class GamingStatsPlugin extends Plugin {
             List<UsageStats> records = manager == null ? null :
                 manager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, start, end);
 
-            Map<String, UsageStats> merged = new HashMap<>();
+            Map<String, GameUsage> merged = new HashMap<>();
             if (records != null) {
                 for (UsageStats record : records) {
                     if (record.getTotalTimeInForeground() <= 0) continue;
-                    UsageStats existing = merged.get(record.getPackageName());
+                    GameUsage existing = merged.get(record.getPackageName());
                     if (existing == null) {
-                        merged.put(record.getPackageName(), record);
+                        merged.put(record.getPackageName(), new GameUsage(
+                            record.getTotalTimeInForeground(), record.getLastTimeUsed()
+                        ));
                     } else {
-                        existing.add(record);
+                        existing.totalTimeMs += record.getTotalTimeInForeground();
+                        existing.lastTimeUsed = Math.max(existing.lastTimeUsed, record.getLastTimeUsed());
                     }
                 }
             }
 
             PackageManager packageManager = getContext().getPackageManager();
-            List<Map.Entry<String, UsageStats>> games = new ArrayList<>();
-            for (Map.Entry<String, UsageStats> entry : merged.entrySet()) {
+            List<Map.Entry<String, GameUsage>> games = new ArrayList<>();
+            for (Map.Entry<String, GameUsage> entry : merged.entrySet()) {
                 if (entry.getKey().equals(getContext().getPackageName())) continue;
                 try {
                     ApplicationInfo appInfo = packageManager.getApplicationInfo(entry.getKey(), 0);
-                    if (appInfo.category == ApplicationInfo.CATEGORY_GAME) games.add(entry);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && appInfo.category == ApplicationInfo.CATEGORY_GAME) {
+                        games.add(entry);
+                    }
                 } catch (PackageManager.NameNotFoundException ignored) {
                     // The app may have been uninstalled after its usage was recorded.
                 }
             }
 
-            Collections.sort(games, new Comparator<Map.Entry<String, UsageStats>>() {
+            Collections.sort(games, new Comparator<Map.Entry<String, GameUsage>>() {
                 @Override
-                public int compare(Map.Entry<String, UsageStats> first, Map.Entry<String, UsageStats> second) {
-                    return Long.compare(second.getValue().getLastTimeUsed(), first.getValue().getLastTimeUsed());
+                public int compare(Map.Entry<String, GameUsage> first, Map.Entry<String, GameUsage> second) {
+                    return Long.compare(second.getValue().lastTimeUsed, first.getValue().lastTimeUsed);
                 }
             });
 
             JSArray gameArray = new JSArray();
             int count = 0;
-            for (Map.Entry<String, UsageStats> entry : games) {
+            for (Map.Entry<String, GameUsage> entry : games) {
                 if (count++ >= 8) break;
                 JSObject game = new JSObject();
                 game.put("packageName", entry.getKey());
                 game.put("name", packageManager.getApplicationLabel(
                     packageManager.getApplicationInfo(entry.getKey(), 0)
                 ).toString());
-                game.put("playtimeMinutes", Math.round(entry.getValue().getTotalTimeInForeground() / 60000.0));
-                game.put("lastPlayedAt", entry.getValue().getLastTimeUsed());
+                game.put("playtimeMinutes", Math.round(entry.getValue().totalTimeMs / 60000.0));
+                game.put("lastPlayedAt", entry.getValue().lastTimeUsed);
                 game.put("status", "recent");
                 gameArray.put(game);
             }
