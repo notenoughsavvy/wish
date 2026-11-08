@@ -203,3 +203,19 @@
     padding: 30px 23px;
   }
 }
+
+/* WISH dark violet sign-in / sign-up */
+.auth-page { background:radial-gradient(ellipse at 15% 10%,#39245f 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#30204f 0,transparent 42%),#100d20; color:#f4efff; }
+.auth-decoration-one { background:#875bd5; opacity:.2; filter:blur(55px); }
+.auth-decoration-two { background:#5d46a9; opacity:.22; filter:blur(65px); }
+.auth-card { background:rgba(29,23,50,.88); border:1px solid rgba(190,164,255,.18); box-shadow:0 28px 90px #0007; backdrop-filter:blur(24px); }
+.auth-logo { background:linear-gradient(135deg,#a98aff,#7048d5); box-shadow:0 8px 28px #8055f744; }
+.auth-brand h1, .auth-heading h2 { color:#f7f2ff; }
+.auth-brand p, .auth-heading p, .auth-switch, .auth-note { color:#a99cbe; }
+.auth-field span { color:#d8cdec; }
+.auth-field input { background:#151126; border-color:#40345c; color:#f7f2ff; }
+.auth-field input::placeholder { color:#827694; }
+.auth-field input:focus { border-color:#a98aff; box-shadow:0 0 0 3px #a98aff22; }
+.auth-submit { background:linear-gradient(110deg,#8d65ed,#6844c6); box-shadow:0 10px 26px #7048d544; }
+.auth-switch button { color:#b99aff; }
+.auth-error { background:#482333; color:#ffb5c5; }
