@@ -100,8 +100,6 @@ export default function ChatApp({ user, onLogout }) {
   const [messageFontStyle, setMessageFontStyle] = useState('default')
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false)
   const [gifPickerOpen, setGifPickerOpen] = useState(false)
-  const [giphyApiKey, setGiphyApiKey] = useState(() => localStorage.getItem('wishGiphyApiKey') || import.meta.env.VITE_GIPHY_API_KEY || '')
-  const [giphyKeyDraft, setGiphyKeyDraft] = useState('')
   const [gifQuery, setGifQuery] = useState('')
   const [gifResults, setGifResults] = useState([])
   const [gifLoading, setGifLoading] = useState(false)
@@ -138,20 +136,17 @@ export default function ChatApp({ user, onLogout }) {
     if (!gifPickerOpen) return undefined
     const controller = new AbortController()
     const timer = window.setTimeout(async () => {
-      if (!giphyApiKey) {
-        setGifResults([])
-        setGifError('Add your free GIPHY beta key here to enable live search. It is saved only in this browser.')
-        return
-      }
       setGifLoading(true)
       setGifError('')
-      const endpoint = gifQuery.trim() ? 'search' : 'trending'
-      const params = new URLSearchParams({ api_key: giphyApiKey, limit: '24', rating: 'pg-13', bundle: 'messaging_non_clips' })
-      if (gifQuery.trim()) params.set('q', gifQuery.trim().slice(0, 50))
+      const params = new URLSearchParams({ limit: '24' })
+      if (gifQuery.trim()) params.set('q', gifQuery.trim().slice(0, 80))
       try {
-        const response = await fetch(`https://api.giphy.com/v1/gifs/${endpoint}?${params}`, { signal: controller.signal })
-        const data = await response.json()
-        if (!response.ok) throw new Error(data?.meta?.msg || 'GIF search is unavailable right now.')
+        const response = await fetch(`${API}/gifs?${params}`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data.message || 'GIF search is unavailable right now.')
         setGifResults(Array.isArray(data.data) ? data.data : [])
       } catch (searchError) {
         if (searchError.name !== 'AbortError') {
@@ -163,7 +158,7 @@ export default function ChatApp({ user, onLogout }) {
       }
     }, gifQuery.trim() ? 300 : 0)
     return () => { window.clearTimeout(timer); controller.abort() }
-  }, [gifPickerOpen, gifQuery, giphyApiKey])
+  }, [gifPickerOpen, gifQuery, token])
 
   useEffect(() => () => {
     if (audioRecorderRef.current?.state === 'recording') audioRecorderRef.current.stop()
@@ -593,6 +588,10 @@ export default function ChatApp({ user, onLogout }) {
 
   function navigateTo(view) {
     setEditing(false)
+    setNotificationOpen(false)
+    setShowThemePicker(false)
+    setGifPickerOpen(false)
+    setEmojiPickerOpen(false)
     setError('')
     setNotice('')
     setActiveView(view)
@@ -908,11 +907,10 @@ export default function ChatApp({ user, onLogout }) {
                 {gifPickerOpen && <section className="wish-gif-picker" aria-label="Search GIFs" aria-busy={gifLoading}>
                   <div className="wish-gif-heading"><div><strong>Find a GIF</strong><a href="https://giphy.com" target="_blank" rel="noreferrer">Powered by GIPHY ↗</a></div><button type="button" aria-label="Close GIF picker" onClick={() => setGifPickerOpen(false)}>×</button></div>
                   <input className="wish-gif-search" type="search" value={gifQuery} onChange={(event) => setGifQuery(event.target.value)} placeholder="Search reactions, games, memes…" aria-label="Search GIFs online" />
-                  {!giphyApiKey ? <div className="wish-gif-key-setup"><p className="wish-gif-status">{gifError} <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noreferrer">Get a free beta key from GIPHY Developers ↗</a></p><form onSubmit={(event) => { event.preventDefault(); const key = giphyKeyDraft.trim(); if (!key) return; localStorage.setItem('wishGiphyApiKey', key); setGiphyApiKey(key); setGiphyKeyDraft(''); setGifError('') }}><input aria-label="GIPHY API key" type="password" autoComplete="off" value={giphyKeyDraft} onChange={(event) => setGiphyKeyDraft(event.target.value)} placeholder="Paste your GIPHY API key" /><button type="submit" disabled={!giphyKeyDraft.trim()}>Enable search</button></form></div>
-                    : gifError ? <div className="wish-gif-key-setup"><p className="wish-gif-status error">{gifError}</p><button type="button" onClick={() => { localStorage.removeItem('wishGiphyApiKey'); setGiphyApiKey(''); setGiphyKeyDraft(''); setGifError('') }}>Change GIPHY key</button></div>
-                      : gifLoading ? <p className="wish-gif-status">Finding GIFs…</p>
-                        : gifResults.length ? <div className="wish-gif-results">{gifResults.map((gif) => <button type="button" key={gif.id} className="wish-gif-result" title={`Send ${gif.title || 'GIF'}`} disabled={sending} onClick={() => sendGif(gif)}><img src={gif.images?.fixed_width_small?.url || gif.images?.preview_gif?.url} alt={gif.title || 'GIF result'} loading="lazy" /></button>)}</div>
-                          : <p className="wish-gif-status">No GIFs found. Try another search.</p>}
+                  {gifLoading ? <p className="wish-gif-status">Finding GIFs…</p>
+                    : gifError ? <p className="wish-gif-status error">{gifError}</p>
+                      : gifResults.length ? <div className="wish-gif-results">{gifResults.map((gif) => <button type="button" key={gif.id} className="wish-gif-result" title={`Send ${gif.title || 'GIF'}`} disabled={sending} onClick={() => sendGif(gif)}><img src={gif.images?.fixed_width_small?.url || gif.images?.preview_gif?.url} alt={gif.title || 'GIF result'} loading="lazy" /></button>)}</div>
+                        : <p className="wish-gif-status">No GIFs found. Try another search.</p>}
                 </section>}
                 {pendingAttachment && <div className="wish-pending-attachment"><span>📎 {pendingAttachment.name}</span><button type="button" aria-label="Remove attachment" onClick={() => setPendingAttachment(null)}>×</button></div>}
                 <form className="wish-message-form" onSubmit={sendMessage}>
