@@ -2560,3 +2560,25 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
     flex-basis: 35px;
   }
 }
+
+
+/* Keep remote audio visually hidden, but expose the recovery action when autoplay is blocked. */
+.wish-remote-audio:has(> button) {
+  z-index: 1200;
+  right: 16px;
+  bottom: 16px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.wish-remote-audio > button {
+  padding: 11px 15px;
+  border: 1px solid var(--theme-border, #b59ae4);
+  border-radius: 12px;
+  background: var(--theme-panel-solid, #211d2b);
+  color: var(--theme-text, #fff);
+  box-shadow: 0 8px 28px #0006;
+  cursor: pointer;
+}
