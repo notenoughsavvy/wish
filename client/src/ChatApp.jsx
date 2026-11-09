@@ -7,10 +7,11 @@ import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
 import CalendarView from './CalendarView'
 import GamingAnalysis from './GamingAnalysis'
-import MessageWidgets from './MessageWidgets'
 import { apiFetch } from './apiFetch'
+import { MessageCircle, Users, Mic2, CalendarDays, Gamepad2, Bell, Plus, Smile, Paperclip, Send, ArrowLeft, Phone, Video, MoreHorizontal } from 'lucide-react'
 import './App.css'
 import './Dribbble.css'
+import './Redesign.css'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
@@ -77,6 +78,7 @@ export default function ChatApp({ user, onLogout }) {
   const [requests, setRequests] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [activeView, setActiveView] = useState('messages')
+  const [inboxQuery, setInboxQuery] = useState('')
   const [messageTheme, setMessageTheme] = useState(() => {
     const storedTheme = localStorage.getItem(`wishMessageTheme:${themeUserKey}`)
     return messageThemes.some((item) => item.id === storedTheme) ? storedTheme : defaultMessageTheme
@@ -709,21 +711,21 @@ export default function ChatApp({ user, onLogout }) {
         <nav className="wish-menu" aria-label="Main navigation">
           <p className="wish-label">YOUR SPACE</p>
           <button className={`wish-menu-item ${activeView === 'messages' ? 'active' : ''}`} onClick={() => navigateTo('messages')}>
-            <span>💬</span> Messages
+            <MessageCircle size={19} /> Messages
             {totalUnread > 0 && <span className="wish-count">{totalUnread}</span>}
           </button>
           <button className={`wish-menu-item ${activeView === 'friends' ? 'active' : ''}`} onClick={() => navigateTo('friends')}>
-            <span>💗</span> Friends & discovery
+            <Users size={19} /> Friends & discovery
             {requests.length > 0 && <span className="wish-count">{requests.length}</span>}
           </button>
           <button className={`wish-menu-item ${activeView === 'voice' ? 'active' : ''}`} onClick={() => { navigateTo('voice'); voice.refreshRooms() }}>
-            <span>🎙️</span> Voice rooms
+            <Mic2 size={19} /> Voice rooms
           </button>
           <button className={`wish-menu-item ${activeView === 'calendar' ? 'active' : ''}`} onClick={() => navigateTo('calendar')}>
-            <span>🗓️</span> Calendar
+            <CalendarDays size={19} /> Calendar
           </button>
           <button className={`wish-menu-item ${activeView === 'gaming' ? 'active' : ''}`} onClick={() => navigateTo('gaming')}>
-            <span>🎮</span> Gaming Analysis
+            <Gamepad2 size={19} /> Gaming Analysis
           </button>
 
           <div className="wish-sidebar-heading">
@@ -767,7 +769,7 @@ export default function ChatApp({ user, onLogout }) {
           </div>
           <div className="wish-header-actions">
             <div className="wish-notification-wrap" ref={notificationWrapRef}>
-              <button className="wish-notification-button" aria-label={`Notifications${unreadNotificationTotal ? `, ${unreadNotificationTotal} unread` : ''}`} aria-expanded={notificationOpen} onClick={() => setNotificationOpen((open) => !open)}>♢{unreadNotificationTotal > 0 && <i>{unreadNotificationTotal}</i>}</button>
+              <button className="wish-notification-button" aria-label={`Notifications${unreadNotificationTotal ? `, ${unreadNotificationTotal} unread` : ''}`} aria-expanded={notificationOpen} onClick={() => setNotificationOpen((open) => !open)}><Bell size={19} />{unreadNotificationTotal > 0 && <i>{unreadNotificationTotal}</i>}</button>
               {notificationOpen && <aside className="wish-notification-popper"><div><strong>Notifications</strong><span>{unreadNotificationTotal} unread</span></div>{unreadMessageFriends.map((friend) => <button className="wish-message-notification unread" key={`message-${friend._id}`} onClick={() => openConversation(friend)}><Avatar person={friend} /><span><b>{friend.name}</b><small>{unreadCounts[friend._id]} new {unreadCounts[friend._id] === 1 ? 'message' : 'messages'}</small></span><i>›</i></button>)}{notifications.map((item) => <button className={!item.readAt ? 'unread' : ''} key={item._id} onClick={() => openNotification(item)}><b>{item.title}</b><span>{item.message}</span><small>Created by {item.createdByName} · {new Date(item.startsAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></button>)}{!unreadMessageFriends.length && !notifications.length && <p>You’re all caught up.</p>}</aside>}
             </div>
             {selectedFriend && activeView === 'messages' && <span className={`wish-connection ${socketConnected ? 'online' : ''}`}>{socketConnected ? 'Live chat' : 'Connecting…'}</span>}
@@ -896,10 +898,9 @@ export default function ChatApp({ user, onLogout }) {
           </section>
         ) : (
           <section className="wish-chat-area">
-            <MessageWidgets userId={myId} />
             {selectedFriend ? (
               <>
-                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
+                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}><ArrowLeft size={21} /></button><Avatar person={selectedFriend} /><div className="wish-conversation-person"><strong>{selectedFriend.name}</strong><span>{selectedFriend.bio || (onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email)}</span></div><div className="wish-chat-actions"><button className="wish-call-button" aria-label="Voice call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}><Phone size={18} /></button><button className="wish-listen-button" aria-label="Listen-only call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}><Video size={18} /></button><button className="wish-chat-more" aria-label="View friends" onClick={() => navigateTo('friends')}><MoreHorizontal size={20} /></button></div></div>
                 <div className="wish-messages" aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
@@ -923,16 +924,7 @@ export default function ChatApp({ user, onLogout }) {
                     }) : <div className="wish-chat-empty"><span>🌷</span><h3>Say hello to {selectedFriend.name}</h3><p>Your messages will stay here so you can pick up anytime.</p></div>}
                   <span className="wish-messages-end" ref={messagesEndRef} />
                 </div>
-                <div className="wish-message-composer-tools">
-                  <button type="button" className={emojiPickerOpen ? 'active' : ''} aria-label="Emoji keyboard" aria-expanded={emojiPickerOpen} onClick={() => { setGifPickerOpen(false); setEmojiPickerOpen((open) => !open) }}>😊 <span>Emoji</span></button>
-                  <button type="button" aria-label="Attach photo, file, or audio" onClick={() => attachmentInputRef.current?.click()}>＋ <span>Attach</span></button>
-                  <button type="button" className={gifPickerOpen ? 'active' : ''} aria-label="Search GIFs online" aria-expanded={gifPickerOpen} onClick={() => { setEmojiPickerOpen(false); setGifPickerOpen((open) => !open) }}>GIF <span>Search</span></button>
-                  <button type="button" className={recordingAudio ? 'recording' : ''} aria-label={recordingAudio ? 'Stop voice message recording' : 'Record a voice message'} onClick={toggleAudioRecording}>{recordingAudio ? '■ Stop' : '🎙 Voice'}</button>
-                  <select aria-label="Message font style" value={messageFontStyle} onChange={(event) => setMessageFontStyle(event.target.value)}>
-                    <option value="default">Font: Default</option><option value="serif">Serif</option><option value="mono">Mono</option><option value="cursive">Cursive</option><option value="italic">Italic</option>
-                  </select>
-                  <input ref={attachmentInputRef} type="file" accept="image/*,.pdf,.txt,.csv,.docx,.xlsx,.pptx,.mp3,.wav,.ogg,.m4a,.webm" onChange={selectMessageAttachment} hidden />
-                </div>
+                <input ref={attachmentInputRef} type="file" accept="image/*,.pdf,.txt,.csv,.docx,.xlsx,.pptx,.mp3,.wav,.ogg,.m4a,.webm" onChange={selectMessageAttachment} hidden />
                 {emojiPickerOpen && <div className="wish-emoji-picker"><Suspense fallback={<p className="wish-gif-status">Loading emoji keyboard…</p>}><EmojiPicker onEmojiClick={(emoji) => setDraft((current) => `${current}${emoji.emoji}`)} colorScheme="dark" width="100%" height={360} searchPlaceHolder="Search thousands of emojis" previewConfig={{ showPreview: false }} suggestedEmojisMode="frequent" lazyLoadEmojis /></Suspense></div>}
                 {gifPickerOpen && <section className="wish-gif-picker" aria-label="Search GIFs" aria-busy={gifLoading}>
                   <div className="wish-gif-heading"><div><strong>Find a GIF</strong><a href="https://giphy.com" target="_blank" rel="noreferrer">Powered by GIPHY ↗</a></div><button type="button" aria-label="Close GIF picker" onClick={() => setGifPickerOpen(false)}>×</button></div>
@@ -944,17 +936,23 @@ export default function ChatApp({ user, onLogout }) {
                 </section>}
                 {pendingAttachment && <div className="wish-pending-attachment"><span>📎 {pendingAttachment.name}</span><button type="button" aria-label="Remove attachment" onClick={() => setPendingAttachment(null)}>×</button></div>}
                 <form className="wish-message-form" onSubmit={sendMessage}>
-                  <input style={MESSAGE_FONT_STYLES[messageFontStyle] || MESSAGE_FONT_STYLES.default} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={recordingAudio ? 'Recording voice message…' : `Write ${selectedFriend.name} a message…`} maxLength={2000} aria-label="Message" />
-                  <button type="submit" disabled={(!draft.trim() && !pendingAttachment) || sending || !chatReady}>{sending ? 'Sending…' : 'Send ✨'}</button>
+                  <button type="button" className={`wish-composer-icon ${emojiPickerOpen ? 'active' : ''}`} aria-label="Emoji" onClick={() => { setGifPickerOpen(false); setEmojiPickerOpen((open) => !open) }}><Smile size={20} /></button>
+                  <button type="button" className="wish-composer-icon" aria-label="Attach file" onClick={() => attachmentInputRef.current?.click()}><Paperclip size={19} /></button>
+                  <button type="button" className={`wish-composer-gif ${gifPickerOpen ? 'active' : ''}`} aria-label="Search GIFs" onClick={() => { setEmojiPickerOpen(false); setGifPickerOpen((open) => !open) }}>GIF</button>
+                  <input style={MESSAGE_FONT_STYLES[messageFontStyle] || MESSAGE_FONT_STYLES.default} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={recordingAudio ? 'Recording voice message…' : 'Message'} maxLength={2000} aria-label="Message" />
+                  <button type="button" className={`wish-composer-icon wish-composer-mic ${recordingAudio ? 'recording' : ''}`} aria-label="Voice message" onClick={toggleAudioRecording}><Mic2 size={19} /></button>
+                  <button className="wish-composer-send" type="submit" aria-label="Send message" disabled={(!draft.trim() && !pendingAttachment) || sending || !chatReady}><Send size={18} /></button>
+                  <select className="wish-font-select" aria-label="Message font style" value={messageFontStyle} onChange={(event) => setMessageFontStyle(event.target.value)}><option value="default">Default</option><option value="serif">Serif</option><option value="mono">Mono</option><option value="cursive">Cursive</option><option value="italic">Italic</option></select>
                 </form>
               </>
             ) : (
-              <div className="wish-chat-empty wish-first-chat"><span>💌</span><h2>Your conversations start here</h2><p>Pick a friend from your sidebar to start chatting. Add people from Friends &amp; discovery whenever you’re ready.</p></div>
+              <div className="wish-mobile-inbox"><div className="wish-inbox-heading"><div><span className="wish-eyebrow">YOUR PEOPLE</span><h2>Messages</h2></div><button aria-label="Find friends" onClick={() => navigateTo('friends')}><Plus size={21} /></button></div><label className="wish-inbox-search"><span>⌕</span><input placeholder="Search conversations" aria-label="Search conversations" onChange={(event) => setInboxQuery(event.target.value)} value={inboxQuery} /></label>{friends.filter((friend) => !inboxQuery || (friend.name+' '+(friend.wishId||'')).toLowerCase().includes(inboxQuery.toLowerCase())).length ? <div className="wish-inbox-list">{friends.filter((friend) => !inboxQuery || (friend.name+' '+(friend.wishId||'')).toLowerCase().includes(inboxQuery.toLowerCase())).map((friend) => <button className="wish-inbox-row" key={friend._id} onClick={() => openConversation(friend)}><span className="wish-inbox-avatar"><Avatar person={friend} /><i className={onlineIds.has(friend._id) ? 'online' : ''} /></span><span className="wish-inbox-copy"><strong>{friend.name}</strong><small>{friend.bio || (onlineIds.has(friend._id) ? 'Online now' : friend.wishId || friend.email)}</small></span><span className="wish-inbox-meta">{unreadCounts[friend._id] > 0 && <i>{unreadCounts[friend._id]}</i>}</span></button>)}</div> : <div className="wish-inbox-empty"><MessageCircle size={34} /><h3>No conversations yet</h3><p>Add a friend to start chatting.</p><button onClick={() => navigateTo('friends')}>Find friends</button></div>}</div>
             )}
           </section>
         )}
       </main>
 
+      <nav className="wish-mobile-nav" aria-label="Main navigation"><button className={activeView === 'messages' ? 'active' : ''} onClick={() => navigateTo('messages')}><MessageCircle size={21}/><span>Chats</span></button><button className={activeView === 'friends' ? 'active' : ''} onClick={() => navigateTo('friends')}><Users size={21}/><span>Friends</span></button><button className={activeView === 'voice' ? 'active' : ''} onClick={() => { navigateTo('voice'); voice.refreshRooms() }}><Mic2 size={21}/><span>Voice</span></button><button className={activeView === 'calendar' ? 'active' : ''} onClick={() => navigateTo('calendar')}><CalendarDays size={21}/><span>Calendar</span></button><button className={activeView === 'gaming' ? 'active' : ''} onClick={() => navigateTo('gaming')}><Gamepad2 size={21}/><span>Gaming</span></button></nav>
       <button className="wish-logout" onClick={onLogout}>Log out</button>
 
       <div className="wish-remote-audio">
