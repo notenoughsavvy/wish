@@ -127,6 +127,7 @@ export default function ChatApp({ user, onLogout }) {
   const [calendarTargetEventId, setCalendarTargetEventId] = useState('')
   const messagesEndRef = useRef(null)
   const appRef = useRef(null)
+  const notificationWrapRef = useRef(null)
   const friendsRef = useRef(friends)
   const attachmentInputRef = useRef(null)
   const audioRecorderRef = useRef(null)
@@ -134,6 +135,23 @@ export default function ChatApp({ user, onLogout }) {
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
+
+  // Dismiss the notification popover when the user taps anywhere outside it.
+  useEffect(() => {
+    if (!notificationOpen) return undefined
+    const dismissOnOutsidePointer = (event) => {
+      if (!notificationWrapRef.current?.contains(event.target)) setNotificationOpen(false)
+    }
+    const dismissOnEscape = (event) => {
+      if (event.key === 'Escape') setNotificationOpen(false)
+    }
+    document.addEventListener('pointerdown', dismissOnOutsidePointer)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOnOutsidePointer)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [notificationOpen])
 
   useEffect(() => {
     if (!gifPickerOpen) return undefined
@@ -748,7 +766,7 @@ export default function ChatApp({ user, onLogout }) {
                 : selectedFriend ? `A little corner just for you and ${selectedFriend.name}.` : 'Connect with a friend to start a conversation.'}</p>
           </div>
           <div className="wish-header-actions">
-            <div className="wish-notification-wrap">
+            <div className="wish-notification-wrap" ref={notificationWrapRef}>
               <button className="wish-notification-button" aria-label={`Notifications${unreadNotificationTotal ? `, ${unreadNotificationTotal} unread` : ''}`} aria-expanded={notificationOpen} onClick={() => setNotificationOpen((open) => !open)}>♢{unreadNotificationTotal > 0 && <i>{unreadNotificationTotal}</i>}</button>
               {notificationOpen && <aside className="wish-notification-popper"><div><strong>Notifications</strong><span>{unreadNotificationTotal} unread</span></div>{unreadMessageFriends.map((friend) => <button className="wish-message-notification unread" key={`message-${friend._id}`} onClick={() => openConversation(friend)}><Avatar person={friend} /><span><b>{friend.name}</b><small>{unreadCounts[friend._id]} new {unreadCounts[friend._id] === 1 ? 'message' : 'messages'}</small></span><i>›</i></button>)}{notifications.map((item) => <button className={!item.readAt ? 'unread' : ''} key={item._id} onClick={() => openNotification(item)}><b>{item.title}</b><span>{item.message}</span><small>Created by {item.createdByName} · {new Date(item.startsAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></button>)}{!unreadMessageFriends.length && !notifications.length && <p>You’re all caught up.</p>}</aside>}
             </div>
