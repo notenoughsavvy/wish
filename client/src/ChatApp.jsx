@@ -7,11 +7,11 @@ import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
 import CalendarView from './CalendarView'
 import GamingAnalysis from './GamingAnalysis'
-import MessageWidgets from './MessageWidgets'
 import { apiFetch } from './apiFetch'
 import { MessageCircle, Users, Mic2, CalendarDays, Gamepad2, Bell, Plus, Smile, Paperclip, Send, ArrowLeft, Phone, Video, MoreHorizontal } from 'lucide-react'
 import './App.css'
 import './Dribbble.css'
+import './Redesign.css'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
@@ -899,7 +899,7 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-chat-area">
             {selectedFriend ? (
               <>
-                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}><ArrowLeft size={21} /></button><Avatar person={selectedFriend} /><div className="wish-conversation-person"><strong>{selectedFriend.name}</strong><span>{selectedFriend.bio || (onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email)}</span></div><div className="wish-chat-actions"><button className="wish-call-button" aria-label="Voice call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}><Phone size={18} /></button><button className="wish-listen-button" aria-label="Listen-only call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}><Video size={18} /></button><button className="wish-chat-more" aria-label="View friends" onClick={() => navigateTo('friends')}><MoreHorizontal size={20} /></button></div></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
+                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}><ArrowLeft size={21} /></button><Avatar person={selectedFriend} /><div className="wish-conversation-person"><strong>{selectedFriend.name}</strong><span>{selectedFriend.bio || (onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email)}</span></div><div className="wish-chat-actions"><button className="wish-call-button" aria-label="Voice call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}><Phone size={18} /></button><button className="wish-listen-button" aria-label="Listen-only call" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}><Video size={18} /></button><button className="wish-chat-more" aria-label="View friends" onClick={() => navigateTo('friends')}><MoreHorizontal size={20} /></button></div></div>
                 <div className="wish-messages" aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
