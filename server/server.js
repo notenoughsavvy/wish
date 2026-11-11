@@ -30,6 +30,7 @@ const io = new Server(server, {
         'http://127.0.0.1:5173',
         'capacitor://localhost',
         'https://localhost',
+        'https://notenoughsavvy.github.io',
         process.env.RENDER_EXTERNAL_URL,
         ...configured,
       ].filter(Boolean))
