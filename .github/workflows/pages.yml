@@ -39,13 +39,9 @@ jobs:
       - name: Build client
         working-directory: client
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api' }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: |
-          if [ -z "$VITE_API_URL" ]; then
-            echo "::error::Set the repository Actions variable VITE_API_URL to the deployed WISH API URL (ending in /api)."
-            exit 1
-          fi
           npm run build
 
       - name: Upload Pages artifact
