@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { apiFetch } from './apiFetch'
 import './Auth.css'
 
-const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth`
+const API_URL = `${import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'}/auth`
 
 export default function Auth({ onLogin }) {
   const [mode, setMode] = useState('login')
