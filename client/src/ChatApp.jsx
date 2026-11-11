@@ -12,7 +12,7 @@ import { apiFetch } from './apiFetch'
 import './App.css'
 import './Dribbble.css'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
 const MESSAGE_FONT_STYLES = {
