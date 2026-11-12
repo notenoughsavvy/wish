@@ -37,6 +37,10 @@ const userSchema = new mongoose.Schema({
     default: '',
   },
 
+  bannerPositionX: { type: Number, default: 50, min: 0, max: 100 },
+  bannerPositionY: { type: Number, default: 50, min: 0, max: 100 },
+  bannerZoom: { type: Number, default: 1, min: 1, max: 2.4 },
+
   bio: {
     type: String,
     default: 'Hey! I am using Mainstream 💜',
