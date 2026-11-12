@@ -485,3 +485,45 @@
 @media (max-width:700px) {
   .wish-app.chat-open .wish-chat-area { background:#f7f8fc !important; }
 }
+
+
+.wish-app .wish-voice-network-note {
+  margin:12px 0;
+  padding:12px 14px;
+  border:1px solid #f3d7a4;
+  border-radius:12px;
+  color:#765626;
+  background:#fff9eb;
+  font-size:12px;
+  line-height:1.5;
+}
+.wish-app .wish-voice-dock {
+  color:#273149 !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 12px 34px #27324b1a !important;
+  flex-wrap:wrap;
+  max-width:calc(100vw - 32px);
+}
+.wish-app .wish-voice-dock-videos {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:min(38vw,360px);
+  overflow-x:auto;
+}
+.wish-app .wish-voice-dock .wish-voice-video {
+  width:100px;
+  height:56px;
+  flex:0 0 100px;
+  object-fit:contain;
+  border:1px solid #e2e6ef;
+  border-radius:8px;
+}
+.wish-app .wish-voice-video { object-fit:contain; }
+.wish-app .wish-voice-dock strong { color:#273149 !important; }
+.wish-app .wish-voice-dock small { color:#55765f !important; }
+@media (max-width:700px) {
+  .wish-app .wish-voice-dock { right:8px; bottom:8px; left:8px; gap:7px; justify-content:center; }
+  .wish-app .wish-voice-dock-videos { order:5; width:100%; max-width:100%; justify-content:center; }
+}
