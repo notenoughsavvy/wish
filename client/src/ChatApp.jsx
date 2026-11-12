@@ -1143,7 +1143,7 @@ export default function ChatApp({ user, onLogout }) {
         ) : activeView === 'calendar' ? (
           <CalendarView api={api} friends={friends} userId={myId} onShare={shareEventInChat} jumpToEventId={calendarTargetEventId} onJumpConsumed={clearCalendarTarget} />
         ) : activeView === 'voice' ? (
-          <VoicePanel voice={voice} />
+          <VoicePanel voice={voice} onBack={() => navigateTo('messages')} />
         ) : activeView === 'gaming' ? (
           <GamingAnalysis api={api} friends={friends} userId={myId} />
         ) : activeView === 'friends' ? (
