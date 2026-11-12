@@ -1,7 +1,7 @@
 import './Landing.css'
 
 const releasesUrl = 'https://github.com/notenoughsavvy/wish/releases'
-const androidDownloadUrl = 'https://github.com/notenoughsavvy/wish/releases/download/mainstream-android-593857c8-43210770186/Mainstream-Android.apk'
+const androidDownloadUrl = 'https://github.com/notenoughsavvy/wish/releases/download/mainstream-android-4e386d75-43217343096/Mainstream-Android.apk'
 const desktopDownloadUrl = 'https://github.com/notenoughsavvy/wish/releases/download/mainstream-desktop/Mainstream-Desktop-Setup.exe'
 
 function AppPreview() {
