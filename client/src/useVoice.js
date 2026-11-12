@@ -64,8 +64,9 @@ export default function useVoice(userId) {
     for (const peer of peersRef.current.values()) peer.close()
     peersRef.current.clear()
     candidateQueueRef.current.clear()
+    screenStreamRef.current?.getTracks().forEach((track) => { track.onended = null })
     localStreamRef.current?.getTracks().forEach((track) => track.stop())
-    screenStreamRef.current?.getTracks().forEach((track) => { track.onended = null; track.stop() })
+    screenStreamRef.current?.getTracks().forEach((track) => track.stop())
     screenStreamRef.current = null
     cameraTrackRef.current = null
     localStreamRef.current = null
