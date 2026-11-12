@@ -103,10 +103,8 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
-          tag="mainstream-android-${GITHUB_SHA:0:8}-${GITHUB_RUN_ID}"
-          gh release create "$tag" "${RUNNER_TEMP}/mainstream-android/Mainstream-Android.apk" \
+          tag="$(gh api repos/notenoughsavvy/wish/releases/latest --jq .tag_name)"
+          [[ "$tag" == mainstream-android-* ]] || { echo "Latest release is not the Android release: $tag"; exit 1; }
+          gh release upload "$tag" "${RUNNER_TEMP}/mainstream-android/Mainstream-Android.apk" \
             --repo notenoughsavvy/wish \
-            --target "$GITHUB_SHA" \
-            --title "Mainstream for Android" \
-            --notes "Install this APK on Android to use Mainstream. It is configured to use the deployed Mainstream API. The launcher icon and Android-responsive layout are included." \
-            --latest
+            --clobber
