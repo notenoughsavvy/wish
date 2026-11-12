@@ -24,6 +24,7 @@ export default function useVoice(userId) {
   const [screenShareIds, setScreenShareIds] = useState([])
   const [callState, setCallState] = useState('')
   const [incomingCall, setIncomingCall] = useState(null)
+  const [incomingGroupCall, setIncomingGroupCall] = useState(null)
   const [error, setError] = useState('')
   const [turnConfigured, setTurnConfigured] = useState(null)
 
@@ -310,6 +311,7 @@ export default function useVoice(userId) {
       setScreenShareIds((current) => current.filter((id) => id !== peerId))
       setScreenFrames((current) => { const next = { ...current }; delete next[peerId]; return next })
     }
+    const onGroupInvite = (invite) => setIncomingGroupCall(invite)
     const onIncomingCall = (call) => {
       currentCallRef.current = call.callId
       setIncomingCall(call)
@@ -344,6 +346,7 @@ export default function useVoice(userId) {
     socket.on('voice:screen:start', onScreenStart)
     socket.on('voice:screen:frame', onScreenFrame)
     socket.on('voice:screen:stop', onScreenStop)
+    socket.on('voice:group:invite', onGroupInvite)
     socket.on('voice:call:incoming', onIncomingCall)
     socket.on('voice:call:accepted', onCallAccepted)
     socket.on('voice:call:declined', onCallDeclined)
@@ -361,6 +364,7 @@ export default function useVoice(userId) {
       socket.off('voice:screen:start', onScreenStart)
       socket.off('voice:screen:frame', onScreenFrame)
       socket.off('voice:screen:stop', onScreenStop)
+      socket.off('voice:group:invite', onGroupInvite)
       socket.off('voice:call:incoming', onIncomingCall)
       socket.off('voice:call:accepted', onCallAccepted)
       socket.off('voice:call:declined', onCallDeclined)
@@ -373,9 +377,9 @@ export default function useVoice(userId) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId])
 
-  function createRoom(name) {
+  function createRoom(name, groupId = '') {
     return new Promise((resolve, reject) => {
-      socket.emit('voice:room:create', { name }, (result) => {
+      socket.emit('voice:room:create', { name, ...(groupId ? { groupId } : {}) }, (result) => {
         if (result?.error) {
           setError(result.error)
           reject(new Error(result.error))
@@ -386,15 +390,29 @@ export default function useVoice(userId) {
     })
   }
 
-  async function createAndJoinRoom(name, joinListenOnly = false) {
+  async function createAndJoinRoom(name, joinListenOnly = false, groupId = '') {
     try {
-      const created = await createRoom(name)
+      const created = await createRoom(name, groupId)
       const joined = await joinRoom(created.id, created.name, false, 'caller', joinListenOnly)
       if (!joined) socket.emit('voice:room:delete', { roomId: created.id }, () => refreshRooms())
       return joined
     } catch {
       return false
     }
+  }
+
+  function dismissGroupCall() { setIncomingGroupCall(null) }
+
+  async function joinGroupCall() {
+    const invite = incomingGroupCall
+    if (!invite) return
+    setIncomingGroupCall(null)
+    return joinRoom(invite.roomId, invite.roomName, false, 'caller', false)
+  }
+
+  async function startGroupCall(group) {
+    if (!group?._id) return false
+    return createAndJoinRoom(`${group.name} · Group call`, false, group._id)
   }
 
   async function joinListedRoom(voiceRoom, joinListenOnly = false) {
@@ -658,6 +676,10 @@ export default function useVoice(userId) {
     turnConfigured,
     callState,
     incomingCall,
+    incomingGroupCall,
+    joinGroupCall,
+    dismissGroupCall,
+    startGroupCall,
     error,
     clearError,
     refreshRooms,
