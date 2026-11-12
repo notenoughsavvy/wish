@@ -263,6 +263,7 @@ io.on('connection', (socket) => {
       directCall: false,
       groupId: group?._id.toString() || null,
       participants: new Map(),
+      messages: [],
     }
     voiceRooms.set(id, room)
     broadcastVoiceRooms()
@@ -322,6 +323,7 @@ io.on('connection', (socket) => {
       if (!currentParticipant && room.participants.size >= 6) {
         return acknowledge({ error: 'This voice room is full (6 people max).' })
       }
+      room.messages ||= []
       const peers = [...room.participants].filter(([userId]) => userId !== socket.userId)
         .map(([userId, participant]) => ({ userId, name: participant.name, hasMic: Boolean(participant.hasMic), muted: Boolean(participant.muted) }))
       room.participants.set(socket.userId, {
@@ -346,11 +348,31 @@ io.on('connection', (socket) => {
 
       const updatedRoom = publicVoiceRoom(room)
       broadcastVoiceRooms()
-      return acknowledge({ room: updatedRoom, peers })
+      return acknowledge({ room: updatedRoom, peers, chatMessages: room.messages.slice(-100) })
     } catch (error) {
       console.error('Could not join voice room:', error.message)
       return acknowledge({ error: 'Could not join this voice room.' })
     }
+  })
+
+  socket.on('voice:chat:send', ({ roomId, text } = {}, acknowledge = () => {}) => {
+    const room = voiceRooms.get(roomId)
+    if (!room?.participants.has(socket.userId)) return acknowledge({ error: 'Join this voice room before chatting.' })
+    const cleanText = typeof text === 'string' ? text.trim().slice(0, 2000) : ''
+    if (!cleanText) return acknowledge({ error: 'Write a message first.' })
+    const participant = room.participants.get(socket.userId)
+    const message = {
+      id: crypto.randomUUID(),
+      userId: socket.userId,
+      name: participant.name,
+      text: cleanText,
+      timestamp: Date.now(),
+    }
+    room.messages ||= []
+    room.messages.push(message)
+    if (room.messages.length > 100) room.messages.splice(0, room.messages.length - 100)
+    socket.to(`voice:${roomId}`).emit('voice:chat:message', { roomId, message })
+    acknowledge({ message })
   })
 
   socket.on('voice:mic:update', ({ roomId, muted } = {}) => {
