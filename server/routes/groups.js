@@ -173,7 +173,8 @@ router.delete('/:groupId/members/:userId', async (req, res) => {
     if (target.userId.equals(group.ownerId) || (!isSelf && !isAdmin)) return res.status(403).json({ message: 'Only the admin can remove members, and the owner cannot leave.' })
     group.members = group.members.filter((item) => item.userId.toString() !== req.params.userId)
     await group.save()
-    req.app.get('io')?.to(`group:${group._id}`).emit('group:members-updated', { groupId: group._id.toString() })
+    notifyGroupMembers(req.app.get('io'), group, 'group:members-updated')
+    req.app.get('io')?.to('user:' + req.params.userId).emit('group:members-updated', { groupId: group._id.toString() })
     return res.json({ message: isSelf ? 'You left the group.' : 'Member removed.' })
   } catch (error) {
     return res.status(500).json({ message: 'Could not update group members.' })
