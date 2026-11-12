@@ -1205,3 +1205,79 @@ html,body,#root { height:100%; overflow:hidden; }
 .wish-app .wish-message-composer-tools,.wish-app .wish-message-form,
 .wish-app .wish-emoji-picker,.wish-app .wish-gif-picker,
 .wish-app .wish-pending-attachment { position:relative; z-index:1; }
+
+
+/* Main wallpaper fix: show the selected image at full strength behind the glass UI. */
+.wish-app[data-background-themes="on"] .wish-wallpaper-stack {
+  opacity:1 !important;
+  z-index:0 !important;
+}
+.wish-app[data-background-themes="on"] .wish-wallpaper-stack img.visible {
+  opacity:1 !important;
+  filter:saturate(1.12) contrast(1.08) !important;
+}
+.wish-app[data-background-themes="on"] .wish-wallpaper-stack::after {
+  background:linear-gradient(180deg,rgba(247,248,246,.05),rgba(247,248,246,.12)) !important;
+}
+.wish-app .wish-main { isolation:isolate; }
+.wish-app .wish-main > :not(.wish-wallpaper-stack) { position:relative; z-index:1; }
+.wish-app[data-glassmorphism="on"] .wish-discovery-card,
+.wish-app[data-glassmorphism="on"] .wish-calendar-board,
+.wish-app[data-glassmorphism="on"] .wish-calendar-agenda,
+.wish-app[data-glassmorphism="on"] .wish-voice-create-card,
+.wish-app[data-glassmorphism="on"] .wish-voice-list-card,
+.wish-app[data-glassmorphism="on"] .wish-active-voice,
+.wish-app[data-glassmorphism="on"] .gaming-share-card,
+.wish-app[data-glassmorphism="on"] .gaming-agent-hint,
+.wish-app[data-glassmorphism="on"] .gaming-widget {
+  background:rgba(255,255,255,.76) !important;
+  backdrop-filter:blur(18px) saturate(125%);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+
+/* Keep the profile editor centered in the viewport; scroll its content within the panel. */
+.wish-app .wish-profile-panel {
+  position:fixed !important;
+  z-index:1000 !important;
+  top:50% !important;
+  left:50% !important;
+  transform:translate(-50%,-50%) !important;
+  width:min(650px,calc(100vw - 32px)) !important;
+  max-height:calc(100dvh - 32px) !important;
+  margin:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  box-shadow:0 0 0 100vmax rgba(24,39,49,.32),0 24px 70px #27384730 !important;
+}
+.wish-app .wish-profile-panel .wish-panel-heading {
+  position:sticky !important;
+  top:calc(-1 * clamp(20px,4vw,34px)) !important;
+  z-index:5 !important;
+  padding:10px 0 12px !important;
+  background:rgba(255,255,255,.97) !important;
+}
+@media (max-width:700px) {
+  .wish-app .wish-profile-panel {
+    top:50% !important;
+    left:50% !important;
+    width:min(650px,calc(100vw - 20px)) !important;
+    max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px)) !important;
+    padding:20px !important;
+  }
+  .wish-app .wish-profile-panel .wish-panel-heading { top:-20px !important; }
+}
+
+/* Let the calendar grow naturally instead of trapping it in a nested scroll pane. */
+.wish-app[data-view="calendar"] .wish-calendar {
+  flex:0 0 auto !important;
+  min-height:auto !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  overscroll-behavior:auto !important;
+}
+.wish-app[data-view="calendar"] .wish-calendar > * {
+  max-height:none;
+}
