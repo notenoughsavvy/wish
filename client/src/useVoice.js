@@ -36,6 +36,7 @@ export default function useVoice(userId) {
   const androidScreenRef = useRef(false)
   const androidFrameListenerRef = useRef(null)
   const androidStoppedListenerRef = useRef(null)
+  const androidStoppedListenerRef = useRef(null)
   const cameraTrackRef = useRef(null)
   const listenOnlyRef = useRef(false)
   const peersRef = useRef(new Map())
@@ -542,6 +543,19 @@ export default function useVoice(userId) {
     if (Capacitor.getPlatform() === 'android') {
       const roomId = currentRoomRef.current.id
       try {
+        androidStoppedListenerRef.current = await AndroidScreenShare.addListener('stopped', () => {
+          if (!androidScreenRef.current) return
+          androidScreenRef.current = false
+          androidFrameListenerRef.current?.remove()
+          androidFrameListenerRef.current = null
+          androidStoppedListenerRef.current?.remove()
+          androidStoppedListenerRef.current = null
+          const activeRoomId = currentRoomRef.current?.id
+          if (activeRoomId) socket.emit('voice:screen:stop', { roomId: activeRoomId })
+          setScreenShareIds((current) => current.filter((id) => id !== userId))
+          setScreenFrames((current) => { const next = { ...current }; delete next[userId]; return next })
+          setSharingScreen(false)
+        })
         androidStoppedListenerRef.current = await AndroidScreenShare.addListener('stopped', () => {
           if (!androidScreenRef.current) return
           androidScreenRef.current = false
