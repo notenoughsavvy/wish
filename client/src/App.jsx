@@ -1,11 +1,13 @@
-
 import { useState } from 'react'
 import Auth from './Auth.jsx'
 import ChatApp from './ChatApp.jsx'
 import LandingPage from './Landing.jsx'
 
+const hasLandingQuery = () => new URLSearchParams(window.location.search).get('landing') === '1'
+
 export default function App() {
   const [authMode, setAuthMode] = useState(null)
+  const [landingMode, setLandingMode] = useState(hasLandingQuery)
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('wishUser')
     const token = localStorage.getItem('wishToken')
@@ -23,14 +25,27 @@ export default function App() {
     }
   })
 
+  const openApp = () => {
+    const url = new URL(window.location.href)
+    url.searchParams.delete('landing')
+    window.history.replaceState({}, '', url)
+    setLandingMode(false)
+    setAuthMode(null)
+  }
+
   const handleLogin = (userData) => {
     setUser(userData)
+    openApp()
   }
 
   const handleLogout = () => {
     localStorage.removeItem('wishUser')
     localStorage.removeItem('wishToken')
     setUser(null)
+  }
+
+  if (user && landingMode) {
+    return <LandingPage onSignIn={openApp} onGetStarted={openApp} />
   }
 
   if (!user) {
