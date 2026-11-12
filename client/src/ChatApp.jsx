@@ -11,7 +11,7 @@ import { apiFetch } from './apiFetch'
 import './App.css'
 import './Dribbble.css'
 
-const API = import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'
+const API = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\/+$/, '')
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
 
 function imageUrl(path) {
@@ -19,7 +19,7 @@ function imageUrl(path) {
 }
 
 function profileBannerStyle(person) {
-  return person?.banner ? { '--profile-banner-image': `url(\"${imageUrl(person.banner)}\")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
+  return person?.banner ? { '--profile-banner-image': `url("${imageUrl(person.banner)}")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
 }
 
 function bannerImageStyle(person) {
@@ -95,7 +95,7 @@ export default function ChatApp({ user, onLogout }) {
   const [profileUser, setProfileUser] = useState(null)
   const [backgroundThemesEnabled, setBackgroundThemesEnabled] = useState(() => localStorage.getItem(`mainstreamBackgroundThemes:${themeUserKey}`) !== 'false')
   const [glassmorphismEnabled, setGlassmorphismEnabled] = useState(() => localStorage.getItem(`mainstreamGlassmorphism:${themeUserKey}`) !== 'false')
-  const [conversationBannerVisibility, setConversationBannerVisibility] = useState(38)
+  const [conversationBannerVisibility, setConversationBannerVisibility] = useState(() => { const saved = localStorage.getItem(`mainstreamConversationBannerVisibility:${themeUserKey}:${sharedWishId || 'default'}`); return saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)) })
   const [bannerPositionX, setBannerPositionX] = useState(Number(user?.bannerPositionX ?? 50))
   const [bannerPositionY, setBannerPositionY] = useState(Number(user?.bannerPositionY ?? 50))
   const [bannerZoom, setBannerZoom] = useState(Number(user?.bannerZoom ?? 1))
@@ -117,7 +117,15 @@ export default function ChatApp({ user, onLogout }) {
   const [cursorTrail, setCursorTrail] = useState(() => localStorage.getItem(`wishCursorTrail:${themeUserKey}`) === 'true')
   const [cursorEffect, setCursorEffect] = useState(() => localStorage.getItem(`wishCursorEffect:${themeUserKey}`) || 'sparkle')
   const [showThemePicker, setShowThemePicker] = useState(false)
-  const [selectedFriend, setSelectedFriend] = useState(null)
+  const [selectedFriendId, setSelectedFriendId] = useState(null)
+  const selectedFriend = friends.find((friend) => friend._id === selectedFriendId) || null
+  const setSelectedFriend = (friend) => {
+    const friendId = friend?._id || ''
+    setSelectedFriendId(friendId || null)
+    const key = `mainstreamConversationBannerVisibility:${themeUserKey}:${friendId || sharedWishId || 'default'}`
+    const saved = localStorage.getItem(key)
+    setConversationBannerVisibility(saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)))
+  }
   const [messages, setMessages] = useState([])
   const [draft, setDraft] = useState('')
   const [messageFontStyle, setMessageFontStyle] = useState('default')
@@ -159,26 +167,6 @@ export default function ChatApp({ user, onLogout }) {
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
-
-  useEffect(() => {
-    const key = `mainstreamConversationBannerVisibility:${themeUserKey}:${selectedFriend?._id || 'default'}`
-    const saved = localStorage.getItem(key)
-    setConversationBannerVisibility(saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)))
-  }, [selectedFriend?._id, themeUserKey])
-
-  useEffect(() => {
-    if (!selectedFriend) return
-    const current = friends.find((friend) => friend._id === selectedFriend._id)
-    if (current && (current.banner !== selectedFriend.banner || current.bannerPositionX !== selectedFriend.bannerPositionX || current.bannerPositionY !== selectedFriend.bannerPositionY || current.bannerZoom !== selectedFriend.bannerZoom)) {
-      setSelectedFriend(current)
-    }
-  }, [friends, selectedFriend])
-
-  useEffect(() => {
-    setBannerPositionX(Number(profile.bannerPositionX ?? 50))
-    setBannerPositionY(Number(profile.bannerPositionY ?? 50))
-    setBannerZoom(Number(profile.bannerZoom ?? 0.8))
-  }, [profile.bannerPositionX, profile.bannerPositionY, profile.bannerZoom])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
   useEffect(() => {

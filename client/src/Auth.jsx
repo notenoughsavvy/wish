@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { apiFetch } from './apiFetch'
 import './Auth.css'
 
-const API_URL = `${import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'}/auth`
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\/+$/, '')
+const API_URL = `${API_BASE}/auth`
 
 export default function Auth({ onLogin }) {
   const [mode, setMode] = useState('login')
@@ -31,7 +32,7 @@ export default function Auth({ onLogin }) {
           email: email.trim().toLowerCase(),
           password,
         }),
-      }, { retryNetwork: mode === 'login', timeoutMs: 8000 })
+      }, { retryNetwork: mode === 'login', timeoutMs: mode === 'login' ? 45000 : 20000 })
 
       const data = await response.json()
 

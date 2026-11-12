@@ -1,12 +1,18 @@
 const http = require('node:http')
 const { execFile, spawn } = require('node:child_process')
 const { promisify } = require('node:util')
+const path = require('node:path')
 const collectMetrics = require('./metrics.cjs')
 
 const execFileAsync = promisify(execFile)
 const host = '127.0.0.1'
 const port = 43721
-const allowedOrigins = new Set(['http://localhost:5173', 'http://127.0.0.1:5173'])
+const allowedOrigins = new Set([
+  'https://wish-social-5ceg.onrender.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  ...(process.env.MAINSTREAM_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+])
 let latest = null
 let latestAt = 0
 let refreshPromise = null
@@ -27,7 +33,8 @@ async function findPresentMon() {
     for (const candidate of [
       `${process.env.ProgramFiles || 'C:\\Program Files'}\\Intel\\PresentMon\\PresentMon.exe`,
       `${process.env.LOCALAPPDATA || ''}\\Programs\\PresentMon\\PresentMon.exe`,
-      `${__dirname}\\PresentMon.exe`,
+      path.join(path.dirname(process.execPath), 'PresentMon.exe'),
+      path.join(__dirname, 'PresentMon.exe'),
     ]) {
       try { await execFileAsync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `if (Test-Path -LiteralPath '${candidate.replace(/'/g, "''")}') { exit 0 } else { exit 1 }`], { windowsHide: true, timeout: 2000 }); return candidate } catch { }
     }
@@ -53,7 +60,7 @@ async function watchGameFps(game) {
   if (!executable) return
   monitoredPid = pid
   try {
-    presentMonProcess = spawn(executable, ['--process_id', String(pid), '--output_stdout', '--no_csv'], { windowsHide: true })
+    presentMonProcess = spawn(executable, ['--process_id', String(pid), '--output_stdout'], { windowsHide: true })
     let pending = ''
     let frameColumn = -1
     presentMonProcess.stdout.setEncoding('utf8')
@@ -63,7 +70,7 @@ async function watchGameFps(game) {
       pending = lines.pop() || ''
       for (const line of lines) {
         const columns = line.split(',').map((value) => value.trim())
-        if (frameColumn < 0) { frameColumn = columns.indexOf('MsBetweenPresents'); continue }
+        if (frameColumn < 0) { frameColumn = columns.findIndex((value) => value.toLowerCase() === 'msbetweenpresents'); continue }
         const frameMs = Number(columns[frameColumn])
         if (Number.isFinite(frameMs) && frameMs > 0.5 && frameMs < 1000) {
           frameTimes.push(frameMs)

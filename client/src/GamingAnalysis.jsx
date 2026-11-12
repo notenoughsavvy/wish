@@ -3,6 +3,17 @@ import socket from './socket'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 
 const GamingStats = registerPlugin('GamingStats')
+const COMPANION_DOWNLOAD_URL = 'https://github.com/notenoughsavvy/wish/releases/latest/download/Mainstream-Gaming-Companion.zip'
+
+async function fetchCompanion(path) {
+  const request = new Request(`http://127.0.0.1:43721${path}`, {
+    method: 'GET',
+    mode: 'cors',
+    cache: 'no-store',
+    targetAddressSpace: 'loopback',
+  })
+  return fetch(request)
+}
 
 const WIDGETS = [
   ['clock', 'Local clock', '◷'], ['game', 'Game activity', '🎮'], ['playtime', 'Playtime', '◴'], ['fps', 'Game FPS', '▦'], ['cpu', 'CPU usage', '⌁'],
@@ -74,6 +85,9 @@ export default function GamingAnalysis({ api, friends, userId }) {
   const [androidGames, setAndroidGames] = useState([])
   const [androidUsageError, setAndroidUsageError] = useState('')
   const isAndroid = Capacitor.getPlatform() === 'android'
+  const isWindowsPc = browserDevice.hardware.deviceType === 'PC browser' && /win/i.test(browserDevice.hardware.osName)
+  const [companionConnected, setCompanionConnected] = useState(false)
+  const [loopbackPermission, setLoopbackPermission] = useState(() => !isWindowsPc || !navigator.permissions?.query ? 'unsupported' : 'checking')
   const [networkStatus, setNetworkStatus] = useState(() => {
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
     return { type: connection?.effectiveType || '', downlink: Number.isFinite(connection?.downlink) ? connection.downlink : null }
@@ -181,27 +195,62 @@ export default function GamingAnalysis({ api, friends, userId }) {
   }, [friendIds])
 
   useEffect(() => {
-    if (browserDevice.hardware.deviceType !== 'PC browser') return undefined
+    if (!isWindowsPc || !navigator.permissions?.query) return undefined
+    let cancelled = false
+    let status
+    const syncPermission = () => {
+      if (!status || cancelled) return
+      setLoopbackPermission(status.state)
+      if (status.state === 'granted') setCompanionConnected(true)
+      if (status.state === 'denied') {
+        setCompanionConnected(false)
+        setOnline(false)
+        companionRef.current = false
+      }
+    }
+    navigator.permissions.query({ name: 'loopback-network' })
+      .then((permissionStatus) => {
+        if (cancelled) return
+        status = permissionStatus
+        syncPermission()
+        status.addEventListener('change', syncPermission)
+      })
+      .catch(() => { if (!cancelled) setLoopbackPermission('unsupported') })
+    return () => {
+      cancelled = true
+      status?.removeEventListener('change', syncPermission)
+    }
+  }, [isWindowsPc])
+
+  useEffect(() => {
+    if (!isWindowsPc || !companionConnected) return undefined
     let cancelled = false
     let timer
     const poll = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:43721/metrics', { cache: 'no-store' })
-        if (!response.ok) throw new Error('Companion could not read hardware counters.')
+        const response = await fetchCompanion('/metrics')
+        if (!response.ok) throw new Error('The companion could not read hardware counters.')
         const data = await response.json()
         if (cancelled) return
-        setOnline(true); setCompanionError(''); setOwnHardware(data.hardware); setOwnUsage(data.usage || {}); setOwnGame(data.game || null)
+        setOnline(true)
+        setCompanionError('')
+        setOwnHardware(data.hardware)
+        setOwnUsage(data.usage || {})
+        setOwnGame(data.game || null)
         companionRef.current = true
         if (shareRef.current) socket.emit('gaming:telemetry:share', data)
       } catch {
         if (cancelled) return
         companionRef.current = false
-        setOnline(false); setCompanionError('Companion is offline. Start it from the client folder to share hardware readings.')
-      } finally { if (!cancelled) timer = window.setTimeout(poll, 3000) }
+        setOnline(false)
+        setCompanionError('Companion is offline. Start it, then reconnect here.')
+      } finally {
+        if (!cancelled) timer = window.setTimeout(poll, 3000)
+      }
     }
     poll()
     return () => { cancelled = true; window.clearTimeout(timer) }
-  }, [browserDevice.hardware.deviceType])
+  }, [isWindowsPc, companionConnected])
 
   useEffect(() => {
     const shareBrowserDevice = () => {
@@ -233,13 +282,37 @@ export default function GamingAnalysis({ api, friends, userId }) {
   return <section className="gaming-analysis">
     <div className="gaming-overview"><div><span className="wish-eyebrow">YOUR CREW · LIVE SETUP</span><h2>Gaming Analysis</h2><p>Hardware, performance, and what your friends are gaming on.</p></div><div className={`gaming-live-pill ${online ? 'online' : ''}`}><i />{online ? 'PC companion live' : `${browserDevice.hardware.deviceType} connected`}</div></div>
     <div className="gaming-share-card"><div><strong>Share my device and gaming stats</strong><p>Accepted friends can see the device information this app is allowed to access. PC game/FPS telemetry needs the optional Windows companion; Android does not expose other apps’ live FPS to a website.</p></div><label className="gaming-switch"><input type="checkbox" checked={Boolean(profile?.shareWithFriends)} onChange={toggleSharing} /><span /></label></div>
-    {browserDevice.hardware.deviceType === 'PC browser' && !online && <div className="gaming-agent-hint"><b>Optional PC companion</b><span>{companionError || 'Start the Mainstream Gaming Companion to read local specs and the active game. Sharing remains opt in.'}</span><code>npm run gaming-agent</code></div>}
-    {browserDevice.hardware.deviceType === 'PC browser' && <div className="gaming-agent-hint"><b>Enable live PC game stats</b><span>On your Windows gaming PC, install PresentMon, then run the companion as administrator. This is optional and only needed for PC process/FPS telemetry.</span><a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a><code>npm run gaming-agent:admin</code></div>}
+    {isWindowsPc && <div className="gaming-agent-hint gaming-companion-card">
+      <div><b>Windows Gaming Companion</b><span>Download and open the companion. Then connect here so Mainstream can read this PC’s hardware and game stats.</span></div>
+      <div className="gaming-companion-actions">
+        <a className="gaming-companion-download" href={COMPANION_DOWNLOAD_URL}>⬇ Download companion (.zip)</a>
+        {online
+          ? <button type="button" onClick={() => { setCompanionConnected(false); setOnline(false); companionRef.current = false; setCompanionError('') }}>Disconnect</button>
+          : <button type="button" onClick={async () => {
+            setCompanionError('')
+            if (loopbackPermission === 'denied') {
+              setCompanionError('Mainstream cannot access your PC. Allow Loopback or Local Network access for this site in browser settings, reload, and try again.')
+              return
+            }
+            try {
+              const response = await fetchCompanion('/health')
+              if (!response.ok) throw new Error('Companion did not respond.')
+              setCompanionConnected(true)
+            } catch {
+              setCompanionError('Open the downloaded companion first. Then click Connect and allow local network access if your browser asks.')
+            }
+          }}>Connect to companion</button>}
+      </div>
+      {loopbackPermission === 'denied' && <small role="status">Allow Loopback or Local Network access for Mainstream in your browser’s site settings, then reload.</small>}
+      {companionError && <small role="status">{companionError}</small>}
+      <small>PresentMon 2.6.0 is included in the companion download. If FPS is unavailable, close the companion and run <b>Run FPS as Administrator</b>. Your friends see these details only while sharing is switched on.</small>
+    </div>}
+    {browserDevice.hardware.deviceType === 'PC browser' && !isWindowsPc && <div className="gaming-agent-hint"><b>Windows companion</b><span>The downloadable Gaming Companion currently supports Windows PCs. This browser can still share the limited system details it exposes.</span></div>}
     {isAndroid && <div className="gaming-agent-hint"><b>Android game activity · last 7 days</b><span>{androidUsageGranted ? 'Mainstream can list games that Android reports as games and their recent usage time. This is recent activity, not a live FPS or currently-playing detector.' : 'Allow Usage Access so Mainstream can list supported games and recent playtime. No separate companion app is required.'}</span>{!androidUsageGranted && <button type="button" onClick={() => GamingStats.openUsageAccessSettings()}>Enable Usage Access</button>}{androidUsageError && <small>{androidUsageError}</small>}{androidUsageGranted && (androidGames.length ? androidGames.map((game) => <small key={game.packageName}>{game.name} · {Math.floor(game.playtimeMinutes / 60)}h {game.playtimeMinutes % 60}m in 7 days</small>) : <small>No supported game usage found in the last 7 days.</small>)}</div>}
     {!isAndroid && ['Phone', 'Tablet'].includes(browserDevice.hardware.deviceType) && <div className="gaming-agent-hint"><b>No extra companion app needed</b><span>Mainstream can share browser-reported device details. For game history, install the Android app; mobile browsers cannot inspect other apps’ game activity, FPS, GPU load, or temperature.</span></div>}
     {companionError && <p className="gaming-error">{companionError}</p>}
     <div className="gaming-widget-toolbar"><div><span>YOUR DASHBOARD</span><h3>Widgets</h3></div><details><summary>＋ Add widgets</summary><div className="gaming-widget-menu">{WIDGETS.map(([id, title]) => <label key={id}><input type="checkbox" checked={widgets.includes(id)} onChange={() => toggleWidget(id)} />{title}</label>)}</div></details></div>
-    <div className="gaming-widget-grid">{widgets.map((id) => { const item = WIDGETS.find(([key]) => key === id); const ownHardwareView = ownHardware || browserDevice.hardware; return <article className={`gaming-widget gaming-widget-${id}`} key={id}><header><span>{item[2]} {item[1]}</span><button aria-label={`Remove ${item[1]} widget`} onClick={() => toggleWidget(id)}>×</button></header><strong>{id === 'clock' ? clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : id === 'specs' && !ownHardware ? `${browserDevice.hardware.deviceType} · ${browserDevice.hardware.cpuCores || '—'} cores · ${browserDevice.hardware.deviceMemoryGB || '—'} GB RAM estimate` : <Metric id={id} usage={ownUsage} hardware={ownHardwareView} game={ownGame} />}</strong>{id === 'network' && <small>{networkStatus.type ? `${networkStatus.type.toUpperCase()} · ` : ''}{networkStatus.downlink == null ? 'Live network speed unavailable in this browser' : `${networkStatus.downlink.toFixed(1)} Mbps estimated link speed`}</small>}{id === 'fps' && !ownUsage.gameFps && <small>True game FPS needs PresentMon installed and the companion running as administrator. <a href="https://github.com/GameTechDev/PresentMon/releases/latest" target="_blank" rel="noreferrer">Get PresentMon ↗</a></small>}{id === 'specs' && !ownHardware && <small>Phone and tablet figures are limited browser estimates. No mobile game FPS or GPU sensors are available to a website.</small>}</article> })}</div>
+    <div className="gaming-widget-grid">{widgets.map((id) => { const item = WIDGETS.find(([key]) => key === id); const ownHardwareView = ownHardware || browserDevice.hardware; return <article className={`gaming-widget gaming-widget-${id}`} key={id}><header><span>{item[2]} {item[1]}</span><button aria-label={`Remove ${item[1]} widget`} onClick={() => toggleWidget(id)}>×</button></header><strong>{id === 'clock' ? clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : id === 'specs' && !ownHardware ? `${browserDevice.hardware.deviceType} · ${browserDevice.hardware.cpuCores || '—'} cores · ${browserDevice.hardware.deviceMemoryGB || '—'} GB RAM estimate` : <Metric id={id} usage={ownUsage} hardware={ownHardwareView} game={ownGame} />}</strong>{id === 'network' && <small>{networkStatus.type ? `${networkStatus.type.toUpperCase()} · ` : ''}{networkStatus.downlink == null ? 'Live network speed unavailable in this browser' : `${networkStatus.downlink.toFixed(1)} Mbps estimated link speed`}</small>}{id === 'fps' && !ownUsage.gameFps && <small>True game FPS needs the bundled PresentMon and companion. If capture is blocked, launch the companion with the included administrator option.</small>}{id === 'specs' && !ownHardware && <small>Phone and tablet figures are limited browser estimates. No mobile game FPS or GPU sensors are available to a website.</small>}</article> })}</div>
     <div className="gaming-widget-toolbar friends"><div><span>FRIENDS ONLY · OPT IN</span><h3>Gaming setups</h3></div><span>{friends.length} friends</span></div>
     <div className="gaming-friend-grid">{friends.map((friend) => { const stats = friendStats[friend._id]; const hardware = stats?.hardware || sharedProfiles[friend._id] || {}; const usage = stats?.usage || {}; const game = stats?.game; const fresh = stats && clock.getTime() - stats.timestamp < 15000; const mobileDevice = ['Phone', 'Tablet'].includes(hardware.deviceType); return <article className="gaming-friend-card" key={friend._id}><header><div className="gaming-friend-avatar">{friend.name?.[0]?.toUpperCase() || 'W'}</div><div><strong>{friend.name}</strong><small>{fresh ? 'Live device stats' : stats ? 'Last seen recently' : hardware.shareWithFriends === false ? 'Stats sharing is off' : 'Waiting for their device stats'}</small></div><i className={fresh ? 'online' : ''} /></header><p>{hardware.deviceType ? `${hardware.deviceType} · ${hardware.osName || 'Browser device'}` : hardware.pcName || 'Device not reported'}</p>{hardware.cpuModel && <p>{hardware.cpuModel}</p>}{hardware.gpuModel && <p>{hardware.gpuModel}</p>}<div className="gaming-friend-metrics"><span>{game?.status === 'recent' ? 'Recently played' : 'Now playing'}<b>{game?.name || 'Not reported'}</b></span><span>{game?.status === 'recent' ? 'Playtime (7d)' : 'Session'}<b>{game ? `${Math.floor(game.playedMinutes / 60)}h ${game.playedMinutes % 60}m` : '—'}</b></span><span>Game FPS<b>{mobileDevice ? 'Not exposed by Android' : fmt(usage.gameFps, '')}</b></span><span>CPU / GPU<b>{mobileDevice ? 'Not exposed by Android' : `${fmt(usage.cpuPercent, '%')} / ${fmt(usage.gpuPercent, '%')}`}</b></span><span>GPU temp<b>{mobileDevice ? 'Not exposed by Android' : fmt(usage.gpuTemperatureC, '°C')}</b></span><span>VRAM<b>{mobileDevice ? 'Not exposed by Android' : usage.vramUsedMB == null ? 'Unavailable' : `${fmt(usage.vramUsedMB / 1024, ' / ' + fmt(hardware.totalVramMB / 1024, ' GB'))}`}</b></span>{hardware.deviceMemoryGB > 0 && <span>Device RAM<b>About {hardware.deviceMemoryGB} GB</b></span>}{hardware.logicalProcessors > 0 && <span>Browser CPU<b>{hardware.logicalProcessors} logical cores</b></span>}{hardware.networkDownlinkMbps > 0 && <span>Network link<b>~{hardware.networkDownlinkMbps} Mbps · {hardware.networkType || 'reported'}</b></span>}{hardware.screenWidth > 0 && <span>Screen<b>{hardware.screenWidth} × {hardware.screenHeight}</b></span>}{mobileDevice && <span className="gaming-mobile-note">Phone browsers don’t expose actual game FPS, GPU load, or temperature.</span>}</div></article> })}{!friends.length && <p className="gaming-empty">Add friends to compare gaming setups. Sharing is always opt in.</p>}</div>
   </section>
