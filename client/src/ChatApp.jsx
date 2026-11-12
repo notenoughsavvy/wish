@@ -194,6 +194,15 @@ export default function ChatApp({ user, onLogout }) {
     return () => { cancelled = true }
   }, [])
   useEffect(() => { groupsRef.current = groups }, [groups])
+  const showMessageNotification = useCallback(async (title, body) => {
+    try {
+      if (Capacitor.isNativePlatform()) {
+        if (deviceNotificationsEnabled) await AndroidNotifications.show({ title, body, id: Math.floor(Date.now() % 2147483647) })
+      } else if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && document.visibilityState === 'hidden') {
+        new Notification(title, { body })
+      }
+    } catch (notificationError) { console.warn('Could not show a message notification:', notificationError) }
+  }, [deviceNotificationsEnabled])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
   useEffect(() => {
@@ -491,14 +500,14 @@ export default function ChatApp({ user, onLogout }) {
     if (!selectedGroup || !myId || activeView !== 'messages') return undefined
     const groupId = selectedGroup._id
     let ignore = false
-    setLoadingMessages(true); setChatReady(false)
+    const loadingTimer = window.setTimeout(() => { if (!ignore) { setLoadingMessages(true); setChatReady(false) } }, 0)
     api('/groups/' + groupId + '/messages').then((data) => { if (!ignore) { setMessages(data.messages || []); setGroupUnread((current) => ({ ...current, [groupId]: 0 })) } }).catch((loadError) => { if (!ignore) setError(loadError.message) }).finally(() => { if (!ignore) setLoadingMessages(false) })
     const join = () => socket.emit('group:join', { groupId }, (result) => { if (ignore) return; setChatReady(!result?.error); if (result?.error) setError(result.error) })
     const onMessage = (message) => { if (message.groupId !== groupId) return; setMessages((current) => current.some((item) => item.id === message.id || item._id === message.id) ? current : [...current, message]) }
     const refresh = () => api('/groups').then((data) => { if (!ignore) setGroups(data.groups || []) }).catch(() => {})
     socket.on('group:message', onMessage); socket.on('group:members-updated', refresh); socket.on('group:details-updated', refresh); socket.on('connect', join); if (socket.connected) join()
-    return () => { ignore = true; socket.off('group:message', onMessage); socket.off('group:members-updated', refresh); socket.off('group:details-updated', refresh); socket.off('connect', join) }
-  }, [selectedGroup?._id, myId, activeView, api])
+    return () => { ignore = true; window.clearTimeout(loadingTimer); socket.off('group:message', onMessage); socket.off('group:members-updated', refresh); socket.off('group:details-updated', refresh); socket.off('connect', join) }
+  }, [selectedGroup, myId, activeView, api])
   useEffect(() => {
     const friendIdsForPresence = friends.map((friend) => friend._id)
     if (!friendIdsForPresence.length) return undefined
@@ -826,15 +835,6 @@ export default function ChatApp({ user, onLogout }) {
   async function changeGroupRole(group, member, role) { try { await api('/groups/' + group._id + '/members/' + member.user._id + '/role', { method: 'PATCH', body: JSON.stringify({ role }) }); await reloadGroupData() } catch (groupError) { setError(groupError.message) } }
   function editGroup(group) { setGroupNameDraft(group.name); setGroupDescriptionDraft(group.description || ''); setGroupDetailsOpen(true) }
   async function saveGroupDetails(event) { event.preventDefault(); if (!selectedGroup || !groupNameDraft.trim()) return; setGroupBusy(true); try { await api('/groups/' + selectedGroup._id, { method: 'PATCH', body: JSON.stringify({ name: groupNameDraft, description: groupDescriptionDraft }) }); await reloadGroupData(); setGroupDetailsOpen(false) } catch (groupError) { setError(groupError.message) } finally { setGroupBusy(false) } }
-  async function showMessageNotification(title, body) {
-    try {
-      if (Capacitor.isNativePlatform()) {
-        if (deviceNotificationsEnabled) await AndroidNotifications.show({ title, body, id: Math.floor(Date.now() % 2147483647) })
-      } else if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && document.visibilityState === 'hidden') {
-        new Notification(title, { body })
-      }
-    } catch (notificationError) { console.warn('Could not show a message notification:', notificationError) }
-  }
   async function enableMessageNotifications() {
     try {
       if (Capacitor.isNativePlatform()) {
@@ -954,7 +954,6 @@ export default function ChatApp({ user, onLogout }) {
     return matchesSearch && matchesFilter
   })
   const visibleGroups = groups.filter((group) => (!messageSearch || group.name.toLowerCase().includes(messageSearch.toLowerCase())) && (messageFilter === 'all' || messageFilter === 'groups' || (messageFilter === 'unread' && groupUnread[group._id] > 0)))
-  function toggleFavorite(friend) { const next = new Set(favoriteIds); if (next.has(friend._id)) next.delete(friend._id); else next.add(friend._id); localStorage.setItem('mainstreamFavorites:' + myId, JSON.stringify([...next])); setMessageFilter((value) => value === 'favorites' ? 'all' : value) }
 
   return (
     <div className={`wish-app ${selectedFriend || selectedGroup ? "chat-open" : ""}`} ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-glassmorphism={glassmorphismEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
