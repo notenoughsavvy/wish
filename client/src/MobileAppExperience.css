@@ -99,3 +99,14 @@
   .wish-app .wish-cal-event.selected { border-color:#a78bfa !important;background:#39345f !important; }
   .wish-app .wish-cal-event-detail { margin-top:12px !important;padding:14px !important;border:1px solid #3a3c5a !important;border-radius:14px !important;background:#191c33 !important;color:#f8f7ff !important; }
 }
+
+.wish-calendar-mobile-week { display:none; }
+@media(max-width:700px) {
+  .wish-app .wish-calendar-mobile-week { display:grid !important;grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:6px !important;flex:0 0 auto !important; }
+  .wish-app .wish-calendar-mobile-week>button { position:relative !important;display:flex !important;min-width:0 !important;min-height:62px !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:4px !important;padding:5px 2px !important;border:1px solid #373a55 !important;border-radius:13px !important;background:#20223d !important;color:#c0c2d5 !important; }
+  .wish-app .wish-calendar-mobile-week>button small { color:#b3b5cb !important;font-size:10px !important; }
+  .wish-app .wish-calendar-mobile-week>button strong { color:#fff !important;font-size:16px !important; }
+  .wish-app .wish-calendar-mobile-week>button.selected { border-color:#a990ff !important;background:linear-gradient(145deg,#775edf,#e18cb8) !important;box-shadow:0 6px 18px #8260e944 !important; }
+  .wish-app .wish-calendar-mobile-week>button.selected small { color:#f3eaff !important; }
+  .wish-app .wish-calendar-mobile-week>button>i { position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#a992ff; }
+}
