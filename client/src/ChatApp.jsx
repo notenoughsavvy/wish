@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import socket from './socket'
 import useVoice from './useVoice'
-import VoicePanel from './VoicePanel'
+import VoicePanel, { VoiceVideo } from './VoicePanel'
 import ThemeCustomizer from './ThemeCustomizer'
 import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
@@ -988,8 +988,13 @@ export default function ChatApp({ user, onLogout }) {
         <aside className="wish-voice-dock">
           <span className={`wish-live-dot ${voice.callState === 'calling' ? 'ringing' : ''}`} />
           <div><strong>{voice.room?.name || `Calling ${selectedFriend?.name || 'friend'}…`}</strong><small>{voice.callState === 'connected' ? voice.listenOnly ? 'Connected · listen-only' : 'Voice connected' : voice.callState === 'calling' ? 'Waiting for answer' : 'Connecting voice…'}</small></div>
+          {voice.room && <div className="wish-voice-dock-videos" aria-label="Live room video">
+            {Object.entries(voice.remoteStreams).filter(([, stream]) => stream.getVideoTracks().some((track) => track.readyState === 'live')).map(([peerId, stream]) => <VoiceVideo key={peerId} stream={stream} muted />)}
+            {voice.localStream?.getVideoTracks().some((track) => track.readyState === 'live') && <VoiceVideo stream={voice.localStream} muted />}
+          </div>}
           {voice.room && !voice.listenOnly && <button onClick={voice.toggleMute}>{voice.muted ? 'Unmute' : 'Mute'}</button>}
           {voice.room && <button onClick={voice.toggleCamera}>{voice.cameraOn ? 'Camera off' : 'Video'}</button>}
+          {voice.room && <button onClick={voice.toggleScreenShare}>{voice.sharingScreen ? 'Stop share' : 'Share screen'}</button>}
           <button className="wish-leave-voice" onClick={voice.endVoice}>Leave</button>
         </aside>
       )}
