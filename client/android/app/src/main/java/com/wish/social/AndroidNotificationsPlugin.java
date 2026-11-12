@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.getcapacitor.JSObject;
@@ -33,7 +34,7 @@ public class AndroidNotificationsPlugin extends Plugin {
     private boolean notificationsGranted() {
         return Build.VERSION.SDK_INT < 33
             || getPermissionState("notifications") == PermissionState.GRANTED
-            || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+            || ContextCompat.checkSelfPermission(getContext(), Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
     private void resolvePermission(PluginCall call) {
