@@ -44,6 +44,12 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [isNativeApp])
 
+  useEffect(() => {
+    if (!isNativeApp) return undefined
+    document.documentElement.classList.add('native-mainstream-app')
+    return () => document.documentElement.classList.remove('native-mainstream-app')
+  }, [isNativeApp])
+
   const openApp = () => {
     const url = new URL(window.location.href)
     url.searchParams.delete('landing')
