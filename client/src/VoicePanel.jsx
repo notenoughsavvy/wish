@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import './VoicePanel.css'
 
 export function VoiceVideo({ stream, muted = false, className = '' }) {
@@ -11,9 +12,10 @@ export function VoiceVideo({ stream, muted = false, className = '' }) {
   return <video ref={videoRef} className={`wish-voice-video ${className}`} autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
 }
 
-export function ScreenShareViewer({ name, stream, image, onClose }) {
+export function ScreenShareViewer({ name, stream, image, participants = [], onClose }) {
   const viewerRef = useRef(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [showParticipants, setShowParticipants] = useState(false)
   useEffect(() => {
     const onFullscreenChange = () => setIsFullscreen(document.fullscreenElement === viewerRef.current)
     document.addEventListener('fullscreenchange', onFullscreenChange)
@@ -26,11 +28,13 @@ export function ScreenShareViewer({ name, stream, image, onClose }) {
       else await viewerRef.current.requestFullscreen()
     } catch { /* Fullscreen can be unavailable in embedded browsers. */ }
   }
-  return (
+  return createPortal(
     <div ref={viewerRef} className="wish-screen-viewer wish-screen-viewer-fullscreen" role="dialog" aria-modal="true" aria-label={`${name} screen share`}>
-      <header><strong>{name} · Screen share</strong><div><button type="button" onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button><button type="button" onClick={onClose} aria-label="Close screen share">×</button></div></header>
+      <header><strong>{name} · Screen share</strong><div><button type="button" className="wish-screen-people-toggle" onClick={() => setShowParticipants((open) => !open)}>People · {participants.length}</button><button type="button" onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button><button type="button" onClick={onClose} aria-label="Close screen share">×</button></div></header>
       <main>{image ? <img src={image} alt={`${name}'s shared screen`} /> : stream ? <VoiceVideo stream={stream} muted /> : <p>Waiting for the screen stream…</p>}</main>
-    </div>
+      {showParticipants && <aside className="wish-screen-people-drawer"><div><strong>In this call</strong><button type="button" onClick={() => setShowParticipants(false)} aria-label="Close participants">×</button></div>{participants.map((person) => <article key={person.userId}><span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span><span><strong>{person.name}{person.isSelf ? ' (you)' : ''}</strong><small>{person.status}</small></span><i>{person.icon}</i></article>)}</aside>}
+    </div>,
+    document.body,
   )
 }
 
@@ -41,6 +45,9 @@ export default function VoicePanel({ voice, onBack }) {
   const [joining, setJoining] = useState(false)
   const [listenOnly, setListenOnly] = useState(false)
   const [roomDraft, setRoomDraft] = useState('')
+  const [mobilePanel, setMobilePanel] = useState('')
+  const [roomEntering, setRoomEntering] = useState(false)
+  const previousRoomIdRef = useRef(null)
   const roomChatEndRef = useRef(null)
 
   async function createRoom(event) {
@@ -69,6 +76,16 @@ export default function VoicePanel({ voice, onBack }) {
     roomChatEndRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
   }, [voice.roomMessages?.length])
 
+  useEffect(() => {
+    const roomId = voice.room?.id || null
+    const previousRoomId = previousRoomIdRef.current
+    previousRoomIdRef.current = roomId
+    if (!roomId || roomId === previousRoomId) return undefined
+    setRoomEntering(true)
+    const timer = window.setTimeout(() => setRoomEntering(false), 1450)
+    return () => window.clearTimeout(timer)
+  }, [voice.room?.id])
+
   async function sendRoomChat(event) {
     event.preventDefault()
     const text = roomDraft.trim()
@@ -91,10 +108,10 @@ export default function VoicePanel({ voice, onBack }) {
       )}
 
       {voice.room ? (
-        <section className="wish-active-voice wish-meeting">
+        <section className={`wish-active-voice wish-meeting ${mobilePanel ? 'mobile-panel-open' : ''}`}>
           <header className="wish-meeting-heading">
             <div className="wish-meeting-title"><button className="wish-voice-back" type="button" onClick={onBack} aria-label="Back to messages">←</button><span className="wish-live-dot" /><div><strong>{voice.room.name}</strong><small>{voice.room.participants.length} {voice.room.participants.length === 1 ? 'person' : 'people'} connected · Voice room</small></div></div>
-            <button className="wish-refresh-rooms" onClick={voice.refreshRooms}>Refresh participants</button>
+            <div className="wish-meeting-heading-actions"><button className="wish-mobile-people-button" onClick={() => setMobilePanel(mobilePanel === 'people' ? '' : 'people')}>People {voice.room.participants.length}</button><button className="wish-mobile-chat-button" onClick={() => setMobilePanel(mobilePanel === 'chat' ? '' : 'chat')}>Chat</button><button className="wish-refresh-rooms" onClick={voice.refreshRooms}>Refresh participants</button></div>
           </header>
           <div className="wish-meeting-layout">
             <main className="wish-meeting-stage">
@@ -121,7 +138,7 @@ export default function VoicePanel({ voice, onBack }) {
                 })}
               </div>
             </main>
-            <aside className="wish-meeting-rail">
+            <aside className="wish-meeting-rail" data-mobile-panel={mobilePanel}><div className="wish-mobile-rail-header"><strong>{mobilePanel === 'chat' ? 'Room chat' : 'Participants'}</strong><button type="button" onClick={() => setMobilePanel('')} aria-label="Close panel">×</button></div>
               <section className="wish-meeting-members"><div className="wish-section-heading"><div><span>IN THIS ROOM</span><h3>Participants</h3></div><span className="wish-participant-count">{voice.room.participants.length}</span></div>
                 {(voice.room.participants || []).map(person => {
                   const isSelf = person.userId === voice.userId
@@ -163,8 +180,8 @@ export default function VoicePanel({ voice, onBack }) {
 
       {voice.turnConfigured === false && <p className="wish-voice-network-note">Voice is connected, but this server has no TURN relay configured. Some networks block direct calls; add TURN_URLS, TURN_USERNAME, and TURN_CREDENTIAL to the server for reliable connections across networks.</p>}
       <p className="wish-voice-footnote">Voice rooms support up to six people. Keep this page open while you’re connected.</p>
-      {joining && !voice.room && <div className="wish-voice-joining" role="status" aria-live="polite"><div className="wish-sonar"><i /><i /><i /><span>♫</span></div><strong>Joining your room</strong><small>Getting your space ready…</small><button onClick={cancelJoining}>Cancel</button></div>}
-      {expandedShare && <ScreenShareViewer name={expandedShare.name} image={voice.screenFrames?.[expandedShare.userId]} stream={expandedShare.userId === voice.userId ? voice.localStream : voice.remoteStreams[expandedShare.userId]} onClose={() => setExpandedShare(null)} />}
+      {((joining && !voice.room) || roomEntering) && createPortal(<div className="wish-voice-joining wish-voice-joining-mobile" role="status" aria-live="polite"><div className="wish-sonar"><i /><i /><i /><span>♫</span></div><strong>{roomEntering ? 'Welcome to the room' : 'Joining your room'}</strong><small>{roomEntering ? 'Bringing everyone together…' : 'Connecting your voice and finding participants…'}</small>{joining && !voice.room && <button onClick={cancelJoining}>Cancel</button>}</div>, document.body)}
+      {expandedShare && <ScreenShareViewer name={expandedShare.name} image={voice.screenFrames?.[expandedShare.userId]} stream={expandedShare.userId === voice.userId ? voice.localStream : voice.remoteStreams[expandedShare.userId]} participants={(voice.room?.participants || []).map((person) => ({ userId: person.userId, name: person.name, isSelf: person.userId === voice.userId, status: !person.hasMic ? 'Listening only' : (person.userId === voice.userId ? voice.muted : person.muted) ? 'Microphone off' : 'Microphone on', icon: !person.hasMic ? '🎧' : (person.userId === voice.userId ? voice.muted : person.muted) ? '🔇' : '🎙️' }))} onClose={() => setExpandedShare(null)} />}
     </section>
   )
 }
