@@ -1017,6 +1017,7 @@ export default function ChatApp({ user, onLogout }) {
         <WallpaperLayer src={activeWallpaper.image} motion={ambientMotion} enabled={backgroundThemesEnabled} />
         <header className="wish-header">
           <div>
+            {activeView === 'messages' && (selectedFriend || selectedGroup) && <button type="button" className="wish-mobile-conversation-back" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError('') }}>← <span>Back to chats</span></button>}
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
             <h2>{editing ? 'My Profile' : activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || selectedGroup?.name || 'Messages'}</h2>
             <p>{editing ? 'Update your profile, banner, and Mainstream ID.' : activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
