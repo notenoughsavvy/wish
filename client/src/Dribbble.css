@@ -1734,3 +1734,156 @@ html,body,#root { height:100%; overflow:hidden; }
 @media (prefers-reduced-motion: reduce) {
   .wish-app .wish-main,.wish-app .wish-logo img,.wish-app .wish-mobile-friend-strip,.wish-app .wish-chat-area { animation:none !important; }
 }
+
+/* Full-screen conversation layout and the live meeting room experience. */
+.wish-app.chat-open .wish-main { align-items:stretch !important; }
+.wish-app.chat-open .wish-chat-area {
+  width:100% !important; max-width:none !important; height:100dvh !important;
+  margin:0 !important; padding:0 clamp(12px,2vw,32px) 16px !important;
+  border:0 !important; border-radius:0 !important;
+  background:linear-gradient(180deg,rgba(19,26,39,.92),rgba(12,17,28,.98)) !important;
+}
+.wish-app.chat-open .wish-chat-back {
+  display:grid !important; visibility:visible !important; opacity:1 !important;
+  place-items:center !important; width:42px !important; height:42px !important;
+  flex:0 0 42px !important; border:1px solid rgba(172,192,220,.2) !important;
+  border-radius:50% !important; background:#283349 !important; color:#f5f7fc !important;
+  font-size:24px !important; cursor:pointer !important;
+}
+.wish-app.chat-open .wish-conversation-heading { margin-inline:calc(-1 * clamp(12px,2vw,32px)) !important; }
+.wish-app.chat-open .wish-chat-area>.wish-conversation-banner { inset:88px 0 0 !important; }
+
+.wish-app[data-view="voice"] .wish-header { display:none !important; }
+.wish-app[data-view="voice"] .wish-main { align-items:stretch !important; padding:0 !important; }
+.wish-app .wish-voice-view { position:relative; z-index:1; display:flex; flex:1 1 auto; flex-direction:column; gap:18px; width:100%; max-width:none; min-height:0; margin:0; padding:clamp(16px,2vw,28px); overflow:auto; color:#f4f5fb; background:linear-gradient(145deg,#151a27,#111622 65%,#15192a); }
+.wish-app .wish-voice-page-heading { display:flex; align-items:center; gap:20px; width:100%; padding:8px 0 17px; border-bottom:1px solid #ffffff14; }
+.wish-app .wish-voice-page-heading>div { flex:1; }
+.wish-app .wish-voice-page-heading h2 { margin:4px 0; color:#fff !important; font-size:clamp(25px,3vw,34px); letter-spacing:-.04em; }
+.wish-app .wish-voice-page-heading p { margin:0; color:#a8b0c2 !important; font-size:13px; }
+.wish-app .wish-voice-back { display:flex; align-items:center; gap:8px; min-height:40px; padding:8px 13px; border:1px solid #ffffff1a; border-radius:13px; background:#20283a; color:#fff; font-size:13px; font-weight:700; }
+.wish-app .wish-voice-live-status { display:flex; align-items:center; gap:8px; color:#c5d2e0; font-size:12px; }
+.wish-app .wish-voice-live-status i { width:8px; height:8px; border-radius:50%; background:#5ce3ad; box-shadow:0 0 14px #5ce3ad99; }
+.wish-app .wish-voice-lobby { display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr); align-items:start; gap:18px; width:min(1280px,100%); margin:0 auto; }
+.wish-app .wish-voice-create-card,.wish-app .wish-voice-list-card { width:100%; margin:0; padding:22px; border:1px solid #ffffff14 !important; border-radius:20px !important; background:#1b2231 !important; box-shadow:0 18px 44px #0003 !important; }
+.wish-app .wish-voice-create-card h3,.wish-app .wish-voice-list-card h3 { color:#f6f7fb !important; }
+.wish-app .wish-voice-create-card p,.wish-app .wish-voice-create-card small,.wish-app .wish-voice-list-card small { color:#a9b1c2 !important; }
+.wish-app .wish-meeting-shell { display:flex; flex:1 1 auto; flex-direction:column; width:100%; min-height:min(720px,calc(100dvh - 20px)); overflow:hidden; border:1px solid #ffffff10; border-radius:22px; background:#101522; box-shadow:0 22px 65px #0005; animation:wishMeetingEnter .45s ease both; }
+.wish-app .wish-meeting-topbar { display:flex; flex:0 0 70px; align-items:center; gap:14px; padding:10px 18px; border-bottom:1px solid #ffffff12; background:#1a2030; }
+.wish-app .wish-meeting-back { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border:1px solid #ffffff16; border-radius:13px; background:#242c3e; color:#f7f8fc; font-size:22px; }
+.wish-app .wish-meeting-room-title { display:flex; align-items:center; gap:11px; flex:1; min-width:0; }
+.wish-app .wish-meeting-room-title>span:last-child { display:grid; gap:3px; }
+.wish-app .wish-meeting-room-title strong { overflow:hidden; color:#f8f9fd; font-size:15px; text-overflow:ellipsis; white-space:nowrap; }
+.wish-app .wish-meeting-room-title small { color:#a5adbd; font-size:11px; }
+.wish-app .wish-meeting-top-actions { display:flex; align-items:center; gap:10px; }
+.wish-app .wish-meeting-top-actions button,.wish-app .wish-meeting-encrypted { min-height:36px; padding:8px 12px; border:1px solid #ffffff15; border-radius:11px; background:#252c3d; color:#dfe5ee; font-size:11px; }
+.wish-app .wish-meeting-encrypted { display:flex; align-items:center; gap:6px; border:0; background:transparent; color:#75e5b9; }
+.wish-app .wish-meeting-layout { display:grid; grid-template-columns:minmax(0,1fr) 290px; flex:1 1 auto; min-height:0; }
+.wish-app .wish-meeting-main { display:flex; flex-direction:column; min-width:0; min-height:0; padding:18px; }
+.wish-app .wish-meeting-stage { position:relative; display:grid; flex:1 1 auto; min-height:260px; place-items:center; overflow:hidden; border:1px solid #ffffff10; border-radius:19px; background:radial-gradient(ellipse at 50% 42%,#2a354b 0,#1b2232 45%,#141a27 100%); }
+.wish-app .wish-meeting-featured-media { position:absolute; inset:0; display:grid; width:100%; height:100%; place-items:center; overflow:hidden; border:0; background:#0d111b; }
+.wish-app .wish-meeting-featured-media img,.wish-app .wish-meeting-featured-media video { width:100%; height:100%; max-height:100%; object-fit:contain; background:#0a0d14; }
+.wish-app .wish-meeting-stage-label { position:absolute; left:15px; bottom:14px; z-index:2; display:flex; align-items:center; gap:9px; max-width:calc(100% - 30px); padding:9px 12px; border:1px solid #ffffff20; border-radius:13px; background:#0e1420d9; backdrop-filter:blur(12px); }
+.wish-app .wish-meeting-stage-label>span { display:grid; gap:2px; }
+.wish-app .wish-meeting-stage-label strong { color:#fff; font-size:12px; }
+.wish-app .wish-meeting-stage-label small,.wish-app .wish-meeting-stage-label>i { color:#b6c0d0; font-size:10px; font-style:normal; }
+.wish-app .wish-meeting-stage-label>i { margin-left:9px; }
+.wish-app .wish-meeting-avatar { display:grid; width:36px; height:36px; flex:0 0 36px; place-items:center; border-radius:50%; object-fit:cover; background:#5f70aa; color:white; font-size:13px; font-style:normal; font-weight:800; }
+.wish-app .wish-meeting-avatar.fallback { display:grid; }
+.wish-app .wish-meeting-stage-label .wish-meeting-avatar { width:30px; height:30px; flex-basis:30px; }
+.wish-app .wish-meeting-waiting { position:relative; z-index:1; display:grid; justify-items:center; gap:10px; max-width:420px; padding:30px; color:#fff; text-align:center; }
+.wish-app .wish-meeting-waiting strong { font-size:17px; }
+.wish-app .wish-meeting-waiting small { color:#b5bfd0; line-height:1.6; }
+.wish-app .wish-meeting-orb { position:relative; display:grid; width:88px; height:88px; place-items:center; border:1px solid #a787ff66; border-radius:50%; background:#57439d55; color:#d7c7ff; font-size:30px; box-shadow:0 0 0 12px #9678f314,0 0 60px #7660e344; }
+.wish-app .wish-screen-live-badge { position:absolute; top:14px; left:14px; z-index:3; padding:7px 10px; border-radius:10px; background:#e64e64; color:#fff; font-size:10px; font-weight:800; }
+.wish-app .wish-meeting-participant-strip { display:flex; flex:0 0 auto; gap:10px; min-height:103px; padding:13px 0 2px; overflow-x:auto; }
+.wish-app .wish-meeting-participant-strip>p { color:#a8b1c0; font-size:12px; }
+.wish-app .wish-meeting-tile { position:relative; display:grid; flex:0 0 148px; min-height:88px; place-items:center; overflow:hidden; border:1px solid #ffffff18; border-radius:15px; background:#20283a; }
+.wish-app .wish-meeting-tile>img,.wish-app .wish-meeting-tile>video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.wish-app .wish-meeting-tile>.wish-meeting-avatar { width:46px; height:46px; }
+.wish-app .wish-meeting-tile-name { position:absolute; left:8px; bottom:8px; z-index:1; max-width:calc(100% - 16px); overflow:hidden; padding:4px 7px; border-radius:7px; background:#111827cc; color:#fff; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
+.wish-app .wish-meeting-mic-state { position:absolute; top:7px; right:7px; z-index:1; padding:4px 6px; border-radius:7px; background:#111827b8; color:#c5d6e9; font-size:8px; }
+.wish-app .wish-meeting-mic-state.muted { color:#ffb8be; }
+.wish-app .wish-meeting-controls { display:flex; flex:0 0 auto; justify-content:center; align-items:center; gap:9px; padding:13px 8px 5px; }
+.wish-app .wish-meeting-controls button { display:grid; min-width:74px; min-height:54px; justify-items:center; align-content:center; gap:4px; padding:6px 11px; border:1px solid #ffffff17; border-radius:15px; background:#252d3f; color:#f1f3f8; }
+.wish-app .wish-meeting-controls button i { font-size:17px; font-style:normal; }
+.wish-app .wish-meeting-controls button span { font-size:9px; }
+.wish-app .wish-meeting-controls button.is-off { background:#3a2530; border-color:#853d4e; }
+.wish-app .wish-meeting-controls button.is-sharing { background:#25423c; border-color:#357963; }
+.wish-app .wish-meeting-controls .wish-meeting-leave { border:0; background:#e5505c; color:white; }
+.wish-app .wish-meeting-listen-note { margin:1px; color:#aeb8c8; font-size:10px; text-align:center; }
+.wish-app .wish-meeting-rail { display:flex; flex-direction:column; min-height:0; padding:18px 13px; border-left:1px solid #ffffff12; background:#171d2b; }
+.wish-app .wish-meeting-rail-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:3px 4px 15px; border-bottom:1px solid #ffffff12; }
+.wish-app .wish-meeting-rail-heading>span:first-child { display:grid; gap:4px; }
+.wish-app .wish-meeting-rail-heading small { color:#929db0; font-size:9px; font-weight:800; letter-spacing:.15em; }
+.wish-app .wish-meeting-rail-heading strong { color:#fff; font-size:14px; }
+.wish-app .wish-rail-live { color:#69dbac; font-size:9px; font-weight:800; }
+.wish-app .wish-meeting-people { display:grid; align-content:start; gap:5px; flex:1 1 auto; min-height:0; overflow:auto; padding-top:8px; }
+.wish-app .wish-meeting-people>p { color:#a6b0c0; font-size:11px; }
+.wish-app .wish-meeting-person-row { display:flex; align-items:center; gap:8px; min-height:58px; padding:7px; border-radius:12px; }
+.wish-app .wish-meeting-person-row:hover { background:#ffffff09; }
+.wish-app .wish-meeting-person-row>span:nth-child(2) { display:grid; flex:1; min-width:0; gap:3px; }
+.wish-app .wish-meeting-person-row strong { overflow:hidden; color:#f2f4f8; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+.wish-app .wish-meeting-person-row small { color:#9ca7ba; font-size:9px; }
+.wish-app .wish-meeting-person-row>i,.wish-app .wish-meeting-person-row>b { color:#b5c0cf; font-size:11px; font-style:normal; }
+.wish-app .wish-meeting-person-row>b.muted { color:#f08a96; }
+.wish-app .wish-meeting-invite-tip { display:flex; align-items:flex-start; gap:10px; padding:12px 8px 2px; border-top:1px solid #ffffff12; }
+.wish-app .wish-meeting-invite-tip>span { display:grid; width:28px; height:28px; flex:0 0 28px; place-items:center; border-radius:10px; background:#303a52; color:#d6c8ff; }
+.wish-app .wish-meeting-invite-tip div { display:grid; gap:4px; }
+.wish-app .wish-meeting-invite-tip strong { color:#edf1f8; font-size:10px; }
+.wish-app .wish-meeting-invite-tip small { color:#99a5b6; font-size:9px; line-height:1.5; }
+.wish-app .wish-voice-joining-overlay { position:fixed; z-index:6000; inset:0; display:grid; place-items:center; padding:20px; background:rgba(13,16,27,.78); backdrop-filter:blur(12px); animation:wishJoinFade .2s ease both; }
+.wish-app .wish-voice-joining-card { display:grid; justify-items:center; gap:11px; width:min(100%,360px); padding:34px 28px; border:1px solid #ffffff20; border-radius:24px; background:linear-gradient(145deg,#201c37,#161a29); color:#fff; text-align:center; box-shadow:0 28px 100px #0009; }
+.wish-app .wish-voice-joining-card .wish-eyebrow { color:#c8b8ff; }
+.wish-app .wish-voice-joining-card h3 { margin:0; color:#fff; font-size:18px; }
+.wish-app .wish-voice-joining-card p { margin:0; color:#afb7c6; font-size:12px; }
+.wish-app .wish-joining-rings { position:relative; display:grid; width:115px; height:115px; place-items:center; margin-bottom:4px; }
+.wish-app .wish-joining-rings i { position:absolute; inset:8px; border:2px solid #bda9ff; border-radius:50%; animation:wishSonar 1.8s ease-out infinite; }
+.wish-app .wish-joining-rings i:nth-child(2) { animation-delay:.6s; }
+.wish-app .wish-joining-rings i:nth-child(3) { animation-delay:1.2s; }
+.wish-app .wish-joining-rings b { display:grid; width:54px; height:54px; place-items:center; border:3px solid #fff; border-radius:50%; background:#55399e; color:#fff; font-size:22px; box-shadow:0 0 34px #8668ff88; }
+.wish-app .wish-joining-dots { display:flex; gap:5px; margin-top:3px; }
+.wish-app .wish-joining-dots i { width:5px; height:5px; border-radius:50%; background:#c3b0ff; animation:wishJoinDot 1s ease-in-out infinite alternate; }
+.wish-app .wish-joining-dots i:nth-child(2) { animation-delay:.18s; }
+.wish-app .wish-joining-dots i:nth-child(3) { animation-delay:.36s; }
+@keyframes wishMeetingEnter { from { opacity:0; transform:scale(.985) translateY(9px); } to { opacity:1; transform:scale(1) translateY(0); } }
+@keyframes wishSonar { 0% { transform:scale(.45); opacity:.95; } 100% { transform:scale(1.35); opacity:0; } }
+@keyframes wishJoinFade { from { opacity:0; } to { opacity:1; } }
+@keyframes wishJoinDot { to { opacity:.25; transform:translateY(-3px); } }
+@media (max-width:900px) {
+  .wish-app .wish-meeting-layout { grid-template-columns:minmax(0,1fr) 250px; }
+}
+@media (max-width:700px) {
+  .wish-app.chat-open .wish-main { align-items:stretch !important; }
+  .wish-app.chat-open .wish-chat-area { width:100% !important; padding:0 10px 10px !important; }
+  .wish-app.chat-open .wish-conversation-heading { margin:0 -10px !important; }
+  .wish-app.chat-open .wish-chat-back { display:grid !important; }
+  .wish-app .wish-voice-view { gap:12px; padding:12px; }
+  .wish-app .wish-voice-page-heading { gap:10px; padding-bottom:12px; }
+  .wish-app .wish-voice-back { padding:8px 10px; }
+  .wish-app .wish-voice-back span { display:none; }
+  .wish-app .wish-voice-live-status { display:none; }
+  .wish-app .wish-voice-lobby { grid-template-columns:minmax(0,1fr); }
+  .wish-app .wish-meeting-shell { min-height:calc(100dvh - env(safe-area-inset-top,0px)); border-radius:14px; }
+  .wish-app .wish-meeting-topbar { flex-basis:60px; gap:9px; padding:7px 10px; }
+  .wish-app .wish-meeting-top-actions { gap:4px; }
+  .wish-app .wish-meeting-encrypted { display:none; }
+  .wish-app .wish-meeting-top-actions button { padding:7px 8px; font-size:9px; }
+  .wish-app .wish-meeting-layout { grid-template-columns:minmax(0,1fr); }
+  .wish-app .wish-meeting-main { padding:9px; }
+  .wish-app .wish-meeting-stage { flex:1 1 35vh; min-height:210px; }
+  .wish-app .wish-meeting-stage-label>i { display:none; }
+  .wish-app .wish-meeting-participant-strip { min-height:86px; }
+  .wish-app .wish-meeting-tile { flex-basis:118px; min-height:76px; }
+  .wish-app .wish-meeting-controls { gap:5px; padding-top:8px; }
+  .wish-app .wish-meeting-controls button { min-width:58px; min-height:49px; padding:5px 7px; border-radius:13px; }
+  .wish-app .wish-meeting-controls button span { font-size:8px; }
+  .wish-app .wish-meeting-rail { max-height:28vh; padding:11px 10px; border-top:1px solid #ffffff12; border-left:0; }
+  .wish-app .wish-meeting-rail-heading { padding-bottom:8px; }
+  .wish-app .wish-meeting-people { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; padding-top:4px; }
+  .wish-app .wish-meeting-person-row { gap:6px; min-height:48px; padding:5px 3px; }
+  .wish-app .wish-meeting-person-row .wish-meeting-avatar { width:30px; height:30px; flex-basis:30px; }
+  .wish-app .wish-meeting-invite-tip { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .wish-app .wish-meeting-shell,.wish-app .wish-voice-joining-overlay,.wish-app .wish-joining-rings i,.wish-app .wish-joining-dots i { animation:none !important; }
+}
