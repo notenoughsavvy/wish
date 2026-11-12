@@ -49,6 +49,10 @@ jobs:
           $dist = Join-Path $env:RUNNER_TEMP "mainstream-companion"
           New-Item -ItemType Directory -Force -Path $dist | Out-Null
           npx --yes @yao-pkg/pkg@6.25.0 client/gaming-agent/agent.cjs --target node24-win-x64 --output "$dist/Mainstream-Gaming-Companion.exe"
+          $presentMonVersion = "2.6.0"
+          $presentMonUrl = "https://github.com/GameTechDev/PresentMon/releases/download/v$presentMonVersion/PresentMon-$presentMonVersion-x64.exe"
+          Invoke-WebRequest -Uri $presentMonUrl -OutFile (Join-Path $dist "PresentMon.exe")
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/GameTechDev/PresentMon/v$presentMonVersion/LICENSE.txt" -OutFile (Join-Path $dist "PresentMon-LICENSE.txt")
           Copy-Item client/gaming-agent/start-admin.ps1 "$dist/start-admin.ps1"
           @'
           Mainstream Gaming Companion for Windows
@@ -56,16 +60,13 @@ jobs:
           1. Extract this ZIP and run Mainstream-Gaming-Companion.exe.
           2. In Mainstream > Gaming Analysis, click Connect to companion and allow Loopback or Local Network access if prompted.
           3. Turn on Share my device and gaming stats only if you want accepted friends to see your details.
-
-          To enable game FPS:
-          1. Download PresentMon from https://github.com/GameTechDev/PresentMon/releases/latest
-          2. Extract PresentMon.exe beside Mainstream-Gaming-Companion.exe (or install it under Program Files).
-          3. Close the normal companion and run Run FPS as Administrator.cmd. Accept the Windows UAC prompt.
-          4. Keep the companion open while the foreground game runs.
+          4. PresentMon 2.6.0 is included as PresentMon.exe, so FPS capture needs no separate download.
+          5. If FPS capture is unavailable, close the companion and run Run FPS as Administrator.cmd. Accept the Windows UAC prompt.
 
           The companion supports Windows PCs. CPU, memory, processor, device, and detected game details are local to this PC.
           GPU usage, temperature, and VRAM require an NVIDIA GPU and nvidia-smi.
-          FPS uses PresentMon frame events; unsupported or blocked capture remains unavailable.
+          FPS uses Intel PresentMon frame events; support may vary by game and Windows permissions.
+          The included PresentMon binary is licensed under MIT by Intel Corporation; see PresentMon-LICENSE.txt.
           Shared telemetry is sent only while sharing is on and is visible to accepted friends.
           '@ | Set-Content -Path (Join-Path $dist "README.txt") -Encoding utf8
           @'
@@ -75,6 +76,8 @@ jobs:
           $zip = Join-Path $env:RUNNER_TEMP "Mainstream-Gaming-Companion.zip"
           Compress-Archive -Path @(
             (Join-Path $dist "Mainstream-Gaming-Companion.exe"),
+            (Join-Path $dist "PresentMon.exe"),
+            (Join-Path $dist "PresentMon-LICENSE.txt"),
             (Join-Path $dist "start-admin.ps1"),
             (Join-Path $dist "Run FPS as Administrator.cmd"),
             (Join-Path $dist "README.txt")
@@ -107,9 +110,9 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: |
           tag="gaming-companion-${GITHUB_SHA:0:12}"
-          gh release create "$tag" "${RUNNER_TEMP}/companion/Mainstream-Gaming-Companion.zip" \
-            --repo notenoughsavvy/wish \
-            --target "$GITHUB_SHA" \
-            --title "Mainstream Gaming Companion" \
-            --notes "Windows companion build for Mainstream Gaming Analysis. Download the ZIP, extract it, start the companion, then click Connect to companion in Gaming Analysis. For FPS, install PresentMon and run the included administrator launcher." \
+          gh release create "$tag" "${RUNNER_TEMP}/companion/Mainstream-Gaming-Companion.zip" \\
+            --repo notenoughsavvy/wish \\
+            --target "$GITHUB_SHA" \\
+            --title "Mainstream Gaming Companion" \\
+            --notes "Windows companion bundle includes PresentMon 2.6.0 for game FPS capture. Extract the ZIP, run the companion, then click Connect in Mainstream Gaming Analysis." \\
             --latest=false
