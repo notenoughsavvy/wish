@@ -19,8 +19,14 @@ function imageUrl(path) {
 }
 
 function profileBannerStyle(person) {
-  const url = imageUrl(person?.banner)
-  return url ? { backgroundImage: `linear-gradient(100deg, rgba(35, 55, 70, .42), rgba(35, 55, 70, .08)), url(\"${url}\")` } : undefined
+  return person?.banner ? undefined : { backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
+}
+
+function bannerImageStyle(person) {
+  const x = Number.isFinite(Number(person?.bannerPositionX)) ? Number(person.bannerPositionX) : 50
+  const y = Number.isFinite(Number(person?.bannerPositionY)) ? Number(person.bannerPositionY) : 50
+  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 1
+  return { objectPosition: `${x}% ${y}%`, transform: `scale(${zoom})` }
 }
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
 const MESSAGE_FONT_STYLES = {
@@ -84,9 +90,14 @@ export default function ChatApp({ user, onLogout }) {
   const [onlineIds, setOnlineIds] = useState(() => new Set())
   const [requests, setRequests] = useState([])
   const [sentRequests, setSentRequests] = useState([])
-  const [activeView, setActiveView] = useState('messages')
+  const sharedWishId = new URLSearchParams(window.location.search).get('wishId') || ''
+  const [activeView, setActiveView] = useState(() => sharedWishId ? 'friends' : 'messages')
   const [profileUser, setProfileUser] = useState(null)
   const [backgroundThemesEnabled, setBackgroundThemesEnabled] = useState(() => localStorage.getItem(`mainstreamBackgroundThemes:${themeUserKey}`) !== 'false')
+  const [glassmorphismEnabled, setGlassmorphismEnabled] = useState(() => localStorage.getItem(`mainstreamGlassmorphism:${themeUserKey}`) !== 'false')
+  const [bannerPositionX, setBannerPositionX] = useState(Number(user?.bannerPositionX ?? 50))
+  const [bannerPositionY, setBannerPositionY] = useState(Number(user?.bannerPositionY ?? 50))
+  const [bannerZoom, setBannerZoom] = useState(Number(user?.bannerZoom ?? 1))
   const [messageTheme, setMessageTheme] = useState(() => {
     const storedTheme = localStorage.getItem(`wishMessageTheme:${themeUserKey}`)
     return messageThemes.some((item) => item.id === storedTheme) ? storedTheme : defaultMessageTheme
@@ -117,7 +128,7 @@ export default function ChatApp({ user, onLogout }) {
   const [gifError, setGifError] = useState('')
   const [pendingAttachment, setPendingAttachment] = useState(null)
   const [recordingAudio, setRecordingAudio] = useState(false)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(sharedWishId)
   const [searchResults, setSearchResults] = useState([])
   const [searching, setSearching] = useState(false)
   const [loadingMessages, setLoadingMessages] = useState(false)
@@ -147,6 +158,12 @@ export default function ChatApp({ user, onLogout }) {
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
+
+  useEffect(() => {
+    setBannerPositionX(Number(profile.bannerPositionX ?? 50))
+    setBannerPositionY(Number(profile.bannerPositionY ?? 50))
+    setBannerZoom(Number(profile.bannerZoom ?? 1))
+  }, [profile.bannerPositionX, profile.bannerPositionY, profile.bannerZoom])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
   useEffect(() => {
@@ -463,6 +480,9 @@ export default function ChatApp({ user, onLogout }) {
       })
       const updated = data.user
       setProfile(updated)
+      setBannerPositionX(Number(updated.bannerPositionX ?? bannerPositionX))
+      setBannerPositionY(Number(updated.bannerPositionY ?? bannerPositionY))
+      setBannerZoom(Number(updated.bannerZoom ?? bannerZoom))
       localStorage.setItem('wishUser', JSON.stringify(updated))
       setNotice('Your profile has been updated!')
       setEditing(false)
@@ -499,12 +519,59 @@ export default function ChatApp({ user, onLogout }) {
     try {
       const data = await api('/users/banner', { method: 'POST', body: formData })
       setProfile(data.user)
+      setBannerPositionX(50)
+      setBannerPositionY(50)
+      setBannerZoom(1)
       localStorage.setItem('wishUser', JSON.stringify(data.user))
       setNotice('Your banner has been updated!')
     } catch (uploadError) {
       setError(uploadError.message || 'Banner upload failed.')
     }
     event.target.value = ''
+  }
+
+  async function saveBannerCrop() {
+    setSaving(true)
+    setError('')
+    try {
+      const data = await api('/users/me', {
+        method: 'PATCH',
+        body: JSON.stringify({ bannerPositionX, bannerPositionY, bannerZoom }),
+      })
+      setProfile(data.user)
+      localStorage.setItem('wishUser', JSON.stringify(data.user))
+      setNotice('Banner framing saved.')
+    } catch (saveError) {
+      setError(saveError.message || 'Banner framing could not be saved.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  function wishIdShareUrl() {
+    return window.location.origin + '/?wishId=' + encodeURIComponent(profile.wishId || '')
+  }
+
+  async function shareWishId(channel) {
+    const url = wishIdShareUrl()
+    const message = 'Add me on Mainstream! My Wish ID is ' + profile.wishId + '. Find me here: ' + url
+    try {
+      if (channel === 'copy-id') {
+        await navigator.clipboard.writeText(profile.wishId || '')
+        setNotice('Wish ID copied.')
+      } else if (channel === 'copy-link') {
+        await navigator.clipboard.writeText(url)
+        setNotice('Your Mainstream link was copied.')
+      } else if (channel === 'whatsapp') {
+        window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer')
+      } else if (channel === 'discord') {
+        window.open('https://discord.com/channels/@me', '_blank', 'noopener,noreferrer')
+        await navigator.clipboard.writeText(message)
+        setNotice('Invite copied. Paste it into a Discord chat.')
+      }
+    } catch {
+      setError('Could not copy the share details. Check clipboard access and try again.')
+    }
   }
 
   async function sendFriendRequest(person) {
@@ -675,6 +742,11 @@ export default function ChatApp({ user, onLogout }) {
     localStorage.setItem(`mainstreamBackgroundThemes:${themeUserKey}`, String(enabled))
   }
 
+  function changeGlassmorphism(enabled) {
+    setGlassmorphismEnabled(enabled)
+    localStorage.setItem(`mainstreamGlassmorphism:${themeUserKey}`, String(enabled))
+  }
+
   function changeTheme(themeId) {
     const nextTheme = messageThemes.find((item) => item.id === themeId)
     const currentTheme = messageThemes.find((item) => item.id === messageTheme)
@@ -748,7 +820,7 @@ export default function ChatApp({ user, onLogout }) {
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
 
   return (
-    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
+    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-glassmorphism={glassmorphismEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
       {cursorTrail && activeView === 'messages' && <CursorTrail targetRef={appRef} effect={cursorEffect} />}
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
@@ -808,8 +880,8 @@ export default function ChatApp({ user, onLogout }) {
         <header className="wish-header">
           <div>
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
-            <h2>{activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
-            <p>{activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
+            <h2>{editing ? 'My Profile' : activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
+            <p>{editing ? 'Update your profile, banner, and Mainstream ID.' : activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
               ? 'Discover friends by name, email, or Mainstream ID.'
               : activeView === 'voice' ? 'Talk live with friends while you play.'
                 : activeView === 'calendar' ? 'Plan events together and keep everyone in the loop.'
@@ -850,6 +922,8 @@ export default function ChatApp({ user, onLogout }) {
             onClose={() => setShowThemePicker(false)}
             backgroundThemesEnabled={backgroundThemesEnabled}
             onBackgroundThemesChange={changeBackgroundThemes}
+            glassmorphismEnabled={glassmorphismEnabled}
+            onGlassmorphismChange={changeGlassmorphism}
           />
           </ThemePickerBoundary>
         )}
@@ -874,16 +948,33 @@ export default function ChatApp({ user, onLogout }) {
               </div>
               <div className="wish-banner-editor">
                 <label>Profile banner</label>
-                <div className="wish-banner-preview" style={profileBannerStyle(profile)}><span>{profile.banner ? 'Your banner' : 'Choose a banner image for your profile'}</span></div>
+                <div className="wish-banner-preview" style={profileBannerStyle(profile)}>
+                  {profile.banner && <img src={imageUrl(profile.banner)} style={bannerImageStyle({ ...profile, bannerPositionX, bannerPositionY, bannerZoom })} alt="" />}
+                  <span>{profile.banner ? 'Preview your banner crop' : 'Choose a banner image for your profile'}</span>
+                </div>
                 <label className="wish-upload-button">Change banner<input ref={bannerInputRef} type="file" accept="image/*" onChange={uploadBanner} hidden /></label>
-                <small>Image files up to 5 MB</small>
+                <small>Phone and portrait photos are supported · up to 5 MB</small>
+                {profile.banner && <div className="wish-banner-crop-controls">
+                  <label>Horizontal focus <input aria-label="Banner horizontal focus" type="range" min="0" max="100" value={bannerPositionX} onChange={(event) => setBannerPositionX(Number(event.target.value))} /></label>
+                  <label>Vertical focus <input aria-label="Banner vertical focus" type="range" min="0" max="100" value={bannerPositionY} onChange={(event) => setBannerPositionY(Number(event.target.value))} /></label>
+                  <label>Zoom <input aria-label="Banner zoom" type="range" min="1" max="2.4" step="0.05" value={bannerZoom} onChange={(event) => setBannerZoom(Number(event.target.value))} /></label>
+                  <button type="button" className="wish-save" disabled={saving} onClick={saveBannerCrop}>{saving ? 'Saving…' : 'Save banner framing'}</button>
+                </div>}
               </div>
               <label htmlFor="profile-name">Your name</label>
               <input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={40} />
               <label htmlFor="profile-bio">Your bio</label>
               <textarea id="profile-bio" value={bio} onChange={(event) => setBio(event.target.value)} maxLength={160} rows={4} />
               <label>Your unique Mainstream ID</label>
-              <div className="wish-id-box"><span>{profile.wishId || 'Not assigned'}</span><button type="button" onClick={() => { if (profile.wishId) { navigator.clipboard.writeText(profile.wishId); setNotice('Mainstream ID copied!') } }}>Copy</button></div>
+              <div className="wish-id-box"><span>{profile.wishId || 'Not assigned'}</span><button type="button" onClick={() => shareWishId('copy-id')}>Copy ID</button></div>
+              <div className="wish-share-id">
+                <div><strong>Share your Mainstream</strong><small>Friends can open your profile link and find you by Wish ID.</small></div>
+                <div className="wish-share-id-actions">
+                  <button type="button" onClick={() => shareWishId('copy-link')}>Copy link</button>
+                  <button type="button" onClick={() => shareWishId('whatsapp')}>WhatsApp</button>
+                  <button type="button" onClick={() => shareWishId('discord')}>Discord</button>
+                </div>
+              </div>
               <div className="wish-profile-actions">
                 <button type="button" className="wish-cancel" onClick={() => setEditing(false)}>Cancel</button>
                 <button type="submit" className="wish-save" disabled={saving}>{saving ? 'Saving...' : 'Save profile ✨'}</button>
@@ -897,12 +988,12 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-profile-view">
             <button className="wish-profile-back" type="button" onClick={() => navigateTo('messages')}>← Back to messages</button>
             <article className="wish-public-profile">
-              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`} />
+              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`}>{profileUser.banner && <img src={imageUrl(profileUser.banner)} style={bannerImageStyle(profileUser)} alt="" />}</div>
               <div className="wish-public-profile-content">
                 <Avatar person={profileUser} className="wish-public-profile-avatar" />
                 <div className="wish-public-profile-heading">
                   <div><span>MAINSTREAM PROFILE</span><h2>{profileUser.name}</h2><small>{profileUser.wishId || 'Mainstream friend'}</small></div>
-                  <button className="wish-add-button" type="button" onClick={() => openConversation(profileUser)}>Message {profileUser.name.split(' ')[0]} ✦</button>
+                  {friendIds.has(profileUser._id) ? <button className="wish-add-button" type="button" onClick={() => openConversation(profileUser)}>Message {profileUser.name.split(' ')[0]} ✦</button> : <button className="wish-add-button" type="button" disabled={busyId === profileUser._id} onClick={() => sendFriendRequest(profileUser)}>{pendingTargetIds.has(profileUser._id) ? 'Request sent' : '＋ Add friend'}</button>}
                 </div>
                 <section className="wish-profile-about"><span>ABOUT</span><h3>A little about {profileUser.name.split(' ')[0]}</h3><p>{profileUser.bio || 'This friend has not added an about message yet.'}</p></section>
               </div>
@@ -937,7 +1028,7 @@ export default function ChatApp({ user, onLogout }) {
                     const isPending = pendingTargetIds.has(person._id)
                     return (
                       <article className="wish-person-row" key={person._id}>
-                        <Avatar person={person} />
+                        <button type="button" className="wish-profile-picture-link" aria-label={`View ${person.name}'s profile`} onClick={() => openFriendProfile(person)}><Avatar person={person} /></button>
                         <div className="wish-person-details"><strong>{person.name}</strong><span>{person.wishId || person.email}</span>{person.bio && <small>{person.bio}</small>}</div>
                         {hasIncoming ? <button className="wish-secondary-action" onClick={() => { navigateTo('friends'); document.getElementById('incoming-requests')?.scrollIntoView({ behavior: 'smooth' }) }}>Respond to request</button>
                           : <button className="wish-add-button" disabled={isPending || busyId === person._id} onClick={() => sendFriendRequest(person)}>{isPending ? 'Request sent' : busyId === person._id ? 'Sending…' : '＋ Add friend'}</button>}
@@ -954,7 +1045,7 @@ export default function ChatApp({ user, onLogout }) {
                 <div className="wish-section-heading"><div><span>WAITING FOR YOU</span><h3>Friend requests <b className="wish-inline-count">{requests.length}</b></h3></div></div>
                 {requests.length ? <div className="wish-person-list">{requests.map((request) => (
                   <article className="wish-person-row compact" key={request._id}>
-                    <Avatar person={request.from} />
+                    <button type="button" className="wish-profile-picture-link" aria-label={`View ${request.from?.name || 'friend'}'s profile`} onClick={() => openFriendProfile(request.from)}><Avatar person={request.from} /></button>
                     <div className="wish-person-details"><strong>{request.from?.name || 'Mainstream friend'}</strong><span>{request.from?.wishId || request.from?.email}</span></div>
                     <div className="wish-request-actions"><button className="wish-add-button" disabled={busyId === request._id} onClick={() => respondToRequest(request, 'accept')}>Accept</button><button className="wish-decline-button" disabled={busyId === request._id} onClick={() => respondToRequest(request, 'reject')}>Decline</button></div>
                   </article>
@@ -965,7 +1056,7 @@ export default function ChatApp({ user, onLogout }) {
                 <div className="wish-section-heading"><div><span>ON THEIR WAY</span><h3>Sent requests</h3></div></div>
                 {sentRequests.length ? <div className="wish-person-list">{sentRequests.map((request) => (
                   <article className="wish-person-row compact" key={request._id}>
-                    <Avatar person={request.to} />
+                    <button type="button" className="wish-profile-picture-link" aria-label={`View ${request.to?.name || 'friend'}'s profile`} onClick={() => openFriendProfile(request.to)}><Avatar person={request.to} /></button>
                     <div className="wish-person-details"><strong>{request.to?.name || 'Mainstream friend'}</strong><span>{request.to?.wishId || request.to?.email}</span></div>
                     <span className="wish-pending-label">Pending</span>
                   </article>
