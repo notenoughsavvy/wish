@@ -993,7 +993,7 @@ export default function ChatApp({ user, onLogout }) {
             {voice.localStream?.getVideoTracks().some((track) => track.readyState === 'live') && <VoiceVideo stream={voice.localStream} muted />}
           </div>}
           {voice.room && !voice.listenOnly && <button onClick={voice.toggleMute}>{voice.muted ? 'Unmute' : 'Mute'}</button>}
-          {voice.room && <button onClick={voice.toggleCamera}>{voice.cameraOn ? 'Camera off' : 'Video'}</button>}
+          {voice.room && <button onClick={voice.toggleCamera} disabled={voice.sharingScreen} title={voice.sharingScreen ? 'Stop screen sharing before changing the camera' : undefined}>{voice.cameraOn ? 'Camera off' : 'Video'}</button>}
           {voice.room && <button onClick={voice.toggleScreenShare}>{voice.sharingScreen ? 'Stop share' : 'Share screen'}</button>}
           <button className="wish-leave-voice" onClick={voice.endVoice}>Leave</button>
         </aside>
