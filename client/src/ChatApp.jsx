@@ -124,7 +124,8 @@ export default function ChatApp({ user, onLogout }) {
   const [notificationOpen, setNotificationOpen] = useState(false)
   const [messageToasts, setMessageToasts] = useState([])
   const [calendarTargetEventId, setCalendarTargetEventId] = useState('')
-  const messagesEndRef = useRef(null)
+  const messagesContainerRef = useRef(null)
+  const wasAtMessageBottomRef = useRef(true)
   const appRef = useRef(null)
   const notificationWrapRef = useRef(null)
   const friendsRef = useRef(friends)
@@ -407,8 +408,15 @@ export default function ChatApp({ user, onLogout }) {
     return () => socket.off('connect', watchFriends)
   }, [friends])
 
+  function handleMessagesScroll(event) {
+    const element = event.currentTarget
+    wasAtMessageBottomRef.current = element.scrollHeight - element.scrollTop - element.clientHeight < 120
+  }
+
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const element = messagesContainerRef.current
+    if (!element || !wasAtMessageBottomRef.current) return
+    element.scrollTo({ top: element.scrollHeight, behavior: 'smooth' })
   }, [messages])
 
   useEffect(() => {
@@ -696,7 +704,7 @@ export default function ChatApp({ user, onLogout }) {
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
 
   return (
-    <div className={`wish-app ${selectedFriend && activeView === 'messages' ? 'chat-open' : ''}`} ref={appRef} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
+    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
       {cursorTrail && activeView === 'messages' && <CursorTrail targetRef={appRef} effect={cursorEffect} />}
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
@@ -706,6 +714,23 @@ export default function ChatApp({ user, onLogout }) {
         </div>
 
         <nav className="wish-menu" aria-label="Main navigation">
+          <div className="wish-sidebar-heading">
+            <p className="wish-label">YOUR FRIENDS</p>
+            <button aria-label="Find friends" title="Find friends" onClick={() => navigateTo('friends')}>＋</button>
+          </div>
+          <div className="wish-friend-list">
+            {friends.length ? friends.map((friend) => (
+              <button
+                className={`wish-chat-item ${selectedFriend?._id === friend._id && activeView === 'messages' ? 'selected' : ''}`}
+                key={friend._id}
+                onClick={() => openConversation(friend)}
+              >
+                <span className="wish-avatar-wrap"><Avatar person={friend} /><i className={`wish-status-dot ${onlineIds.has(friend._id) ? 'online' : ''}`} /></span>
+                <span><strong>{friend.name}</strong><small>{onlineIds.has(friend._id) ? 'Online now' : friend.wishId || friend.email}</small></span>
+                {unreadCounts[friend._id] > 0 && <span className="wish-unread-count">{unreadCounts[friend._id]}</span>}
+              </button>
+            )) : <p className="wish-empty-sidebar">Add friends to start chatting.</p>}
+          </div>
           <p className="wish-label">YOUR SPACE</p>
           <button className={`wish-menu-item ${activeView === 'messages' ? 'active' : ''}`} onClick={() => navigateTo('messages')}>
             <span>💬</span> Messages
@@ -725,23 +750,6 @@ export default function ChatApp({ user, onLogout }) {
             <span>🎮</span> Gaming Analysis
           </button>
 
-          <div className="wish-sidebar-heading">
-            <p className="wish-label">YOUR FRIENDS</p>
-            <button aria-label="Find friends" title="Find friends" onClick={() => navigateTo('friends')}>＋</button>
-          </div>
-          <div className="wish-friend-list">
-            {friends.length ? friends.map((friend) => (
-              <button
-                className={`wish-chat-item ${selectedFriend?._id === friend._id && activeView === 'messages' ? 'selected' : ''}`}
-                key={friend._id}
-                onClick={() => openConversation(friend)}
-              >
-                <span className="wish-avatar-wrap"><Avatar person={friend} /><i className={`wish-status-dot ${onlineIds.has(friend._id) ? 'online' : ''}`} /></span>
-                <span><strong>{friend.name}</strong><small>{onlineIds.has(friend._id) ? 'Online now' : friend.wishId || friend.email}</small></span>
-                {unreadCounts[friend._id] > 0 && <span className="wish-unread-count">{unreadCounts[friend._id]}</span>}
-              </button>
-            )) : <p className="wish-empty-sidebar">Add friends to start chatting.</p>}
-          </div>
         </nav>
 
         <button className="wish-account-card" onClick={() => { setEditing(true); setError(''); setNotice('') }}>
@@ -774,6 +782,12 @@ export default function ChatApp({ user, onLogout }) {
             <button className="wish-profile-button" onClick={() => { setEditing(true); setError(''); setNotice('') }}>My Profile</button>
           </div>
         </header>
+
+        {activeView === 'messages' && friends.length > 0 && <nav className="wish-mobile-friend-strip" aria-label="Your friends">
+          {friends.map((friend) => <button className={selectedFriend?._id === friend._id ? 'selected' : ''} key={friend._id} onClick={() => openConversation(friend)} aria-label={`Chat with ${friend.name}`}>
+            <Avatar person={friend} /><span>{friend.name}</span>{unreadCounts[friend._id] > 0 && <i>{unreadCounts[friend._id]}</i>}
+          </button>)}
+        </nav>}
 
         {showThemePicker && activeView === 'messages' && (
           <ThemePickerBoundary onClose={() => setShowThemePicker(false)}>
@@ -835,6 +849,17 @@ export default function ChatApp({ user, onLogout }) {
           <GamingAnalysis api={api} friends={friends} userId={myId} />
         ) : activeView === 'friends' ? (
           <section className="wish-discovery-view">
+            <div className="wish-discovery-card wish-existing-friends">
+              <div className="wish-section-heading"><div><span>YOUR CIRCLE</span><h3>Friends <b className="wish-inline-count">{friends.length}</b></h3></div></div>
+              {friends.length ? <div className="wish-friends-grid">{friends.map((friend) => (
+                <article className="wish-friend-card" key={friend._id}>
+                  <Avatar person={friend} className="wish-friend-card-avatar" />
+                  <strong>{friend.name}</strong><span>{friend.wishId || friend.email}</span>
+                  {friend.bio && <p>{friend.bio}</p>}
+                  <button className="wish-add-button" onClick={() => openConversation(friend)}>Message ✦</button>
+                </article>
+              ))}</div> : <p className="wish-help-text">Your circle starts with a friend request. Search above to find someone.</p>}
+            </div>
             <div className="wish-discovery-card">
               <div className="wish-section-heading"><div><span>DISCOVERY</span><h3>Find a friend</h3></div><span className="wish-sparkle">✦</span></div>
               <div className="wish-search-box"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, Gmail, or Mainstream ID" aria-label="Search people" /><button onClick={() => setQuery('')} disabled={!query}>Clear</button></div>
@@ -881,24 +906,14 @@ export default function ChatApp({ user, onLogout }) {
               </div>
             </div>
 
-            <div className="wish-discovery-card wish-existing-friends">
-              <div className="wish-section-heading"><div><span>YOUR CIRCLE</span><h3>Friends <b className="wish-inline-count">{friends.length}</b></h3></div></div>
-              {friends.length ? <div className="wish-friends-grid">{friends.map((friend) => (
-                <article className="wish-friend-card" key={friend._id}>
-                  <Avatar person={friend} className="wish-friend-card-avatar" />
-                  <strong>{friend.name}</strong><span>{friend.wishId || friend.email}</span>
-                  {friend.bio && <p>{friend.bio}</p>}
-                  <button className="wish-add-button" onClick={() => openConversation(friend)}>Message ✦</button>
-                </article>
-              ))}</div> : <p className="wish-help-text">Your circle starts with a friend request. Search above to find someone.</p>}
-            </div>
+
           </section>
         ) : (
           <section className="wish-chat-area">
             {selectedFriend ? (
               <>
                 <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
-                <div className="wish-messages" aria-live="polite">
+                <div className="wish-messages" ref={messagesContainerRef} onScroll={handleMessagesScroll} aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
                       const mine = item.senderId === myId || item.senderId?.toString() === myId?.toString()
@@ -919,7 +934,6 @@ export default function ChatApp({ user, onLogout }) {
                         <time>{new Date(item.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
                       </div>
                     }) : <div className="wish-chat-empty"><span>🌷</span><h3>Say hello to {selectedFriend.name}</h3><p>Your messages will stay here so you can pick up anytime.</p></div>}
-                  <span className="wish-messages-end" ref={messagesEndRef} />
                 </div>
                 <div className="wish-message-composer-tools">
                   <button type="button" className={emojiPickerOpen ? 'active' : ''} aria-label="Emoji keyboard" aria-expanded={emojiPickerOpen} onClick={() => { setGifPickerOpen(false); setEmojiPickerOpen((open) => !open) }}>😊 <span>Emoji</span></button>
