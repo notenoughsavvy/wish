@@ -7,7 +7,19 @@ function VoiceVideo({ stream, muted = false }) {
     if (video) video.srcObject = stream
     return () => { if (video) video.srcObject = null }
   }, [stream])
-  return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera preview' : 'Friend camera'} />
+  return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
+}
+
+function RemoteAudio({ stream }) {
+  const audioRef = useRef(null)
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.srcObject = stream
+    audio.play().catch(() => {})
+    return () => { audio.pause(); audio.srcObject = null }
+  }, [stream])
+  return <audio ref={audioRef} autoPlay playsInline aria-label="Voice from room participant" />
 }
 
 export default function VoicePanel({ voice }) {
@@ -64,7 +76,8 @@ export default function VoicePanel({ voice }) {
               const hasLiveVideo = stream?.getVideoTracks().some((track) => track.readyState === 'live')
               return <div className="wish-voice-person" key={person.userId}>
                 {hasLiveVideo ? <VoiceVideo stream={stream} muted /> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
-                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{!person.hasMic ? '🎧 No mic · listening only' : person.muted ? '🔇 Mic muted' : '🎙 Mic ready'}</small></span>
+                {!isSelf && stream?.getAudioTracks().length > 0 && <RemoteAudio stream={stream} />}
+                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{isSelf && voice.sharingScreen ? '🖥 Sharing your screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : !person.hasMic ? '🎧 No mic · listening only' : person.muted ? '🔇 Mic muted' : '🎙 Mic ready'}</small></span>
                 {voice.remoteStreams[person.userId] && <span className="wish-speaking-indicator" title="Voice connected">♫</span>}
               </div>
             })}
@@ -73,6 +86,7 @@ export default function VoicePanel({ voice }) {
             <span>{voice.listenOnly ? 'Listening only · no microphone' : voice.muted ? 'Your mic is muted' : 'Your mic is live'}</span>
             {!voice.listenOnly && <button className={voice.muted ? 'muted' : ''} onClick={voice.toggleMute}>{voice.muted ? 'Unmute mic' : 'Mute mic'}</button>}
             <button onClick={voice.toggleCamera}>{voice.cameraOn ? 'Turn camera off' : 'Turn camera on'}</button>
+            <button onClick={voice.toggleScreenShare}>{voice.sharingScreen ? 'Stop sharing' : 'Share screen'}</button>
             <button className="wish-leave-voice" onClick={voice.endVoice}>Disconnect</button>
           </div>
         </section>
