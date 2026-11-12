@@ -1,0 +1,114 @@
+.wish-voice-experience { --meeting-ink:#f5f6fb; --meeting-muted:#aab2c5; --meeting-panel:#1b2030; --meeting-panel-2:#22283a; --meeting-line:#343b50; position:relative; width:100%; min-height:0; height:100%; display:flex; flex-direction:column; gap:16px; overflow:auto; padding:clamp(18px,3vw,34px); color:var(--meeting-ink); background:radial-gradient(ellipse at 80% 0%,#31506d 0,transparent 35%),linear-gradient(145deg,#131827,#101521 65%,#192337); }
+.wish-voice-page-heading { display:flex; flex:0 0 auto; align-items:center; gap:14px; padding:0 0 16px; border-bottom:1px solid #ffffff1a; }
+.wish-voice-page-heading .wish-voice-orb { display:grid; place-items:center; width:48px;height:48px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff10;color:#9b8cff;font-size:24px; }
+.wish-voice-page-heading h2 { margin:3px 0;color:#fff;font-size:26px; }
+.wish-voice-page-heading p { margin:3px 0 0;color:var(--meeting-muted);font-size:14px; }
+.wish-voice-experience .wish-eyebrow,.wish-voice-experience .wish-section-heading>div>span { color:#9da9c5; letter-spacing:.13em;font-size:10px;font-weight:800; }
+.wish-voice-back { display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0d;color:#fff;font-size:21px;cursor:pointer; }
+.wish-voice-experience .wish-voice-create-card,.wish-voice-experience .wish-voice-list-card,.wish-voice-experience .wish-active-voice { border:1px solid #ffffff1a;border-radius:20px;background:#1a2030e8;color:var(--meeting-ink);box-shadow:0 18px 60px #070b1550; }
+.wish-room-create { display:grid;grid-template-columns:minmax(200px,1fr) minmax(280px,1.15fr);align-items:center;gap:12px 24px;padding:22px 24px; }
+.wish-room-create-copy h3,.wish-open-rooms h3 { margin:5px 0;color:#fff;font-size:20px; }
+.wish-room-create-copy p { max-width:480px;margin:6px 0 0;color:var(--meeting-muted);font-size:13px;line-height:1.55; }
+.wish-room-create form { display:flex;gap:9px; }
+.wish-voice-experience .wish-room-create input { flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--meeting-line);border-radius:13px;background:#121827;color:#fff; }
+.wish-voice-experience .wish-room-create input::placeholder { color:#8d96aa; }
+.wish-voice-experience .wish-room-create form button,.wish-meeting-controls button,.wish-voice-room-actions button { min-height:42px;padding:0 15px;border:1px solid #ffffff1c;border-radius:13px;background:#7489ff;color:white;font-weight:750;cursor:pointer; }
+.wish-voice-experience .wish-room-create form button:disabled,.wish-voice-room-actions button:disabled { opacity:.48;cursor:not-allowed; }
+.wish-voice-experience .wish-listen-option { grid-column:2;display:flex;align-items:center;gap:8px;color:#c5cada;font-size:12px; }
+.wish-voice-experience .wish-room-create>small { grid-column:2;color:#929bb0;font-size:11px; }
+.wish-open-rooms { flex:1 0 190px;min-height:190px;padding:20px 22px; }
+.wish-voice-experience .wish-section-heading { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.wish-voice-experience .wish-refresh-rooms { min-height:36px;padding:0 12px;border:1px solid #ffffff1c;border-radius:11px;background:#ffffff0b;color:#e7e9f1;cursor:pointer; }
+.wish-voice-experience .wish-voice-room-row { min-height:74px;margin-top:10px;padding:11px 13px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff08; }
+.wish-voice-experience .wish-voice-room-row>div:first-of-type { display:grid;gap:5px; }
+.wish-voice-experience .wish-voice-room-row>div:first-of-type strong { color:white; }
+.wish-voice-experience .wish-voice-room-row>div:first-of-type small,.wish-voice-experience .wish-help-text,.wish-voice-experience .wish-voice-footnote { color:var(--meeting-muted); }
+.wish-voice-experience .wish-listen-button { background:#30394e; }
+.wish-meeting { flex:1;min-height:420px;display:flex;flex-direction:column;overflow:hidden;padding:0; }
+.wish-meeting-heading { display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #ffffff16; }
+.wish-meeting-title { display:flex;align-items:center;gap:11px; }
+.wish-meeting-title>div { display:grid;gap:4px; }
+.wish-meeting-title strong { color:#fff;font-size:16px; }
+.wish-meeting-title small { color:var(--meeting-muted);font-size:12px; }
+.wish-meeting-layout { flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px; }
+.wish-meeting-stage { display:flex;min-height:300px;min-width:0;flex-direction:column;justify-content:center;gap:15px;padding:18px; }
+.wish-meeting-welcome { flex:1;display:grid;align-content:center;justify-items:center;text-align:center; }
+.wish-meeting-rings { position:relative;display:grid;place-items:center;width:116px;height:116px;margin:0 auto 12px;border-radius:50%;background:#7c83ff15;color:#aaa9ff;font-size:30px; }
+.wish-meeting-rings::before,.wish-meeting-rings::after { position:absolute;inset:0;border:1px solid #9a9fff65;border-radius:50%;content:"";animation:wishVoicePulse 2.4s ease-out infinite; }
+.wish-meeting-rings::after { animation-delay:1.2s; }
+.wish-meeting-welcome h3 { margin:0;color:#fff;font-size:19px; }
+.wish-meeting-welcome p { margin:7px 0;color:var(--meeting-muted);font-size:13px; }
+@keyframes wishVoicePulse { 0%{transform:scale(.72);opacity:.85}100%{transform:scale(1.6);opacity:0} }
+.wish-meeting-filmstrip { display:flex;justify-content:center;flex-wrap:wrap;gap:12px; }
+.wish-meeting .wish-participant-tile { position:relative;display:flex;flex:1 1 150px;max-width:220px;min-width:145px;min-height:150px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid #ffffff1c;border-radius:17px;background:linear-gradient(145deg,#252c40,#1b2030); }
+.wish-meeting .wish-participant-tile.is-speaking { border-color:#75e7c0;box-shadow:0 0 0 2px #75e7c033; }
+.wish-meeting .wish-participant-tile .wish-voice-video,.wish-meeting .wish-participant-tile .wish-voice-avatar { width:74px;height:74px;flex:0 0 74px;border-radius:50%;object-fit:cover; }
+.wish-meeting .wish-participant-tile .wish-voice-avatar { display:grid;place-items:center;background:linear-gradient(145deg,#a490ff,#ed9fd1);color:white;font-size:24px;font-weight:800; }
+.wish-participant-mic { position:absolute;right:11px;top:11px;font-size:13px; }
+.wish-meeting .wish-voice-person-details { display:grid;gap:4px;text-align:center; }
+.wish-meeting .wish-voice-person-details strong { color:#fff;font-size:13px; }
+.wish-meeting .wish-voice-person-details small { color:var(--meeting-muted);font-size:11px; }
+.wish-meeting-rail { overflow:auto;padding:19px 15px;border-left:1px solid #ffffff16;background:#171c2a; }
+.wish-meeting-rail .wish-section-heading { margin-bottom:16px; }
+.wish-meeting-rail h3 { margin:5px 0 0;color:#fff;font-size:18px; }
+.wish-participant-count { display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#ffffff12;color:white;font-size:12px; }
+.wish-meeting-participant { display:flex;align-items:center;gap:10px;padding:11px 7px;border-bottom:1px solid #ffffff10; }
+.wish-meeting-participant>.wish-voice-avatar { display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(145deg,#a490ff,#ed9fd1);color:white;font-weight:800; }
+.wish-meeting-participant>span:nth-child(2) { display:grid;flex:1;min-width:0;gap:4px; }
+.wish-meeting-participant strong { overflow:hidden;color:white;font-size:12px;text-overflow:ellipsis;white-space:nowrap; }
+.wish-meeting-participant small,.wish-meeting-rail-note { color:var(--meeting-muted);font-size:10px; }
+.wish-meeting-participant i { font-style:normal;font-size:12px; }
+.wish-meeting-rail-note { margin-top:18px;line-height:1.5; }
+.wish-meeting-controls { display:flex;flex:0 0 auto;justify-content:center;gap:9px;padding:12px;border-top:1px solid #ffffff17;background:#151a28; }
+.wish-meeting-controls button { background:#343c51;color:#f6f7fb; }
+.wish-meeting-controls button.active { background:#6c65e8; }
+.wish-meeting-controls button.muted { background:#793a4d; }
+.wish-meeting-controls button.wish-leave-voice { background:#df5360;color:white; }
+.wish-meeting-screen { position:relative;flex:1;min-height:210px;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:#0c1019; }
+.wish-meeting-screen-label { position:absolute;z-index:2;left:12px;top:12px;padding:7px 10px;border-radius:9px;background:#0c1019cc;color:white;font-size:12px; }
+.wish-meeting-screen-preview { display:grid;place-items:center;width:100%;height:100%;min-height:210px;border:0;background:transparent;color:white;cursor:zoom-in; }
+.wish-meeting-screen-preview img,.wish-meeting-screen-preview video { display:block;width:100%;height:100%;max-height:55vh;object-fit:contain; }
+.wish-meeting-fullscreen { position:absolute;right:12px;bottom:12px;padding:9px 12px;border:0;border-radius:10px;background:#151a28dc;color:white;cursor:pointer; }
+.wish-screen-viewer-fullscreen { position:fixed;z-index:20000;inset:0;display:flex;flex-direction:column;background:#090c12;color:white; }
+.wish-screen-viewer-fullscreen header { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#171c29; }
+.wish-screen-viewer-fullscreen header>div { display:flex;gap:8px; }
+.wish-screen-viewer-fullscreen header button { min-height:36px;padding:0 12px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:white;cursor:pointer; }
+.wish-screen-viewer-fullscreen main { flex:1;min-height:0;display:grid;place-items:center;overflow:hidden; }
+.wish-screen-viewer-fullscreen main img,.wish-screen-viewer-fullscreen main video { width:100%;height:100%;object-fit:contain; }
+.wish-voice-joining { position:fixed;z-index:20001;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#11162beF;color:white;backdrop-filter:blur(14px);animation:wishVoiceFade .25s ease-out; }
+.wish-voice-joining strong { margin-top:12px;font-size:20px; }
+.wish-voice-joining small { color:#bdc4d6; }
+.wish-voice-joining>button { margin-top:15px;padding:9px 18px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff13;color:white;cursor:pointer; }
+.wish-sonar { position:relative;display:grid;place-items:center;width:112px;height:112px;border:2px solid #fff;border-radius:50%;color:#fff;font-size:24px; }
+.wish-sonar i { position:absolute;inset:0;border:2px solid #fff;border-radius:50%;animation:wishVoicePulse 2.4s ease-out infinite; }
+.wish-sonar i:nth-child(2) { animation-delay:.8s; }
+.wish-sonar i:nth-child(3) { animation-delay:1.6s; }
+@keyframes wishVoiceFade { from{opacity:0}to{opacity:1} }
+@media(max-width:800px) {
+ .wish-voice-experience { height:100%;padding:14px;gap:11px; }
+ .wish-voice-page-heading { padding-bottom:12px; }
+ .wish-voice-page-heading .wish-voice-orb { display:none; }
+ .wish-room-create { grid-template-columns:1fr;padding:16px; }
+ .wish-voice-experience .wish-listen-option,.wish-voice-experience .wish-room-create>small { grid-column:1; }
+ .wish-voice-experience .wish-room-create form { flex-direction:column; }
+ .wish-voice-experience .wish-room-create form button { min-height:44px; }
+ .wish-open-rooms { flex:1 0 150px;min-height:150px;padding:16px; }
+ .wish-voice-experience .wish-voice-room-row { gap:8px;align-items:flex-start; }
+ .wish-voice-room-actions { display:flex;flex-wrap:wrap;justify-content:flex-end; }
+ .wish-voice-room-actions button { min-height:36px;padding:0 10px;font-size:11px; }
+ .wish-meeting { min-height:0; }
+ .wish-meeting-heading { padding:10px 12px; }
+ .wish-meeting-heading>.wish-refresh-rooms { font-size:0; }
+ .wish-meeting-heading>.wish-refresh-rooms::after { content:"↻";font-size:18px; }
+ .wish-meeting-layout { grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto; }
+ .wish-meeting-stage { min-height:200px;padding:10px; }
+ .wish-meeting-rail { max-height:140px;min-height:88px;padding:10px 12px;border-top:1px solid #ffffff16;border-left:0; }
+ .wish-meeting-rail .wish-section-heading { margin-bottom:5px; }
+ .wish-meeting-participant { display:inline-flex;width:48%;padding:7px 3px;border:0; }
+ .wish-meeting-participant>.wish-voice-avatar { width:30px;height:30px;flex-basis:30px; }
+ .wish-meeting-participant small { display:none; }
+ .wish-meeting-controls { gap:6px;padding:9px 5px; }
+ .wish-meeting-controls button { min-height:40px;padding:0 9px;border-radius:12px;font-size:11px; }
+ .wish-meeting-screen-preview img,.wish-meeting-screen-preview video { max-height:36vh; }
+}
+@media(prefers-reduced-motion:reduce) { .wish-meeting-rings::before,.wish-meeting-rings::after,.wish-sonar i,.wish-voice-joining { animation:none; } }
