@@ -408,7 +408,10 @@ export default function useVoice(userId) {
 
   async function toggleCamera() {
     if (!currentRoomRef.current) return
-    if (screenStreamRef.current) await stopScreenShare()
+    if (screenStreamRef.current) {
+      await stopScreenShare()
+      return
+    }
     const roomId = currentRoomRef.current.id
     if (cameraOn) {
       const currentStream = localStreamRef.current
