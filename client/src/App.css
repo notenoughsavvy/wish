@@ -3771,3 +3771,26 @@ html.native-mainstream-app .wish-app .wish-calendar .wish-cal-theme-button {
   }
   .wish-app .wish-chat-back-label { display:inline;font-size:12px;font-weight:800; }
 }
+
+/* Keep a clear return-to-list control at the top of the visible mobile chat header. */
+.wish-mobile-conversation-back { display:none; }
+@media(max-width:700px) {
+  .wish-app .wish-mobile-conversation-back {
+    display:inline-flex !important;
+    align-items:center;
+    gap:8px;
+    min-height:42px;
+    margin:0 0 10px;
+    padding:0 13px;
+    border:1px solid #c7d5de;
+    border-radius:13px;
+    background:#eaf2f6;
+    color:#20394b;
+    font-size:17px;
+    font-weight:800;
+    line-height:1;
+    box-shadow:0 3px 12px rgba(32,57,75,.12);
+  }
+  .wish-app .wish-mobile-conversation-back span { color:#20394b !important;font-size:13px;font-weight:800; }
+  .wish-app .wish-conversation-heading .wish-chat-back { display:none !important; }
+}
