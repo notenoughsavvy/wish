@@ -1111,3 +1111,97 @@ html,body,#root { height:100%; overflow:hidden; }
   .wish-app .wish-share-id-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .wish-app .wish-share-id-actions button:first-child { grid-column:1/-1; }
 }
+
+
+/* Make the selected wallpaper clearly visible while keeping content in a soft glass layer. */
+.wish-app .wish-wallpaper-stack img.visible { opacity:1 !important; filter:saturate(1.16) contrast(1.1) !important; }
+.wish-app .wish-wallpaper-stack::after {
+  background:linear-gradient(180deg,rgba(247,248,246,.08),rgba(247,248,246,.16)) !important;
+}
+.wish-app[data-background-themes="off"] .wish-wallpaper-stack { display:none !important; }
+
+/* Replace leftover purple discovery cards, badges, and search controls with the shared blue palette. */
+.wish-app .wish-friend-card {
+  color:#263847 !important; background:rgba(255,255,255,.78) !important;
+  border:1px solid #c4d7e0 !important; box-shadow:0 12px 28px #344b5a14 !important;
+  backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%);
+}
+.wish-app[data-glassmorphism="off"] .wish-friend-card { background:#fff !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.wish-app .wish-friend-card strong,.wish-app .wish-friend-card span,
+.wish-app .wish-friend-card p { color:#263847 !important; font-size:14px !important; }
+.wish-app .wish-friend-card>span { color:#526b7b !important; }
+.wish-app .wish-search-box {
+  color:#314a5c !important; background:rgba(255,255,255,.82) !important;
+  border:1px solid #c4d7e0 !important; border-radius:15px !important;
+  box-shadow:0 6px 18px #344b5a0a !important;
+}
+.wish-app .wish-search-box input {
+  color:#263847 !important; background:rgba(255,255,255,.78) !important;
+  border:0 !important; box-shadow:none !important; font-size:15px !important;
+}
+.wish-app .wish-search-box input::placeholder { color:#607687 !important; opacity:1 !important; }
+.wish-app .wish-search-box button {
+  min-height:38px; padding:9px 14px !important; border-radius:11px !important;
+  color:#365d78 !important; background:#eaf2f6 !important; border:1px solid #cbdde6 !important;
+}
+.wish-app .wish-inline-count,.wish-app .wish-count,.wish-app .wish-unread-count {
+  color:#244e69 !important; background:#dcebf2 !important; border:1px solid #c1d9e5 !important;
+}
+.wish-app .wish-sparkle { color:#5e87a7 !important; }
+
+/* Give each channel title a rounded glass header and keep its controls grouped at the right. */
+.wish-app .wish-header {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  width:100%; min-height:88px; margin:0 0 14px; padding:16px 20px !important;
+  border:1px solid rgba(178,199,210,.72) !important; border-bottom:1px solid rgba(178,199,210,.72) !important;
+  border-radius:18px !important; background:rgba(255,255,255,.66) !important;
+  box-shadow:0 8px 24px #344b5a0a;
+  backdrop-filter:blur(16px) saturate(125%); -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+.wish-app .wish-header>div:first-child { flex:1 1 auto; min-width:0; }
+.wish-app .wish-header-actions {
+  display:flex; flex:0 0 auto; align-items:center; justify-content:flex-end;
+  gap:9px; margin-left:auto; flex-wrap:wrap; max-width:58%;
+}
+.wish-app .wish-header-actions button {
+  min-height:42px; padding:10px 16px !important; border-radius:13px !important;
+}
+.wish-app .wish-header-actions .wish-profile-button {
+  color:#19384d !important; background:#81A6C6 !important; border:1px solid #7199ba !important;
+}
+.wish-app .wish-chat-area { position:relative; isolation:isolate; }
+.wish-app .wish-conversation-heading { border-radius:16px !important; padding:12px 16px !important; }
+.wish-app .wish-conversation-heading .wish-call-button { margin-left:auto; }
+.wish-app .wish-profile-actions,.wish-app .wish-request-actions { justify-content:flex-end; }
+.wish-app .wish-profile-actions button,.wish-app .wish-request-actions button,
+.wish-app .wish-message-composer-tools button,.wish-app .wish-message-composer-tools select,
+.wish-app .wish-add-button,.wish-app .wish-secondary-action,.wish-app .wish-decline-button,
+.wish-app .wish-call-button,.wish-app .wish-listen-button {
+  min-height:40px; padding:10px 16px !important; border-radius:13px !important;
+}
+.wish-app .wish-add-button,.wish-app .wish-profile-button,.wish-app .wish-save,
+.wish-app .wish-message-form button,.wish-app .wish-cal-add {
+  color:#19384d !important; background:#81A6C6 !important; border:1px solid #7199ba !important;
+}
+.wish-app .wish-menu-item,.wish-app .wish-person-details strong,
+.wish-app .wish-section-heading h3,.wish-app .wish-header h2 { color:#263847 !important; }
+@media (max-width:700px) {
+  .wish-app .wish-header { align-items:flex-start; gap:8px; padding:12px !important; border-radius:15px !important; }
+  .wish-app .wish-header-actions { gap:6px; max-width:55%; }
+  .wish-app .wish-header-actions button { min-height:38px; padding:8px 10px !important; border-radius:11px !important; }
+}
+
+/* Friend banners sit behind the active chat; zero visibility reveals the selected theme wallpaper. */
+.wish-app .wish-conversation-banner {
+  position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none;
+  border-radius:16px; background:rgba(255,255,255,.1);
+}
+.wish-app .wish-conversation-banner img {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center; opacity:var(--conversation-banner-opacity,.38);
+  filter:saturate(1.08) contrast(1.03); transform-origin:center; transition:opacity 180ms ease;
+}
+.wish-app .wish-conversation-heading,.wish-app .wish-messages,
+.wish-app .wish-message-composer-tools,.wish-app .wish-message-form,
+.wish-app .wish-emoji-picker,.wish-app .wish-gif-picker,
+.wish-app .wish-pending-attachment { position:relative; z-index:1; }
