@@ -44,7 +44,7 @@ export default function Auth({ onLogin }) {
 
       onLogin(data.user)
     } catch (err) {
-      setError(err.message || 'WISH is temporarily unreachable. Check your connection and try again shortly.')
+      setError(err.message || 'Mainstream is temporarily unreachable. Check your connection and try again shortly.')
     } finally {
       setLoading(false)
     }
@@ -57,8 +57,8 @@ export default function Auth({ onLogin }) {
 
       <section className="auth-card">
         <div className="auth-brand">
-          <div className="auth-logo">W</div>
-          <h1>WISH</h1>
+          <div className="auth-logo">M</div>
+          <h1>Mainstream</h1>
           <p>Your little corner of connection.</p>
         </div>
 
@@ -72,7 +72,7 @@ export default function Auth({ onLogin }) {
           <p>
             {mode === 'login'
               ? 'Your people are just a message away.'
-              : 'Start making your own space with WISH.'}
+              : 'Start making your own space with Mainstream.'}
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export default function Auth({ onLogin }) {
           </label>
 
           <label className="auth-field">
-            <span>WISH password</span>
+            <span>Mainstream password</span>
 
             <input
               type="password"
@@ -130,8 +130,8 @@ export default function Auth({ onLogin }) {
             {loading
               ? 'Please wait...'
               : mode === 'login'
-                ? 'Log in to WISH →'
-                : 'Create my WISH account →'}
+                ? 'Log in to Mainstream →'
+                : 'Create my Mainstream account →'}
           </button>
         </form>
 
@@ -152,7 +152,7 @@ export default function Auth({ onLogin }) {
         </div>
 
         <p className="auth-note">
-          Made with a little love and a lot of WISH ♡
+          Made with a little love and a lot of Mainstream ♡
         </p>
       </section>
     </main>
