@@ -3647,3 +3647,61 @@ html,body,#root { max-width: 100%; overflow-x: clip; }
   .wish-app .wish-main { padding-right:10px; padding-left:10px; }
   .wish-app .wish-main:has(.wish-chat-area) { padding-right:0; padding-left:0; }
 }
+
+/* Use a solid, high-contrast calendar surface in the Android app. The calendar
+   may sit over a light or animated background, so its text must not inherit white. */
+html.native-mainstream-app .wish-app .wish-calendar {
+  --cal-bg:#f4f7fa !important;
+  --cal-panel:#ffffff !important;
+  --cal-accent:#527fa2 !important;
+  --cal-text:#203446 !important;
+  --cal-muted:#42596c !important;
+  --cal-border:#c8d7e1 !important;
+  background:#f4f7fa !important;
+  color:#203446 !important;
+  font-weight:500;
+}
+html.native-mainstream-app .wish-app .wish-calendar-topline h2,
+html.native-mainstream-app .wish-app .wish-calendar-month h3,
+html.native-mainstream-app .wish-app .wish-calendar-agenda h3,
+html.native-mainstream-app .wish-app .wish-cal-event strong,
+html.native-mainstream-app .wish-app .wish-cal-event-detail h4 {
+  color:#203446 !important;
+  font-weight:750 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar-topline p,
+html.native-mainstream-app .wish-app .wish-calendar-weekday,
+html.native-mainstream-app .wish-app .wish-calendar-legend,
+html.native-mainstream-app .wish-app .wish-cal-empty,
+html.native-mainstream-app .wish-app .wish-cal-event time,
+html.native-mainstream-app .wish-app .wish-cal-event small,
+html.native-mainstream-app .wish-app .wish-cal-event-detail p,
+html.native-mainstream-app .wish-app .wish-cal-event-detail small,
+html.native-mainstream-app .wish-app .wish-cal-modal label {
+  color:#42596c !important;
+  font-weight:600 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar-month button,
+html.native-mainstream-app .wish-app .wish-cal-day,
+html.native-mainstream-app .wish-app .wish-cal-theme-button,
+html.native-mainstream-app .wish-app .wish-cal-categories button,
+html.native-mainstream-app .wish-app .wish-cal-theme-grid button {
+  color:#203446 !important;
+  font-weight:700 !important;
+}
+html.native-mainstream-app .wish-app .wish-cal-day.selected,
+html.native-mainstream-app .wish-app .wish-cal-day.today,
+html.native-mainstream-app .wish-app .wish-cal-add,
+html.native-mainstream-app .wish-app .wish-cal-categories button.selected {
+  background:#527fa2 !important;
+  color:#ffffff !important;
+  font-weight:800 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar-board,
+html.native-mainstream-app .wish-app .wish-calendar-agenda,
+html.native-mainstream-app .wish-app .wish-cal-theme-picker {
+  background:#ffffff !important;
+  color:#203446 !important;
+  border-color:#c8d7e1 !important;
+}
+html.native-mainstream-app .wish-app .wish-cal-theme-picker button { background:#f4f7fa !important; }
