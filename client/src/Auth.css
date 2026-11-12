@@ -235,3 +235,5 @@
 .auth-switch button { color:#c0aaff; }
 .auth-error { background:#351d2a; color:#ffb7c9; }
 @media(max-width:480px) { .auth-page { padding:16px; } .auth-card { padding:30px 23px; border-radius:21px; } }
+
+.auth-card .auth-back { align-self:flex-start; margin:-5px 0 8px; padding:8px 11px; border:1px solid #e5e0f1; border-radius:11px; background:#faf8ff; color:#6550a5; font:700 12px 'Manrope',sans-serif; cursor:pointer; }
