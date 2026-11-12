@@ -87,7 +87,7 @@ export default function GamingAnalysis({ api, friends, userId }) {
   const isAndroid = Capacitor.getPlatform() === 'android'
   const isWindowsPc = browserDevice.hardware.deviceType === 'PC browser' && /win/i.test(browserDevice.hardware.osName)
   const [companionConnected, setCompanionConnected] = useState(false)
-  const [loopbackPermission, setLoopbackPermission] = useState('checking')
+  const [loopbackPermission, setLoopbackPermission] = useState(() => !isWindowsPc || !navigator.permissions?.query ? 'unsupported' : 'checking')
   const [networkStatus, setNetworkStatus] = useState(() => {
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
     return { type: connection?.effectiveType || '', downlink: Number.isFinite(connection?.downlink) ? connection.downlink : null }
@@ -195,10 +195,7 @@ export default function GamingAnalysis({ api, friends, userId }) {
   }, [friendIds])
 
   useEffect(() => {
-    if (!isWindowsPc || !navigator.permissions?.query) {
-      setLoopbackPermission('unsupported')
-      return undefined
-    }
+    if (!isWindowsPc || !navigator.permissions?.query) return undefined
     let cancelled = false
     let status
     const syncPermission = () => {
