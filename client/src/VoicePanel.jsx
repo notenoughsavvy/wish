@@ -75,7 +75,7 @@ export default function VoicePanel({ voice }) {
           <div className="wish-voice-controls">
             <span>{voice.listenOnly ? 'Listening only · no microphone' : voice.muted ? 'Your mic is muted' : 'Your mic is live'}</span>
             {!voice.listenOnly && <button className={voice.muted ? 'muted' : ''} onClick={voice.toggleMute}>{voice.muted ? 'Unmute mic' : 'Mute mic'}</button>}
-            <button onClick={voice.toggleCamera}>{voice.cameraOn ? 'Turn camera off' : 'Turn camera on'}</button>
+            <button onClick={voice.toggleCamera} disabled={voice.sharingScreen} title={voice.sharingScreen ? 'Stop screen sharing before changing the camera' : undefined}>{voice.cameraOn ? 'Turn camera off' : 'Turn camera on'}</button>
             <button onClick={voice.toggleScreenShare}>{voice.sharingScreen ? 'Stop sharing' : 'Share screen'}</button>
             <button className="wish-leave-voice" onClick={voice.endVoice}>Disconnect</button>
           </div>
