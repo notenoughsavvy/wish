@@ -184,8 +184,8 @@ export default function ChatApp({ user, onLogout }) {
     const controller = new AbortController()
     const timer = window.setTimeout(async () => {
       // Loading state is tied to this effect-triggered network request.
-      setGifLoading(true)
       // eslint-disable-next-line react-hooks/set-state-in-effect
+      setGifLoading(true)
       setGifError('')
       const params = new URLSearchParams({ limit: '24' })
       if (gifQuery.trim()) params.set('q', gifQuery.trim().slice(0, 80))
