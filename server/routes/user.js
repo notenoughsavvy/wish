@@ -152,7 +152,7 @@ router.get('/search', protect, async (req, res) => {
         { wishId: query },
         { name: query }
       ]
-    }).select('name email wishId avatar bio banner').limit(20)
+    }).select('name email wishId avatar bio banner bannerPositionX bannerPositionY bannerZoom').limit(20)
 
     res.json({ users })
   } catch (error) {
@@ -305,7 +305,7 @@ router.patch('/friends/requests/:id', protect, async (req, res) => {
 router.get('/friends', protect, async (req, res) => {
   try {
     const user = await User.findById(req.user._id)
-      .populate('friends', 'name email wishId avatar bio banner')
+      .populate('friends', 'name email wishId avatar bio banner bannerPositionX bannerPositionY bannerZoom')
 
     res.json({ friends: user.friends })
   } catch (error) {
