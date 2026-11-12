@@ -36,7 +36,6 @@ export default function useVoice(userId) {
   const androidScreenRef = useRef(false)
   const androidFrameListenerRef = useRef(null)
   const androidStoppedListenerRef = useRef(null)
-  const androidStoppedListenerRef = useRef(null)
   const cameraTrackRef = useRef(null)
   const listenOnlyRef = useRef(false)
   const peersRef = useRef(new Map())
