@@ -5,8 +5,7 @@ on:
     branches: [main]
     paths:
       - "desktop/**"
-      - "client/src/Landing.*"
-      - "client/src/App.jsx"
+      - "client/src/**"
       - "client/public/mainstream-mark.svg"
       - ".github/workflows/desktop-app.yml"
   push:
