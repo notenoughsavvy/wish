@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(GamingStatsPlugin.class);
+        registerPlugin(AndroidScreenSharePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

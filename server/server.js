@@ -46,6 +46,7 @@ app.set('io', io)
 const presenceCounts = new Map()
 const voiceRooms = new Map()
 const voiceCalls = new Map()
+const voiceScreenFrameTimes = new Map()
 const gamingTelemetry = new Map()
 
 async function gamingFriendIds(userId) {
@@ -357,6 +358,34 @@ io.on('connection', (socket) => {
       ...(description ? { description } : {}),
       ...(candidate ? { candidate } : {}),
     })
+  })
+
+  socket.on('voice:screen:start', ({ roomId } = {}) => {
+    const room = voiceRooms.get(roomId)
+    if (!room?.participants.has(socket.userId)) return
+    for (const participant of room.participants.values()) {
+      if (participant.socketId !== socket.id) io.to(participant.socketId).emit('voice:screen:start', { roomId, userId: socket.userId })
+    }
+  })
+
+  socket.on('voice:screen:frame', ({ roomId, frame } = {}) => {
+    const room = voiceRooms.get(roomId)
+    if (!room?.participants.has(socket.userId) || typeof frame !== 'string' || frame.length > 450_000) return
+    const now = Date.now()
+    const lastFrameAt = voiceScreenFrameTimes.get(socket.userId) || 0
+    if (now - lastFrameAt < 200) return
+    voiceScreenFrameTimes.set(socket.userId, now)
+    for (const participant of room.participants.values()) {
+      if (participant.socketId !== socket.id) io.to(participant.socketId).emit('voice:screen:frame', { roomId, userId: socket.userId, frame })
+    }
+  })
+
+  socket.on('voice:screen:stop', ({ roomId } = {}) => {
+    const room = voiceRooms.get(roomId)
+    if (!room?.participants.has(socket.userId)) return
+    for (const participant of room.participants.values()) {
+      if (participant.socketId !== socket.id) io.to(participant.socketId).emit('voice:screen:stop', { roomId, userId: socket.userId })
+    }
   })
 
   socket.on('voice:call:start', async ({ friendId } = {}, acknowledge = () => {}) => {

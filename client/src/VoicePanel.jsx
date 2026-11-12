@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 
-export function VoiceVideo({ stream, muted = false }) {
+export function VoiceVideo({ stream, muted = false, className = '' }) {
   const videoRef = useRef(null)
   useEffect(() => {
     const video = videoRef.current
     if (video) video.srcObject = stream
     return () => { if (video) video.srcObject = null }
   }, [stream])
-  return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
+  return <video ref={videoRef} className={`wish-voice-video ${className}`} autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
+}
+
+export function ScreenShareViewer({ name, stream, image, onClose }) {
+  return (
+    <div className="wish-screen-viewer" role="dialog" aria-modal="true" aria-label={`${name} screen share`}>
+      <header><strong>{name} · Screen share</strong><button type="button" onClick={onClose} aria-label="Close screen share">×</button></header>
+      <main>{image ? <img src={image} alt={`${name}'s shared screen`} /> : stream ? <VoiceVideo stream={stream} muted /> : <p>Waiting for the screen stream…</p>}</main>
+    </div>
+  )
 }
 
 export default function VoicePanel({ voice }) {
+  const [expandedShare, setExpandedShare] = useState(null)
   const [roomName, setRoomName] = useState('')
   const [creating, setCreating] = useState(false)
   const [listenOnly, setListenOnly] = useState(false)
@@ -62,13 +72,16 @@ export default function VoicePanel({ voice }) {
               const isSelf = person.userId === voice.userId
               const stream = isSelf ? voice.localStream : voice.remoteStreams[person.userId]
               const hasLiveVideo = stream?.getVideoTracks().some((track) => track.readyState === 'live')
-              const videoStatus = isSelf && voice.sharingScreen ? '🖥 Sharing screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : ''
+              const isScreenShare = voice.screenShareIds?.includes(person.userId)
+              const screenFrame = voice.screenFrames?.[person.userId]
+              const videoStatus = isScreenShare ? '🖥 Sharing screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera on') : ''
               const micMuted = isSelf ? voice.muted : person.muted
               const micStatus = !person.hasMic ? '🎧 Listening only' : micMuted ? '🔇 Mic muted' : '🎙 Mic live'
               return <div className="wish-voice-person" key={person.userId}>
-                {hasLiveVideo ? <VoiceVideo stream={stream} muted /> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
+                {screenFrame ? <button type="button" className="wish-screen-preview" onClick={() => setExpandedShare({ userId: person.userId, name: person.name })} aria-label={`View ${person.name}'s screen full screen`}><img src={screenFrame} alt="Shared screen preview" /></button> : hasLiveVideo ? <button type="button" className="wish-screen-preview" onClick={() => isScreenShare && setExpandedShare({ userId: person.userId, name: person.name })} aria-label={isScreenShare ? `View ${person.name}'s screen full screen` : `${person.name} camera preview`}><VoiceVideo stream={stream} muted /></button> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
                 <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{videoStatus ? `${videoStatus} · ${micStatus}` : micStatus}</small></span>
                 {voice.remoteStreams[person.userId] && <span className="wish-speaking-indicator" title="Voice connected">♫</span>}
+                {isScreenShare && <button type="button" className="wish-expand-screen" onClick={() => setExpandedShare({ userId: person.userId, name: person.name })}>View full screen</button>}
               </div>
             })}
           </div>
@@ -119,6 +132,7 @@ export default function VoicePanel({ voice }) {
 
       {voice.turnConfigured === false && <p className="wish-voice-network-note">Voice is connected, but this server has no TURN relay configured. Some networks block direct calls; add TURN_URLS, TURN_USERNAME, and TURN_CREDENTIAL to the server for reliable connections across networks.</p>}
       <p className="wish-voice-footnote">Voice rooms support up to six people. Keep this page open while you’re connected.</p>
+      {expandedShare && <ScreenShareViewer name={expandedShare.name} image={voice.screenFrames?.[expandedShare.userId]} stream={expandedShare.userId === voice.userId ? voice.localStream : voice.remoteStreams[expandedShare.userId]} onClose={() => setExpandedShare(null)} />}
     </section>
   )
 }
