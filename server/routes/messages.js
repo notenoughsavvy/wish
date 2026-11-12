@@ -6,6 +6,7 @@ const fs = require('fs')
 const crypto = require('crypto')
 
 const Message = require('../models/Message')
+const Group = require('../models/Group')
 const User = require('../models/User')
 const protect = require('../middleware/auth')
 
@@ -74,8 +75,11 @@ router.post('/attachments', protect, (req, res, next) => {
   })
 }, async (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'Choose a file to attach.' })
-  const friend = await getFriendship(req.user._id, req.body.friendId)
-  if (!friend) {
+  const group = req.body.groupId && mongoose.isValidObjectId(req.body.groupId)
+    ? await Group.findOne({ _id: req.body.groupId, 'members.userId': req.user._id }).select('_id')
+    : null
+  const friend = req.body.groupId ? null : await getFriendship(req.user._id, req.body.friendId)
+  if (req.body.groupId ? !group : !friend) {
     await fs.promises.unlink(req.file.path).catch(() => {})
     return res.status(403).json({ message: 'You can only attach files to an accepted friend conversation.' })
   }

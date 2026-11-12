@@ -15,6 +15,7 @@ const User = require('./models/User')
 const Message = require('./models/Message')
 const CalendarEvent = require('./models/CalendarEvent')
 const Notification = require('./models/Notification')
+const Group = require('./models/Group')
 const { getFriendship, getConversationId } = require('./routes/messages')
 
 const io = new Server(server, {
@@ -241,23 +242,37 @@ io.on('connection', (socket) => {
     }
   })
 
-  socket.on('voice:room:create', ({ name } = {}, acknowledge = () => {}) => {
+  socket.on('voice:room:create', async ({ name, groupId } = {}, acknowledge = () => {}) => {
     const cleanName = typeof name === 'string' ? name.trim().slice(0, 40) : ''
     if (!cleanName) return acknowledge({ error: 'Enter a voice room name.' })
     if ([...voiceRooms.values()].filter((room) => !room.directCall).length >= 30) {
       return acknowledge({ error: 'There are too many active voice rooms. Try again later.' })
     }
 
+    let group = null
+    if (groupId) {
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id members name')
+      if (!group) return acknowledge({ error: 'Only group members can start a group call.' })
+    }
     const id = crypto.randomBytes(4).toString('hex').toUpperCase()
     const room = {
       id,
       name: cleanName,
       ownerId: socket.userId,
       directCall: false,
+      groupId: group?._id.toString() || null,
       participants: new Map(),
     }
     voiceRooms.set(id, room)
     broadcastVoiceRooms()
+    if (group) {
+      const caller = await User.findById(socket.userId).select('name').lean()
+      for (const member of group.members) {
+        const memberId = member.userId.toString()
+        if (memberId !== socket.userId) io.to(`user:${memberId}`).emit('voice:group:invite', { roomId: id, roomName: cleanName, groupId: group._id.toString(), groupName: group.name, callerName: caller?.name || 'A group member' })
+      }
+    }
     return acknowledge({ room: publicVoiceRoom(room) })
   })
 
@@ -275,7 +290,10 @@ io.on('connection', (socket) => {
     try {
       const room = voiceRooms.get(roomId)
       if (!room) return acknowledge({ error: 'That voice room is no longer available.' })
-      if (!room.directCall && room.ownerId !== socket.userId) {
+      if (!room.directCall && room.groupId) {
+        const member = await Group.exists({ _id: room.groupId, 'members.userId': socket.userId })
+        if (!member) return acknowledge({ error: 'This group call is only for group members.' })
+      } else if (!room.directCall && room.ownerId !== socket.userId) {
         const friendship = await getFriendship(socket.userId, room.ownerId)
         if (!friendship) return acknowledge({ error: 'Voice rooms are available to the host’s friends.' })
       }
@@ -463,6 +481,57 @@ io.on('connection', (socket) => {
     voiceCalls.delete(callId)
     clearVoiceRoom(call.roomId)
     return acknowledge({ ok: true })
+  })
+
+  socket.on('group:join', async ({ groupId } = {}, acknowledge = () => {}) => {
+    try {
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      const group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id name')
+      if (!group) return acknowledge({ error: 'You are not a member of this group.' })
+      socket.join(`group:${group._id}`)
+      return acknowledge({ chatId: `group:${group._id}`, group: { _id: group._id.toString(), name: group.name } })
+    } catch (error) {
+      console.error('Could not join group chat:', error.message)
+      return acknowledge({ error: 'Could not open this group chat.' })
+    }
+  })
+
+  socket.on('group:send', async ({ groupId, text, fontStyle, attachment } = {}, acknowledge = () => {}) => {
+    try {
+      const cleanText = typeof text === 'string' ? text.trim() : ''
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      let cleanAttachment = null
+      if (attachment) {
+        const fileName = typeof attachment.name === 'string' ? path.basename(attachment.name).slice(0, 180) : 'attachment'
+        const url = typeof attachment.url === 'string' ? attachment.url : ''
+        const expectedDirectory = path.resolve(__dirname, 'uploads', 'attachments')
+        const filePath = path.resolve(expectedDirectory, path.basename(url))
+        const uploaded = url.startsWith('/uploads/attachments/') && filePath.startsWith(expectedDirectory + path.sep) && fs.existsSync(filePath)
+        let giphy = false
+        if (/^https:\/\//i.test(url)) {
+          try { const remoteUrl = new URL(url); giphy = remoteUrl.protocol === 'https:' && !remoteUrl.port && (/^media\d*\.giphy\.com$/i.test(remoteUrl.hostname) || remoteUrl.hostname === 'i.giphy.com') && remoteUrl.pathname.toLowerCase().endsWith('.gif') } catch { giphy = false }
+        }
+        if (url.length > 2048 || (!uploaded && !giphy)) return acknowledge({ error: 'This attachment is not available to send.' })
+        cleanAttachment = { url, name: fileName, mimeType: typeof attachment.mimeType === 'string' ? attachment.mimeType.slice(0, 120) : 'application/octet-stream', size: Number.isFinite(attachment.size) ? Math.min(Math.max(0, attachment.size), 20 * 1024 * 1024) : 0 }
+      }
+      if ((!cleanText && !cleanAttachment) || cleanText.length > 2000) return acknowledge({ error: 'Messages must be between 1 and 2000 characters.' })
+      const group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id name members')
+      if (!group) return acknowledge({ error: 'You are not a member of this group.' })
+      const chatId = 'group:' + group._id
+      const cleanFontStyle = ['default', 'serif', 'mono', 'cursive', 'italic'].includes(fontStyle) ? fontStyle : 'default'
+      const message = await Message.create({ chatId, groupId: group._id, senderId: socket.userId, text: cleanText, fontStyle: cleanFontStyle, ...(cleanAttachment ? { attachment: cleanAttachment } : {}), readBy: [socket.userId] })
+      const sender = await User.findById(socket.userId).select('name').lean()
+      const savedMessage = { id: message._id.toString(), chatId, groupId: group._id.toString(), senderId: socket.userId, senderName: sender?.name || 'Group member', text: message.text, fontStyle: message.fontStyle, ...(message.attachment?.url ? { attachment: message.attachment } : {}), createdAt: message.createdAt }
+      io.to('group:' + group._id).emit('group:message', savedMessage)
+      for (const member of group.members) {
+        const memberId = member.userId.toString()
+        if (memberId !== socket.userId) io.to('user:' + memberId).emit('messages:received', { ...savedMessage, groupName: group.name })
+      }
+      return acknowledge({ message: savedMessage })
+    } catch (error) {
+      console.error('Could not send group message:', error.message)
+      return acknowledge({ error: 'Message could not be sent. Please try again.' })
+    }
   })
 
   socket.on('chat:join', async ({ friendId } = {}, acknowledge = () => {}) => {
