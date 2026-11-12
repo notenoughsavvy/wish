@@ -62,9 +62,12 @@ export default function VoicePanel({ voice }) {
               const isSelf = person.userId === voice.userId
               const stream = isSelf ? voice.localStream : voice.remoteStreams[person.userId]
               const hasLiveVideo = stream?.getVideoTracks().some((track) => track.readyState === 'live')
+              const videoStatus = isSelf && voice.sharingScreen ? '🖥 Sharing screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : ''
+              const micMuted = isSelf ? voice.muted : person.muted
+              const micStatus = !person.hasMic ? '🎧 Listening only' : micMuted ? '🔇 Mic muted' : '🎙 Mic live'
               return <div className="wish-voice-person" key={person.userId}>
                 {hasLiveVideo ? <VoiceVideo stream={stream} muted /> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
-                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{isSelf && voice.sharingScreen ? '🖥 Sharing your screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : !person.hasMic ? '🎧 No mic · listening only' : person.muted ? '🔇 Mic muted' : '🎙 Mic ready'}</small></span>
+                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{videoStatus ? `${videoStatus} · ${micStatus}` : micStatus}</small></span>
                 {voice.remoteStreams[person.userId] && <span className="wish-speaking-indicator" title="Voice connected">♫</span>}
               </div>
             })}
