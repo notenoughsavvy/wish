@@ -281,7 +281,7 @@ export default function ChatApp({ user, onLogout }) {
     socket.connect()
     const onConnect = () => {
       setSocketConnected(true)
-      setError((current) => current === 'WISH lost connection and is reconnecting. Your chats will resume automatically.' ? '' : current)
+      setError((current) => current === 'Mainstream lost connection and is reconnecting. Your chats will resume automatically.' ? '' : current)
     }
     const onDisconnect = () => {
       setSocketConnected(false)
@@ -289,7 +289,7 @@ export default function ChatApp({ user, onLogout }) {
     }
     const onConnectError = () => {
       setSocketConnected(false)
-      setError('WISH lost connection and is reconnecting. Your chats will resume automatically.')
+      setError('Mainstream lost connection and is reconnecting. Your chats will resume automatically.')
     }
     const onFriendsUpdated = () => {
       loadPeople().catch((loadError) => setError(loadError.message))
@@ -701,8 +701,8 @@ export default function ChatApp({ user, onLogout }) {
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
         <div className="wish-brand">
-          <span className="wish-logo">W</span>
-          <div><h1>WISH</h1><p>your little universe</p></div>
+          <span className="wish-logo">M</span>
+          <div><h1>Mainstream</h1><p>your little universe</p></div>
         </div>
 
         <nav className="wish-menu" aria-label="Main navigation">
@@ -746,7 +746,7 @@ export default function ChatApp({ user, onLogout }) {
 
         <button className="wish-account-card" onClick={() => { setEditing(true); setError(''); setNotice('') }}>
           <Avatar person={profile} />
-          <span className="wish-user-info"><strong>{profile.name || 'WISH User'}</strong><small>My profile</small></span>
+          <span className="wish-user-info"><strong>{profile.name || 'Mainstream User'}</strong><small>My profile</small></span>
           <span aria-hidden="true">⚙️</span>
         </button>
       </aside>
@@ -758,7 +758,7 @@ export default function ChatApp({ user, onLogout }) {
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
             <h2>{activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
             <p>{activeView === 'friends'
-              ? 'Discover friends by name, email, or WISH ID.'
+              ? 'Discover friends by name, email, or Mainstream ID.'
               : activeView === 'voice' ? 'Talk live with friends while you play.'
                 : activeView === 'calendar' ? 'Plan events together and keep everyone in the loop.'
                 : activeView === 'gaming' ? 'Your crew’s hardware and live gaming stats.'
@@ -816,15 +816,15 @@ export default function ChatApp({ user, onLogout }) {
               <input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={40} />
               <label htmlFor="profile-bio">Your bio</label>
               <textarea id="profile-bio" value={bio} onChange={(event) => setBio(event.target.value)} maxLength={160} rows={4} />
-              <label>Your unique WISH ID</label>
-              <div className="wish-id-box"><span>{profile.wishId || 'Not assigned'}</span><button type="button" onClick={() => { if (profile.wishId) { navigator.clipboard.writeText(profile.wishId); setNotice('WISH ID copied!') } }}>Copy</button></div>
+              <label>Your unique Mainstream ID</label>
+              <div className="wish-id-box"><span>{profile.wishId || 'Not assigned'}</span><button type="button" onClick={() => { if (profile.wishId) { navigator.clipboard.writeText(profile.wishId); setNotice('Mainstream ID copied!') } }}>Copy</button></div>
               <div className="wish-profile-actions">
                 <button type="button" className="wish-cancel" onClick={() => setEditing(false)}>Cancel</button>
                 <button type="submit" className="wish-save" disabled={saving}>{saving ? 'Saving...' : 'Save profile ✨'}</button>
               </div>
             </form>
             <div className="wish-profile-logout">
-              <button type="button" onClick={onLogout}>Log out of WISH</button>
+              <button type="button" onClick={onLogout}>Log out of Mainstream</button>
             </div>
           </section>
         ) : activeView === 'calendar' ? (
@@ -837,7 +837,7 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-discovery-view">
             <div className="wish-discovery-card">
               <div className="wish-section-heading"><div><span>DISCOVERY</span><h3>Find a friend</h3></div><span className="wish-sparkle">✦</span></div>
-              <div className="wish-search-box"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, Gmail, or WISH ID" aria-label="Search people" /><button onClick={() => setQuery('')} disabled={!query}>Clear</button></div>
+              <div className="wish-search-box"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, Gmail, or Mainstream ID" aria-label="Search people" /><button onClick={() => setQuery('')} disabled={!query}>Clear</button></div>
               {query.trim().length < 2 ? <p className="wish-help-text">Type at least 2 characters to discover people.</p> : searching ? <p className="wish-help-text">Looking for your people…</p> : (
                 <div className="wish-person-list">
                   {searchResults.filter((person) => !friendIds.has(person._id)).map((person) => {
@@ -852,7 +852,7 @@ export default function ChatApp({ user, onLogout }) {
                       </article>
                     )
                   })}
-                  {!searchResults.length && <p className="wish-help-text">No people found. Try a name, Gmail address, or WISH ID.</p>}
+                  {!searchResults.length && <p className="wish-help-text">No people found. Try a name, Gmail address, or Mainstream ID.</p>}
                 </div>
               )}
             </div>
@@ -863,7 +863,7 @@ export default function ChatApp({ user, onLogout }) {
                 {requests.length ? <div className="wish-person-list">{requests.map((request) => (
                   <article className="wish-person-row compact" key={request._id}>
                     <Avatar person={request.from} />
-                    <div className="wish-person-details"><strong>{request.from?.name || 'WISH friend'}</strong><span>{request.from?.wishId || request.from?.email}</span></div>
+                    <div className="wish-person-details"><strong>{request.from?.name || 'Mainstream friend'}</strong><span>{request.from?.wishId || request.from?.email}</span></div>
                     <div className="wish-request-actions"><button className="wish-add-button" disabled={busyId === request._id} onClick={() => respondToRequest(request, 'accept')}>Accept</button><button className="wish-decline-button" disabled={busyId === request._id} onClick={() => respondToRequest(request, 'reject')}>Decline</button></div>
                   </article>
                 ))}</div> : <p className="wish-help-text">No new requests right now. You’re all caught up.</p>}
@@ -874,7 +874,7 @@ export default function ChatApp({ user, onLogout }) {
                 {sentRequests.length ? <div className="wish-person-list">{sentRequests.map((request) => (
                   <article className="wish-person-row compact" key={request._id}>
                     <Avatar person={request.to} />
-                    <div className="wish-person-details"><strong>{request.to?.name || 'WISH friend'}</strong><span>{request.to?.wishId || request.to?.email}</span></div>
+                    <div className="wish-person-details"><strong>{request.to?.name || 'Mainstream friend'}</strong><span>{request.to?.wishId || request.to?.email}</span></div>
                     <span className="wish-pending-label">Pending</span>
                   </article>
                 ))}</div> : <p className="wish-help-text">Requests you send will show up here.</p>}
