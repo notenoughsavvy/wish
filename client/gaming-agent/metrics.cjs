@@ -119,7 +119,7 @@ async function collectMetrics() {
   const totalMemory = os.totalmem()
   return {
     hardware: {
-      pcName: os.hostname(), cpuModel: cpus[0]?.model?.trim() || '', cpuCores: cpus.length,
+      pcName: os.hostname(), deviceType: 'PC', logicalProcessors: cpus.length, cpuModel: cpus[0]?.model?.trim() || '', cpuCores: cpus.length,
       gpuModel: nvidia?.name || '', totalRamGB: Math.round(totalMemory / 1024 ** 3 * 10) / 10,
       totalVramMB: nvidia?.totalVramMB ?? null, osName: `${os.type()} ${os.release()}`,
     },
