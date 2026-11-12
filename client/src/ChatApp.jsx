@@ -25,7 +25,7 @@ function profileBannerStyle(person) {
 function bannerImageStyle(person) {
   const x = Number.isFinite(Number(person?.bannerPositionX)) ? Number(person.bannerPositionX) : 50
   const y = Number.isFinite(Number(person?.bannerPositionY)) ? Number(person.bannerPositionY) : 50
-  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 0.78
+  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 0.8
   return { objectPosition: `${x}% ${y}%`, objectFit: zoom < 1 ? 'contain' : 'cover', transform: `scale(${zoom})` }
 }
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
@@ -177,7 +177,7 @@ export default function ChatApp({ user, onLogout }) {
   useEffect(() => {
     setBannerPositionX(Number(profile.bannerPositionX ?? 50))
     setBannerPositionY(Number(profile.bannerPositionY ?? 50))
-    setBannerZoom(Number(profile.bannerZoom ?? 0.78))
+    setBannerZoom(Number(profile.bannerZoom ?? 0.8))
   }, [profile.bannerPositionX, profile.bannerPositionY, profile.bannerZoom])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
@@ -536,7 +536,7 @@ export default function ChatApp({ user, onLogout }) {
       setProfile(data.user)
       setBannerPositionX(50)
       setBannerPositionY(50)
-      setBannerZoom(0.78)
+      setBannerZoom(0.8)
       localStorage.setItem('wishUser', JSON.stringify(data.user))
       setNotice('Your banner has been updated!')
     } catch (uploadError) {
