@@ -54,6 +54,12 @@ export default function CalendarView({ api, friends, userId, onShare, jumpToEven
     const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
     return [...Array(firstDay).fill(null), ...Array.from({ length: count }, (_, index) => index + 1)]
   }, [month])
+  const mobileWeek = useMemo(() => {
+    const selected = new Date(selectedDate)
+    if (Number.isNaN(selected.getTime())) return []
+    const first = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate() - selected.getDay())
+    return Array.from({ length: 7 }, (_, index) => new Date(first.getFullYear(), first.getMonth(), first.getDate() + index))
+  }, [selectedDate])
   const selectedEvents = events.filter((event) => new Date(event.startsAt).toDateString() === selectedDate)
   const categories = ['All', ...new Set(calendarThemes.map((theme) => theme.category))]
 
@@ -87,6 +93,15 @@ export default function CalendarView({ api, friends, userId, onShare, jumpToEven
       </div>
       {themePicker && <div className="wish-cal-theme-picker"><div className="wish-cal-categories">{categories.map((item) => <button key={item} className={category === item ? 'selected' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="wish-cal-theme-grid">{calendarThemes.filter((item) => category === 'All' || item.category === category).map((item) => <button key={item.id} className={calendarTheme === item.id ? 'selected' : ''} style={item.style} onClick={() => { setCalendarTheme(item.id); localStorage.setItem(`wishCalendarTheme:${userId || 'default'}`, item.id) }}>{item.symbol} {item.name}</button>)}</div></div>}
       {error && <div className="wish-cal-error" role="status">{error}<button onClick={() => setError('')}>×</button></div>}
+      <nav className="wish-calendar-mobile-week" aria-label="Choose a day">
+        {mobileWeek.map((date) => {
+          const value = date.toDateString()
+          const count = events.filter((event) => new Date(event.startsAt).toDateString() === value).length
+          return <button type="button" className={selectedDate === value ? 'selected' : ''} key={value} onClick={() => { setSelectedDate(value); setSelectedEvent(null) }} aria-label={date.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}>
+            <small>{date.toLocaleDateString([], { weekday: 'short' })}</small><strong>{date.getDate()}</strong>{count > 0 && <i aria-label={count + ' events'} />}
+          </button>
+        })}
+      </nav>
       <div className="wish-calendar-layout">
         <div className="wish-calendar-board">
           <div className="wish-calendar-month"><button aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>‹</button><h3>{month.toLocaleDateString([], { month: 'long', year: 'numeric' })}</h3><button aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>›</button><button className="wish-cal-today" onClick={() => { const now = new Date(); setMonth(new Date(now.getFullYear(), now.getMonth(), 1)); setSelectedDate(now.toDateString()) }}>Today</button></div>
