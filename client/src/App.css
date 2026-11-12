@@ -3736,3 +3736,38 @@ html.native-mainstream-app .wish-app .wish-calendar .wish-cal-theme-button {
   border-color:#b8cad8 !important;
   font-weight:750 !important;
 }
+
+/* Make the conversation back action obvious and easy to tap on phones. */
+.wish-conversation-heading .wish-chat-back {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-width:40px;
+  min-height:40px;
+  gap:5px;
+  padding:0 10px;
+  border:1px solid var(--theme-border);
+  border-radius:12px;
+  background:var(--theme-panel);
+  color:var(--theme-text);
+  font-size:18px;
+  font-weight:800;
+}
+.wish-chat-back-label { display:none; }
+@media(max-width:700px) {
+  .wish-app .wish-conversation-heading .wish-chat-back {
+    position:relative;
+    z-index:4;
+    min-width:76px;
+    min-height:42px;
+    padding:0 11px;
+    border:1px solid var(--theme-border);
+    border-radius:13px;
+    background:var(--theme-panel-solid);
+    color:var(--theme-text);
+    box-shadow:0 3px 12px var(--theme-shadow);
+    font-size:18px;
+  }
+  .wish-app .wish-chat-back-label { display:inline;font-size:12px;font-weight:800; }
+}
