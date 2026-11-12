@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-.mainstream-landing { --ink:#17192e; --muted:#77798c; --purple:#7c5ce7; --line:#eceaf2; min-height:100vh; overflow:hidden; background:#fbfaff; color:var(--ink); font-family:'Manrope','DM Sans',sans-serif; }
+.mainstream-landing { --ink:#17192e; --muted:#77798c; --purple:#7c5ce7; --line:#eceaf2; height:100dvh; min-height:100vh; overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; background:#fbfaff; color:var(--ink); font-family:'Manrope','DM Sans',sans-serif; }
 .mainstream-landing * { box-sizing:border-box; }
 .mainstream-landing a { color:inherit; text-decoration:none; }
 .mainstream-landing button { font:inherit; cursor:pointer; }
