@@ -39,7 +39,7 @@ const userSchema = new mongoose.Schema({
 
   bannerPositionX: { type: Number, default: 50, min: 0, max: 100 },
   bannerPositionY: { type: Number, default: 50, min: 0, max: 100 },
-  bannerZoom: { type: Number, default: 0.78, min: 0.45, max: 2.4 },
+  bannerZoom: { type: Number, default: 0.8, min: 0.45, max: 2.4 },
 
   bio: {
     type: String,
