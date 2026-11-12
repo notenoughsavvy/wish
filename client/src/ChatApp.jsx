@@ -13,6 +13,15 @@ import './Dribbble.css'
 
 const API = import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
+
+function imageUrl(path) {
+  return path ? (path.startsWith('http') ? path : `${API_ORIGIN}${path}`) : ''
+}
+
+function profileBannerStyle(person) {
+  const url = imageUrl(person?.banner)
+  return url ? { backgroundImage: `linear-gradient(100deg, rgba(35, 55, 70, .42), rgba(35, 55, 70, .08)), url(\"${url}\")` } : undefined
+}
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
 const MESSAGE_FONT_STYLES = {
   default: {},
@@ -58,9 +67,9 @@ function conversationId(firstId, secondId) {
   return [firstId, secondId].sort().join(':')
 }
 
-function WallpaperLayer({ src, motion }) {
+function WallpaperLayer({ src, motion, enabled = true }) {
   return (
-    <div className={`wish-wallpaper-stack ${motion ? 'motion' : ''}`} aria-hidden="true">
+    <div className={`wish-wallpaper-stack ${motion ? 'motion' : ''} ${enabled ? '' : 'disabled'}`} aria-hidden="true">
       <img key={src} src={src} className="visible" alt="" />
     </div>
   )
@@ -76,6 +85,8 @@ export default function ChatApp({ user, onLogout }) {
   const [requests, setRequests] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [activeView, setActiveView] = useState('messages')
+  const [profileUser, setProfileUser] = useState(null)
+  const [backgroundThemesEnabled, setBackgroundThemesEnabled] = useState(() => localStorage.getItem(`mainstreamBackgroundThemes:${themeUserKey}`) !== 'false')
   const [messageTheme, setMessageTheme] = useState(() => {
     const storedTheme = localStorage.getItem(`wishMessageTheme:${themeUserKey}`)
     return messageThemes.some((item) => item.id === storedTheme) ? storedTheme : defaultMessageTheme
@@ -90,7 +101,7 @@ export default function ChatApp({ user, onLogout }) {
       : savedTheme.wallpaperVariants[0].id
   })
   const [wallpaperImageOverride, setWallpaperImageOverride] = useState(() => localStorage.getItem(`wishWallpaperImage:${themeUserKey}`) || '')
-  const [ambientMotion, setAmbientMotion] = useState(() => localStorage.getItem(`wishThemeMotion:${themeUserKey}`) !== 'false')
+  const [ambientMotion, setAmbientMotion] = useState(() => localStorage.getItem(`wishThemeMotion:${themeUserKey}`) === 'true')
   const [cursorTrail, setCursorTrail] = useState(() => localStorage.getItem(`wishCursorTrail:${themeUserKey}`) === 'true')
   const [cursorEffect, setCursorEffect] = useState(() => localStorage.getItem(`wishCursorEffect:${themeUserKey}`) || 'sparkle')
   const [showThemePicker, setShowThemePicker] = useState(false)
@@ -130,6 +141,7 @@ export default function ChatApp({ user, onLogout }) {
   const notificationWrapRef = useRef(null)
   const friendsRef = useRef(friends)
   const attachmentInputRef = useRef(null)
+  const bannerInputRef = useRef(null)
   const audioRecorderRef = useRef(null)
   const remoteAudioRefs = useRef(new Map())
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
@@ -608,6 +620,15 @@ export default function ChatApp({ user, onLogout }) {
     }
   }
 
+  function openFriendProfile(person) {
+    if (!person) return
+    setEditing(false)
+    setProfileUser(person)
+    setNotificationOpen(false)
+    setActiveView('profile')
+    setError('')
+  }
+
   function openConversation(friend) {
     setEditing(false)
     wasAtMessageBottomRef.current = true
@@ -630,6 +651,11 @@ export default function ChatApp({ user, onLogout }) {
     setError('')
     setNotice('')
     setActiveView(view)
+  }
+
+  function changeBackgroundThemes(enabled) {
+    setBackgroundThemesEnabled(enabled)
+    localStorage.setItem(`mainstreamBackgroundThemes:${themeUserKey}`, String(enabled))
   }
 
   function changeTheme(themeId) {
@@ -705,12 +731,12 @@ export default function ChatApp({ user, onLogout }) {
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
 
   return (
-    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
+    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
       {cursorTrail && activeView === 'messages' && <CursorTrail targetRef={appRef} effect={cursorEffect} />}
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
         <div className="wish-brand">
-          <span className="wish-logo">M</span>
+          <span className="wish-logo"><img src="/mainstream-mark.svg" alt="" aria-hidden="true" /></span>
           <div><h1>Mainstream</h1><p>your little universe</p></div>
         </div>
 
@@ -761,12 +787,12 @@ export default function ChatApp({ user, onLogout }) {
       </aside>
 
       <main className="wish-main">
-        <WallpaperLayer src={activeWallpaper.image} motion={ambientMotion} />
+        <WallpaperLayer src={activeWallpaper.image} motion={ambientMotion} enabled={backgroundThemesEnabled} />
         <header className="wish-header">
           <div>
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
-            <h2>{activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
-            <p>{activeView === 'friends'
+            <h2>{activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
+            <p>{activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
               ? 'Discover friends by name, email, or Mainstream ID.'
               : activeView === 'voice' ? 'Talk live with friends while you play.'
                 : activeView === 'calendar' ? 'Plan events together and keep everyone in the loop.'
@@ -805,6 +831,8 @@ export default function ChatApp({ user, onLogout }) {
             cursorEffect={cursorEffect}
             onCursorEffectChange={changeCursorEffect}
             onClose={() => setShowThemePicker(false)}
+            backgroundThemesEnabled={backgroundThemesEnabled}
+            onBackgroundThemesChange={changeBackgroundThemes}
           />
           </ThemePickerBoundary>
         )}
@@ -827,6 +855,12 @@ export default function ChatApp({ user, onLogout }) {
                 <Avatar person={profile} className="wish-large-avatar" />
                 <label className="wish-upload-button">Change picture<input type="file" accept="image/*" onChange={uploadAvatar} hidden /></label>
               </div>
+              <div className="wish-banner-editor">
+                <label>Profile banner</label>
+                <div className="wish-banner-preview" style={profileBannerStyle(profile)}><span>{profile.banner ? 'Your banner' : 'Choose a banner image for your profile'}</span></div>
+                <label className="wish-upload-button">Change banner<input ref={bannerInputRef} type="file" accept="image/*" onChange={uploadBanner} hidden /></label>
+                <small>Image files up to 5 MB</small>
+              </div>
               <label htmlFor="profile-name">Your name</label>
               <input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={40} />
               <label htmlFor="profile-bio">Your bio</label>
@@ -842,6 +876,21 @@ export default function ChatApp({ user, onLogout }) {
               <button type="button" onClick={onLogout}>Log out of Mainstream</button>
             </div>
           </section>
+        ) : activeView === 'profile' && profileUser ? (
+          <section className="wish-profile-view">
+            <button className="wish-profile-back" type="button" onClick={() => navigateTo('messages')}>← Back to messages</button>
+            <article className="wish-public-profile">
+              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`} />
+              <div className="wish-public-profile-content">
+                <Avatar person={profileUser} className="wish-public-profile-avatar" />
+                <div className="wish-public-profile-heading">
+                  <div><span>MAINSTREAM PROFILE</span><h2>{profileUser.name}</h2><small>{profileUser.wishId || 'Mainstream friend'}</small></div>
+                  <button className="wish-add-button" type="button" onClick={() => openConversation(profileUser)}>Message {profileUser.name.split(' ')[0]} ✦</button>
+                </div>
+                <section className="wish-profile-about"><span>ABOUT</span><h3>A little about {profileUser.name.split(' ')[0]}</h3><p>{profileUser.bio || 'This friend has not added an about message yet.'}</p></section>
+              </div>
+            </article>
+          </section>
         ) : activeView === 'calendar' ? (
           <CalendarView api={api} friends={friends} userId={myId} onShare={shareEventInChat} jumpToEventId={calendarTargetEventId} onJumpConsumed={clearCalendarTarget} />
         ) : activeView === 'voice' ? (
@@ -854,7 +903,7 @@ export default function ChatApp({ user, onLogout }) {
               <div className="wish-section-heading"><div><span>YOUR CIRCLE</span><h3>Friends <b className="wish-inline-count">{friends.length}</b></h3></div></div>
               {friends.length ? <div className="wish-friends-grid">{friends.map((friend) => (
                 <article className="wish-friend-card" key={friend._id}>
-                  <Avatar person={friend} className="wish-friend-card-avatar" />
+                  <button type="button" className="wish-profile-picture-link" aria-label={`View ${friend.name}'s profile`} onClick={() => openFriendProfile(friend)}><Avatar person={friend} className="wish-friend-card-avatar" /></button>
                   <strong>{friend.name}</strong><span>{friend.wishId || friend.email}</span>
                   {friend.bio && <p>{friend.bio}</p>}
                   <button className="wish-add-button" onClick={() => openConversation(friend)}>Message ✦</button>
@@ -913,7 +962,7 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-chat-area">
             {selectedFriend ? (
               <>
-                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
+                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={`View ${selectedFriend.name}'s profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
                 <div className="wish-messages" ref={messagesContainerRef} onScroll={handleMessagesScroll} aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
@@ -946,7 +995,7 @@ export default function ChatApp({ user, onLogout }) {
                   </select>
                   <input ref={attachmentInputRef} type="file" accept="image/*,.pdf,.txt,.csv,.docx,.xlsx,.pptx,.mp3,.wav,.ogg,.m4a,.webm" onChange={selectMessageAttachment} hidden />
                 </div>
-                {emojiPickerOpen && <div className="wish-emoji-picker"><Suspense fallback={<p className="wish-gif-status">Loading emoji keyboard…</p>}><EmojiPicker onEmojiClick={(emoji) => setDraft((current) => `${current}${emoji.emoji}`)} colorScheme="dark" width="100%" height={360} searchPlaceHolder="Search thousands of emojis" previewConfig={{ showPreview: false }} suggestedEmojisMode="frequent" lazyLoadEmojis /></Suspense></div>}
+                {emojiPickerOpen && <div className="wish-emoji-picker"><Suspense fallback={<p className="wish-gif-status">Loading emoji keyboard…</p>}><EmojiPicker onEmojiClick={(emoji) => setDraft((current) => `${current}${emoji.emoji}` )} colorScheme="light" width="100%" height={360} searchPlaceHolder="Search thousands of emojis" previewConfig={{ showPreview: false }} suggestedEmojisMode="frequent" lazyLoadEmojis /></Suspense></div>}
                 {gifPickerOpen && <section className="wish-gif-picker" aria-label="Search GIFs" aria-busy={gifLoading}>
                   <div className="wish-gif-heading"><div><strong>Find a GIF</strong><a href="https://giphy.com" target="_blank" rel="noreferrer">Powered by GIPHY ↗</a></div><button type="button" aria-label="Close GIF picker" onClick={() => setGifPickerOpen(false)}>×</button></div>
                   <input className="wish-gif-search" type="search" value={gifQuery} onChange={(event) => setGifQuery(event.target.value)} placeholder="Search reactions, games, memes…" aria-label="Search GIFs online" />
