@@ -85,6 +85,7 @@ router.patch('/me', protect, async (req, res) => {
     }
 
     await req.user.save()
+    notifyFriendData(req, req.user.friends)
 
     res.json({
       message: 'Profile updated!',
@@ -126,6 +127,7 @@ router.post('/banner', protect, upload.single('banner'), async (req, res) => {
     req.user.bannerPositionY = 50
     req.user.bannerZoom = 1
     await req.user.save()
+    notifyFriendData(req, req.user.friends)
     res.json({ message: 'Profile banner updated!', banner: req.user.banner, user: req.user })
   } catch (error) {
     console.error(error)
