@@ -2,8 +2,10 @@
 import { useState } from 'react'
 import Auth from './Auth.jsx'
 import ChatApp from './ChatApp.jsx'
+import LandingPage from './Landing.jsx'
 
 export default function App() {
+  const [authMode, setAuthMode] = useState(null)
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('wishUser')
     const token = localStorage.getItem('wishToken')
@@ -32,7 +34,8 @@ export default function App() {
   }
 
   if (!user) {
-    return <Auth onLogin={handleLogin} />
+    if (authMode) return <Auth onLogin={handleLogin} initialMode={authMode} onBack={() => setAuthMode(null)} />
+    return <LandingPage onSignIn={() => setAuthMode('login')} onGetStarted={() => setAuthMode('register')} />
   }
 
   return (
