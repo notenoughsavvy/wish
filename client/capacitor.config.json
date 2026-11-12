@@ -1,6 +1,6 @@
 {
   "appId": "com.wish.social",
-  "appName": "WISH",
+  "appName": "Mainstream",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
