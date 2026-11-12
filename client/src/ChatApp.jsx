@@ -11,7 +11,7 @@ import { apiFetch } from './apiFetch'
 import './App.css'
 import './Dribbble.css'
 
-const API = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\\/+$/, '')
+const API = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\/+$/, '')
 const API_ORIGIN = API.replace(/\/api\/?$/, '')
 
 function imageUrl(path) {
