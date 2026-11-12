@@ -307,7 +307,7 @@ io.on('connection', (socket) => {
         .map(([userId, participant]) => ({ userId, name: participant.name, hasMic: Boolean(participant.hasMic), muted: Boolean(participant.muted) }))
       room.participants.set(socket.userId, {
         socketId: socket.id,
-        name: currentUser?.name || 'WISH friend',
+        name: currentUser?.name || 'Mainstream friend',
         hasMic: Boolean(hasMic),
         muted: false,
       })
@@ -318,7 +318,7 @@ io.on('connection', (socket) => {
           io.to(peer.socketId).emit('voice:peer-joined', {
             roomId,
             userId: socket.userId,
-            name: currentUser?.name || 'WISH friend',
+            name: currentUser?.name || 'Mainstream friend',
             hasMic: Boolean(hasMic),
             muted: false,
           })
@@ -377,7 +377,7 @@ io.on('connection', (socket) => {
         roomId,
         callerId: socket.userId,
         calleeId: friend._id.toString(),
-        callerName: caller?.name || 'WISH friend',
+        callerName: caller?.name || 'Mainstream friend',
         calleeName: friend.name,
         status: 'ringing',
       }
@@ -516,7 +516,7 @@ io.on('connection', (socket) => {
           eventTitle: sharedEvent.title,
           eventDescription: sharedEvent.description,
           eventStartsAt: sharedEvent.startsAt,
-          eventCreatorName: sharedEvent.createdBy?.name || 'WISH friend',
+          eventCreatorName: sharedEvent.createdBy?.name || 'Mainstream friend',
         } : {}),
         readBy: [socket.userId]
       })
@@ -628,7 +628,7 @@ if (!mongoUri) {
     reminderTimer.unref()
 
     server.listen(PORT, () => {
-      console.log(`WISH server running on port ${PORT}`)
+      console.log(`Mainstream server running on port ${PORT}`)
     })
   })
   .catch((error) => {

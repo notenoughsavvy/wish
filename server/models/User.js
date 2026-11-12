@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema({
 
   bio: {
     type: String,
-    default: 'Hey! I am using WISH 💜',
+    default: 'Hey! I am using Mainstream 💜',
     maxlength: 160,
   },
 

@@ -1,6 +1,6 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core'
 
-const UNREACHABLE_MESSAGE = 'WISH is temporarily unreachable. The app will retry safe requests automatically. Check your connection and try again shortly.'
+const UNREACHABLE_MESSAGE = 'Mainstream is temporarily unreachable. The app will retry safe requests automatically. Check your connection and try again shortly.'
 const RETRYABLE_STATUS = new Set([500, 502, 503, 504])
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 

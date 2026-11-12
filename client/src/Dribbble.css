@@ -345,3 +345,433 @@
     right:8px; left:8px; padding:12px;
   }
 }
+
+
+/* Light theme for the app and focused conversation screen. */
+.wish-app {
+  --wish-bg:#f5f7fb !important;
+  --wish-panel:#ffffff !important;
+  --wish-panel-soft:#f1f3f8 !important;
+  --wish-line:#e2e6ef !important;
+  --wish-text:#20283a !important;
+  --wish-muted:#70798d !important;
+  --wish-accent:#6d5ce7 !important;
+  --wish-accent-2:#8b7cf0 !important;
+  color:#20283a !important;
+  background:#f5f7fb !important;
+}
+.wish-app .wish-sidebar {
+  color:#20283a !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+}
+.wish-app .wish-main { color:#20283a !important; background:#f7f8fc !important; }
+.wish-app .wish-header {
+  color:#20283a !important;
+  background:rgba(255,255,255,.94) !important;
+  border-color:#e2e6ef !important;
+}
+.wish-app .wish-brand h1,.wish-app .wish-header h2,.wish-app .wish-section-heading h3,
+.wish-app .wish-panel-heading h2,.wish-app .wish-conversation-heading strong,
+.wish-app .wish-voice-intro h2,.wish-app .wish-voice-create-card h3,
+.wish-app .wish-voice-room-row strong,.wish-app .wish-active-voice-heading strong,
+.wish-app .wish-chat-empty h2,.wish-app .wish-chat-empty h3 {
+  color:#20283a !important;
+}
+.wish-app .wish-brand p,.wish-app .wish-header p,.wish-app .wish-help-text,
+.wish-app .wish-person-details span,.wish-app .wish-person-details small,
+.wish-app .wish-connection,.wish-app .wish-chat-item small,
+.wish-app .wish-voice-intro p,.wish-app .wish-voice-create-card p,
+.wish-app .wish-voice-footnote,.wish-app .wish-chat-empty p {
+  color:#70798d !important;
+}
+.wish-app .wish-menu-item { color:#566075 !important; }
+.wish-app .wish-menu-item.active {
+  color:#5144bd !important;
+  background:#f0edff !important;
+  border-color:#ded8ff !important;
+  box-shadow:inset 3px 0 #7565e8 !important;
+}
+.wish-app .wish-menu-item:hover,.wish-app .wish-chat-item:hover,.wish-app .wish-chat-item.selected {
+  color:#5144bd !important;
+  background:#f2f0ff !important;
+}
+.wish-app .wish-account-card,.wish-app .wish-user-card,.wish-app .wish-profile-panel,
+.wish-app .wish-discovery-card,.wish-app .wish-voice-create-card,.wish-app .wish-voice-list-card,
+.wish-app .wish-active-voice,.wish-app .wish-calendar-board,.wish-app .wish-calendar-agenda,
+.wish-app .gaming-share-card,.wish-app .gaming-agent-hint,.wish-app .gaming-widget,
+.wish-app .gaming-friend-card,.wish-app .wish-person-row {
+  color:#20283a !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 10px 28px #27324b0d !important;
+}
+.wish-app .wish-search-box,.wish-app .wish-profile-panel input:not([type=file]),
+.wish-app .wish-profile-panel textarea,.wish-app .wish-id-box,.wish-app .wish-message-form,
+.wish-app .wish-cal-event-detail,.wish-app .wish-gif-picker,.wish-app .wish-emoji-picker,
+.wish-app .wish-message-composer-tools button,.wish-app .wish-message-composer-tools select,
+.wish-app .wish-notification-button,.wish-app .wish-theme-trigger {
+  color:#273149 !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 4px 14px #27324b0a !important;
+}
+.wish-app input,.wish-app textarea,.wish-app select { color:#273149 !important; }
+.wish-app input::placeholder,.wish-app textarea::placeholder { color:#8992a5 !important; }
+.wish-app .wish-conversation-heading {
+  color:#20283a !important;
+  background:rgba(255,255,255,.97) !important;
+  border-color:#e2e6ef !important;
+}
+.wish-app.chat-open .wish-chat-area {
+  color:#20283a !important;
+  background:#f7f8fc !important;
+  border-color:#e2e6ef !important;
+}
+.wish-app.chat-open .wish-conversation-heading {
+  background:rgba(255,255,255,.97) !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 4px 18px #27324b08;
+}
+.wish-app.chat-open .wish-conversation-heading > div span { color:#70798d !important; }
+.wish-app.chat-open .wish-chat-back,.wish-app.chat-open .wish-conversation-heading > button:not(.wish-chat-back) {
+  color:#4f43b9 !important;
+  background:#f5f3ff !important;
+  border-color:#e1dcff !important;
+}
+.wish-app.chat-open .wish-messages { scrollbar-color:#c6cbd8 transparent; }
+.wish-app .wish-message {
+  color:#273149 !important;
+  background:#ffffff !important;
+  border-color:#e4e7ef !important;
+  box-shadow:0 5px 18px #27324b0b !important;
+}
+.wish-app .wish-message.mine {
+  color:#ffffff !important;
+  background:linear-gradient(135deg,#7565e8,#5f50cf) !important;
+  border-color:#7565e8 !important;
+}
+.wish-app .wish-message.theirs { color:#273149 !important; background:#ffffff !important; }
+.wish-app .wish-message span,.wish-app .wish-message time { color:#858da0 !important; }
+.wish-app .wish-message.mine span,.wish-app .wish-message.mine time { color:#eeeaff !important; }
+.wish-app .wish-message-form input { color:#273149 !important; background:#ffffff !important; }
+.wish-app.chat-open .wish-message-composer-tools button,
+.wish-app.chat-open .wish-message-composer-tools select {
+  color:#505a70 !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+}
+.wish-app .wish-notification-popper,.wish-app .wish-theme-picker,.wish-app .wish-cal-modal,
+.wish-app .gaming-widget-menu,.wish-app .wish-emoji-picker,.wish-app .wish-gif-picker {
+  color:#273149 !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 18px 48px #27324b1a !important;
+}
+.wish-app .wish-notification-popper b,.wish-app .wish-notification-popper strong,
+.wish-app .wish-theme-picker h3,.wish-app .wish-theme-picker label { color:#273149 !important; }
+.wish-app .wish-voice-controls { color:#273149 !important; background:#f7f8fc !important; }
+.wish-app .wish-voice-controls button:not(.wish-leave-voice),
+.wish-app .wish-voice-dock button:not(.wish-leave-voice) {
+  color:#5144bd !important; background:#f1efff !important; border:1px solid #dfdaff !important;
+}
+.wish-app .wish-voice-person-details strong { color:#273149 !important; }
+.wish-app .wish-voice-person-details small { color:#70798d !important; }
+.wish-app .wish-voice-video { background:#20283a; }
+.wish-app .wish-voice-person audio { width:144px; height:30px; }
+.wish-app .wish-label,.wish-app .wish-eyebrow,.wish-app .wish-section-heading > div > span {
+  color:#7568c9 !important;
+}
+@media (max-width:700px) {
+  .wish-app.chat-open .wish-chat-area { background:#f7f8fc !important; }
+}
+
+
+.wish-app .wish-voice-network-note {
+  margin:12px 0;
+  padding:12px 14px;
+  border:1px solid #f3d7a4;
+  border-radius:12px;
+  color:#765626;
+  background:#fff9eb;
+  font-size:12px;
+  line-height:1.5;
+}
+.wish-app .wish-voice-dock {
+  color:#273149 !important;
+  background:#ffffff !important;
+  border-color:#e2e6ef !important;
+  box-shadow:0 12px 34px #27324b1a !important;
+  flex-wrap:wrap;
+  max-width:calc(100vw - 32px);
+}
+.wish-app .wish-voice-dock-videos {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:min(38vw,360px);
+  overflow-x:auto;
+}
+.wish-app .wish-voice-dock .wish-voice-video {
+  width:100px;
+  height:56px;
+  flex:0 0 100px;
+  object-fit:contain;
+  border:1px solid #e2e6ef;
+  border-radius:8px;
+}
+.wish-app .wish-voice-video { object-fit:contain; }
+.wish-app .wish-voice-dock strong { color:#273149 !important; }
+.wish-app .wish-voice-dock small { color:#55765f !important; }
+@media (max-width:700px) {
+  .wish-app .wish-voice-dock { right:8px; bottom:8px; left:8px; gap:7px; justify-content:center; }
+  .wish-app .wish-voice-dock-videos { order:5; width:100%; max-width:100%; justify-content:center; }
+}
+
+
+/* Keep the app inside the viewport and let only content panes scroll. */
+html,body,#root { height:100%; overflow:hidden; }
+.wish-app {
+  width:100%;
+  height:100dvh;
+  min-height:0 !important;
+  overflow:hidden !important;
+  align-items:stretch;
+}
+.wish-app .wish-sidebar {
+  position:relative;
+  flex:0 0 252px;
+  width:252px;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+}
+.wish-app .wish-menu {
+  display:flex;
+  flex:1 1 auto;
+  min-height:0;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:hidden;
+}
+.wish-app .wish-sidebar-heading { flex:0 0 auto; margin:10px 0 6px; }
+.wish-app .wish-friend-list {
+  flex:0 1 40vh;
+  min-height:90px;
+  max-height:40vh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.wish-app .wish-main {
+  height:100dvh;
+  min-height:0 !important;
+  overflow:hidden !important;
+  padding:14px clamp(14px,2vw,28px) 12px;
+}
+.wish-app .wish-header {
+  flex:0 0 auto;
+  z-index:30 !important;
+}
+.wish-app .wish-notification-wrap { z-index:100; }
+.wish-app .wish-notification-popper { z-index:500 !important; }
+.wish-app .wish-alert { flex:0 0 auto; z-index:3; }
+.wish-app .wish-chat-area {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  background:#f7f8fc !important;
+}
+.wish-app .wish-conversation-heading {
+  flex:0 0 auto;
+  min-width:0;
+  margin:0;
+  padding:12px 16px;
+  border-bottom:1px solid #e2e6ef;
+  background:#fff !important;
+}
+.wish-app .wish-conversation-heading .wish-chat-back { display:none; }
+.wish-app .wish-messages {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:14px clamp(14px,2vw,32px);
+  scrollbar-width:thin;
+  scrollbar-color:#c6cbd8 transparent;
+}
+.wish-app .wish-message { max-width:min(82%,760px); }
+.wish-app .wish-message-form {
+  flex:0 0 auto;
+  width:100%;
+  margin:8px 0 0;
+}
+.wish-app .wish-mobile-friend-strip { display:none; }
+.wish-app .wish-discovery-view {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.wish-app .wish-existing-friends { order:-1; }
+.wish-app[data-view="voice"] .wish-voice-view,
+.wish-app[data-view="gaming"] .gaming-analysis,
+.wish-app[data-view="calendar"] .wish-calendar {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.wish-app .wish-chat-back,
+.wish-app .wish-conversation-heading > button:not(.wish-chat-back) {
+  flex:0 0 auto;
+}
+@media (max-width:900px) and (min-width:701px) {
+  .wish-app .wish-sidebar { flex-basis:218px; width:218px; }
+  .wish-app .wish-main { padding-inline:14px; }
+  .wish-app .wish-header { gap:10px; }
+  .wish-app .wish-header-actions { gap:6px; }
+  .wish-app .wish-conversation-heading { gap:8px; padding-inline:10px; }
+  .wish-app .wish-conversation-heading > button:not(.wish-chat-back) { padding:8px; font-size:10px; }
+}
+@media (max-width:700px) {
+  .wish-app:not(.chat-open) {
+    display:block;
+    width:100%;
+    height:100dvh;
+    min-height:0;
+    padding-bottom:0;
+  }
+  .wish-app:not(.chat-open) .wish-sidebar {
+    position:fixed;
+    z-index:40;
+    inset:auto 0 0;
+    top:auto;
+    width:100%;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));
+  }
+  .wish-app:not(.chat-open) .wish-main {
+    width:100%;
+    height:100dvh;
+    min-height:0;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(72px + env(safe-area-inset-bottom,0px));
+    overflow:hidden !important;
+  }
+  .wish-app:not(.chat-open) .wish-header {
+    min-height:52px;
+    padding-bottom:10px;
+    align-items:center;
+    gap:8px;
+  }
+  .wish-app:not(.chat-open) .wish-header > div:first-child { min-width:0; }
+  .wish-app:not(.chat-open) .wish-header-actions { gap:6px; }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip {
+    display:flex;
+    flex:0 0 auto;
+    gap:5px;
+    width:100%;
+    max-width:100%;
+    margin:7px 0;
+    padding:3px 0 6px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip button {
+    position:relative;
+    display:grid;
+    flex:0 0 62px;
+    justify-items:center;
+    gap:3px;
+    min-width:62px;
+    padding:2px;
+    color:#586176;
+    background:transparent;
+    font-size:9px;
+    overflow:hidden;
+  }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip .wish-avatar {
+    width:38px;
+    height:38px;
+    flex-basis:38px;
+  }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip button.selected .wish-avatar {
+    outline:2px solid #7565e8;
+    outline-offset:2px;
+  }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip button > span:last-of-type {
+    max-width:60px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .wish-app:not(.chat-open) .wish-mobile-friend-strip i {
+    position:absolute;
+    top:0;
+    right:7px;
+    min-width:15px;
+    padding:2px 4px;
+    border-radius:99px;
+    color:#fff;
+    background:#7565e8;
+    font-size:9px;
+    font-style:normal;
+  }
+  .wish-app:not(.chat-open) .wish-chat-area {
+    min-height:0;
+    margin:0 -12px;
+    padding:0 12px;
+  }
+  .wish-app:not(.chat-open) .wish-conversation-heading {
+    gap:8px;
+    min-height:59px;
+    padding:7px 0;
+  }
+  .wish-app:not(.chat-open) .wish-conversation-heading .wish-chat-back {
+    display:grid;
+    width:34px;
+    height:34px;
+    flex-basis:34px;
+  }
+  .wish-app:not(.chat-open) .wish-conversation-heading .wish-avatar {
+    width:36px;
+    height:36px;
+    flex-basis:36px;
+  }
+  .wish-app:not(.chat-open) .wish-conversation-heading > div { min-width:0; }
+  .wish-app:not(.chat-open) .wish-conversation-heading > button:not(.wish-chat-back) {
+    padding:7px 8px;
+    font-size:9px;
+  }
+  .wish-app:not(.chat-open) .wish-conversation-heading .wish-listen-button,
+  .wish-app:not(.chat-open) .wish-conversation-heading > button:last-child { display:none; }
+  .wish-app:not(.chat-open) .wish-messages { padding:10px 0; }
+  .wish-app:not(.chat-open) .wish-message { max-width:90%; }
+  .wish-app:not(.chat-open) .wish-message-composer-tools { gap:4px; padding-top:6px; }
+  .wish-app:not(.chat-open) .wish-message-composer-tools button { padding:6px 8px; }
+  .wish-app:not(.chat-open) .wish-message-form { margin-top:6px; }
+  .wish-app:not(.chat-open) .wish-discovery-view { min-height:0; }
+  .wish-app:not(.chat-open) .wish-notification-popper {
+    z-index:500 !important;
+    top:calc(58px + env(safe-area-inset-top,0px));
+  }
+}
+@media (max-width:390px) {
+  .wish-app:not(.chat-open) .wish-header h2 { font-size:19px; }
+  .wish-app:not(.chat-open) .wish-header p { display:none; }
+  .wish-app:not(.chat-open) .wish-header-actions .wish-theme-trigger { display:none; }
+  .wish-app:not(.chat-open) .wish-conversation-heading > button:not(.wish-chat-back) { padding:6px; }
+}

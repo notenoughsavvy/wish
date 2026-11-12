@@ -42,7 +42,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { dotfiles: 
 app.get('/', (req, res) => {
   const clientIndex = path.resolve(__dirname, '../client/dist/index.html')
   if (fs.existsSync(clientIndex)) return res.sendFile(clientIndex)
-  return res.send('WISH server is running!')
+  return res.send('Mainstream server is running!')
 })
 
 app.get('/api/health', (req, res) => {

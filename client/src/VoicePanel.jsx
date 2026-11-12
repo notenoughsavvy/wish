@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
-function VoiceVideo({ stream, muted = false }) {
+export function VoiceVideo({ stream, muted = false }) {
   const videoRef = useRef(null)
   useEffect(() => {
     const video = videoRef.current
     if (video) video.srcObject = stream
     return () => { if (video) video.srcObject = null }
   }, [stream])
-  return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera preview' : 'Friend camera'} />
+  return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
 }
 
 export default function VoicePanel({ voice }) {
@@ -62,9 +62,12 @@ export default function VoicePanel({ voice }) {
               const isSelf = person.userId === voice.userId
               const stream = isSelf ? voice.localStream : voice.remoteStreams[person.userId]
               const hasLiveVideo = stream?.getVideoTracks().some((track) => track.readyState === 'live')
+              const videoStatus = isSelf && voice.sharingScreen ? '🖥 Sharing screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : ''
+              const micMuted = isSelf ? voice.muted : person.muted
+              const micStatus = !person.hasMic ? '🎧 Listening only' : micMuted ? '🔇 Mic muted' : '🎙 Mic live'
               return <div className="wish-voice-person" key={person.userId}>
                 {hasLiveVideo ? <VoiceVideo stream={stream} muted /> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
-                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{!person.hasMic ? '🎧 No mic · listening only' : person.muted ? '🔇 Mic muted' : '🎙 Mic ready'}</small></span>
+                <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{videoStatus ? `${videoStatus} · ${micStatus}` : micStatus}</small></span>
                 {voice.remoteStreams[person.userId] && <span className="wish-speaking-indicator" title="Voice connected">♫</span>}
               </div>
             })}
@@ -72,7 +75,8 @@ export default function VoicePanel({ voice }) {
           <div className="wish-voice-controls">
             <span>{voice.listenOnly ? 'Listening only · no microphone' : voice.muted ? 'Your mic is muted' : 'Your mic is live'}</span>
             {!voice.listenOnly && <button className={voice.muted ? 'muted' : ''} onClick={voice.toggleMute}>{voice.muted ? 'Unmute mic' : 'Mute mic'}</button>}
-            <button onClick={voice.toggleCamera}>{voice.cameraOn ? 'Turn camera off' : 'Turn camera on'}</button>
+            <button onClick={voice.toggleCamera} disabled={voice.sharingScreen} title={voice.sharingScreen ? 'Stop screen sharing before changing the camera' : undefined}>{voice.cameraOn ? 'Turn camera off' : 'Turn camera on'}</button>
+            <button onClick={voice.toggleScreenShare}>{voice.sharingScreen ? 'Stop sharing' : 'Share screen'}</button>
             <button className="wish-leave-voice" onClick={voice.endVoice}>Disconnect</button>
           </div>
         </section>
@@ -113,7 +117,8 @@ export default function VoicePanel({ voice }) {
         )}
       </div>
 
-      <p className="wish-voice-footnote">Voice is peer-to-peer and rooms support up to six people. Keep this page open while you’re connected.</p>
+      {voice.turnConfigured === false && <p className="wish-voice-network-note">Voice is connected, but this server has no TURN relay configured. Some networks block direct calls; add TURN_URLS, TURN_USERNAME, and TURN_CREDENTIAL to the server for reliable connections across networks.</p>}
+      <p className="wish-voice-footnote">Voice rooms support up to six people. Keep this page open while you’re connected.</p>
     </section>
   )
 }

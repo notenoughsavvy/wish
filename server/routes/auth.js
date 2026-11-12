@@ -7,7 +7,7 @@ const User = require('../models/User')
 
 const router = express.Router()
 
-// Generate a unique WISH ID
+// Generate a unique Mainstream ID
 function generateWishId() {
   return `wish_${crypto.randomBytes(4).toString('hex')}`
 }
@@ -61,7 +61,7 @@ router.post('/register', async (req, res) => {
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 12)
 
-    // Generate unique WISH ID
+    // Generate unique Mainstream ID
     let wishId = generateWishId()
 
     while (await User.exists({ wishId })) {
@@ -84,7 +84,7 @@ router.post('/register', async (req, res) => {
     )
 
     return res.status(201).json({
-      message: 'Welcome to WISH!',
+      message: 'Welcome to Mainstream!',
       token,
       user: {
         id: user._id,
@@ -100,10 +100,10 @@ router.post('/register', async (req, res) => {
   } catch (error) {
     console.error('Registration error:', error)
 
-    // Handle duplicate email or WISH ID
+    // Handle duplicate email or Mainstream ID
     if (error.code === 11000) {
       return res.status(409).json({
-        message: 'This account or WISH ID already exists. Please try again.',
+        message: 'This account or Mainstream ID already exists. Please try again.',
       })
     }
 
@@ -149,7 +149,7 @@ router.post('/login', async (req, res) => {
       })
     }
 
-    // Generate WISH ID for older accounts
+    // Generate Mainstream ID for older accounts
     if (!user.wishId) {
       let newWishId = generateWishId()
 
