@@ -6,7 +6,7 @@ const peerConfig = {
   iceCandidatePoolSize: 4,
 }
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api'
 
 export default function useVoice(userId) {
   const [rooms, setRooms] = useState([])
@@ -20,6 +20,7 @@ export default function useVoice(userId) {
   const [callState, setCallState] = useState('')
   const [incomingCall, setIncomingCall] = useState(null)
   const [error, setError] = useState('')
+  const [turnConfigured, setTurnConfigured] = useState(null)
 
   const currentRoomRef = useRef(null)
   const currentCallRef = useRef(null)
@@ -43,6 +44,7 @@ export default function useVoice(userId) {
       })
       if (!response.ok) return
       const data = await response.json()
+      setTurnConfigured(Boolean(data.turnConfigured))
       if (Array.isArray(data.iceServers) && data.iceServers.length) {
         iceServersRef.current = data.iceServers
       }
@@ -532,6 +534,7 @@ export default function useVoice(userId) {
     muted,
     cameraOn,
     sharingScreen,
+    turnConfigured,
     callState,
     incomingCall,
     error,
