@@ -125,7 +125,7 @@ router.post('/banner', protect, upload.single('banner'), async (req, res) => {
     req.user.banner = `/uploads/${req.file.filename}`
     req.user.bannerPositionX = 50
     req.user.bannerPositionY = 50
-    req.user.bannerZoom = 0.78
+    req.user.bannerZoom = 0.8
     await req.user.save()
     notifyFriendData(req, req.user.friends)
     res.json({ message: 'Profile banner updated!', banner: req.user.banner, user: req.user })
