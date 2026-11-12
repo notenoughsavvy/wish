@@ -9,16 +9,11 @@ The companion reads PC hardware metrics and the active game on this Windows comp
 3. Return to Mainstream, click **Connect to companion**, and allow Loopback or Local Network access if your browser asks.
 4. Turn on **Share my device and gaming stats** only if you want accepted friends to see your details.
 
-The companion works without Node.js installed. Closing its console or clicking **Disconnect** stops live updates. Sharing is opt-in.
-
-## Enable game FPS
-
-1. Download PresentMon from [its official releases](https://github.com/GameTechDev/PresentMon/releases/latest).
-2. Extract `PresentMon.exe` beside the companion executable, or install it in its normal Program Files location.
-3. Close the normal companion, then run `Run FPS as Administrator.cmd` from the extracted folder and accept the Windows UAC prompt.
-4. Keep it running while the game is open. Return to Mainstream and connect if needed.
+The ZIP includes Intel PresentMon 2.6.0 as `PresentMon.exe`, so FPS capture does not require a separate download. If FPS capture is blocked, close the normal companion and run `Run FPS as Administrator.cmd` from the extracted folder, then accept the Windows UAC prompt. Keep it running while the game is open.
 
 FPS is calculated from PresentMon frame presentation events for the detected foreground game. The app does not substitute browser refresh rate for game FPS. If PresentMon cannot capture the game, FPS remains unavailable. GPU usage, temperature, and VRAM readings require an NVIDIA GPU and `nvidia-smi`; CPU, memory, and processor details are reported from Windows.
+
+The bundled PresentMon binary is licensed under MIT by Intel Corporation. See `PresentMon-LICENSE.txt` in the ZIP.
 
 ## Privacy and access
 
