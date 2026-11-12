@@ -490,6 +490,23 @@ export default function ChatApp({ user, onLogout }) {
     event.target.value = ''
   }
 
+  async function uploadBanner(event) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const formData = new FormData()
+    formData.append('banner', file)
+    setError('')
+    try {
+      const data = await api('/users/banner', { method: 'POST', body: formData })
+      setProfile(data.user)
+      localStorage.setItem('wishUser', JSON.stringify(data.user))
+      setNotice('Your banner has been updated!')
+    } catch (uploadError) {
+      setError(uploadError.message || 'Banner upload failed.')
+    }
+    event.target.value = ''
+  }
+
   async function sendFriendRequest(person) {
     setBusyId(person._id)
     setError('')
