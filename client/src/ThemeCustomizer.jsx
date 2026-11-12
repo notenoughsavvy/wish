@@ -3,7 +3,7 @@ import { messageThemes } from './messageThemes'
 
 const categories = ['All', 'Gaming', 'Anime', 'Calm', 'Dark', 'Nature', 'Cosmic', 'Neon']
 
-export default function ThemeCustomizer({ theme, onThemeChange, wallpaperSelection, onWallpaperSelectionChange, userKey, motion, onMotionChange, cursorTrail, onCursorTrailChange, cursorEffect, onCursorEffectChange, backgroundThemesEnabled, onBackgroundThemesChange, glassmorphismEnabled, onGlassmorphismChange, onClose }) {
+export default function ThemeCustomizer({ theme, onThemeChange, wallpaperSelection, onWallpaperSelectionChange, userKey, motion, onMotionChange, cursorTrail, onCursorTrailChange, cursorEffect, onCursorEffectChange, backgroundThemesEnabled, onBackgroundThemesChange, glassmorphismEnabled, onGlassmorphismChange, friendBannerAvailable, conversationBannerVisibility, onConversationBannerVisibilityChange, onClose }) {
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
   const [wallpaperManifest, setWallpaperManifest] = useState(null)
@@ -125,6 +125,7 @@ export default function ThemeCustomizer({ theme, onThemeChange, wallpaperSelecti
       <div className="wish-theme-options">
         <label><span><b>Chat and channel backgrounds</b><small>Show this theme in messages, voice, calendar, and other spaces</small></span><input type="checkbox" role="switch" aria-label="Show themes on chat and channel backgrounds" checked={backgroundThemesEnabled} onChange={(event) => onBackgroundThemesChange(event.target.checked)} /></label>
         <label><span><b>Glassmorphism</b><small>Use soft translucent panels over the wallpaper</small></span><input type="checkbox" role="switch" aria-label="Toggle glassmorphism panels" checked={glassmorphismEnabled} onChange={(event) => onGlassmorphismChange(event.target.checked)} /></label>
+        {friendBannerAvailable && <label><span><b>Friend banner visibility</b><small>0% hides it; the app wallpaper shows through</small></span><input aria-label="Friend banner visibility" type="range" min="0" max="80" step="5" value={conversationBannerVisibility} onChange={(event) => onConversationBannerVisibilityChange(event.target.value)} /></label>}
         <label><span><b>Ambient motion</b><small>Animate the page backdrop</small></span><input type="checkbox" checked={motion} onChange={(event) => onMotionChange(event.target.checked)} /></label>
         <label><span><b>Cursor animation</b><small>Toggle the sparkle trail on or off</small></span><input type="checkbox" role="switch" aria-label="Toggle cursor animation" checked={cursorTrail} onChange={(event) => onCursorTrailChange(event.target.checked)} /></label>
         <label><span><b>Cursor style</b><small>Choose the trail effect</small></span><select aria-label="Cursor animation style" value={cursorEffect} onChange={(event) => onCursorEffectChange(event.target.value)}>{[['sparkle', 'Sparkles'], ['hearts', 'Hearts'], ['bubbles', 'Bubbles'], ['leaves', 'Leaves'], ['neon', 'Neon'], ['fireflies', 'Fireflies'], ['pixel', 'Pixel trail']].map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
