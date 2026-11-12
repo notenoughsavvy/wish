@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import socket from './socket'
 import useVoice from './useVoice'
-import VoicePanel, { VoiceVideo } from './VoicePanel'
+import VoicePanel, { ScreenShareViewer, VoiceVideo } from './VoicePanel'
 import ThemeCustomizer from './ThemeCustomizer'
 import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
@@ -155,6 +155,7 @@ export default function ChatApp({ user, onLogout }) {
   const [notificationOpen, setNotificationOpen] = useState(false)
   const [messageToasts, setMessageToasts] = useState([])
   const [calendarTargetEventId, setCalendarTargetEventId] = useState('')
+  const [screenViewerOpen, setScreenViewerOpen] = useState(false)
   const messagesContainerRef = useRef(null)
   const wasAtMessageBottomRef = useRef(true)
   const appRef = useRef(null)
@@ -221,6 +222,10 @@ export default function ChatApp({ user, onLogout }) {
   const activeConversationRef = useRef(null)
   const currentUserIdRef = useRef(myId)
   const voice = useVoice(myId)
+  const activeScreenShareId = voice.screenShareIds?.find((id) => id !== myId) || (voice.sharingScreen ? myId : null)
+  const activeScreenShareName = activeScreenShareId === myId ? profile.name || 'Your screen' : friends.find((friend) => friend._id === activeScreenShareId)?.name || 'Friend'
+  const activeScreenShareStream = activeScreenShareId === myId ? voice.localStream : voice.remoteStreams[activeScreenShareId]
+  const activeScreenShareImage = activeScreenShareId ? voice.screenFrames?.[activeScreenShareId] : null
 
   function resumeRemoteAudio() {
     const players = [...remoteAudioRefs.current.values()]
@@ -1173,6 +1178,7 @@ export default function ChatApp({ user, onLogout }) {
         <aside className="wish-voice-dock">
           <span className={`wish-live-dot ${voice.callState === 'calling' ? 'ringing' : ''}`} />
           <div><strong>{voice.room?.name || `Calling ${selectedFriend?.name || 'friend'}…`}</strong><small>{voice.callState === 'connected' ? voice.listenOnly ? 'Connected · listen-only' : 'Voice connected' : voice.callState === 'calling' ? 'Waiting for answer' : 'Connecting voice…'}</small></div>
+          {voice.room && activeScreenShareId && <button type="button" className="wish-view-screen-button" onClick={() => setScreenViewerOpen(true)}>View shared screen</button>}
           {voice.room && <div className="wish-voice-dock-videos" aria-label="Live room video">
             {Object.entries(voice.remoteStreams).filter(([, stream]) => stream.getVideoTracks().some((track) => track.readyState === 'live')).map(([peerId, stream]) => <VoiceVideo key={peerId} stream={stream} muted />)}
             {voice.localStream?.getVideoTracks().some((track) => track.readyState === 'live') && <VoiceVideo stream={voice.localStream} muted />}
@@ -1183,6 +1189,7 @@ export default function ChatApp({ user, onLogout }) {
           <button className="wish-leave-voice" onClick={voice.endVoice}>Leave</button>
         </aside>
       )}
+      {screenViewerOpen && activeScreenShareId && <ScreenShareViewer name={activeScreenShareName} stream={activeScreenShareStream} image={activeScreenShareImage} onClose={() => setScreenViewerOpen(false)} />}
     </div>
   )
 }
