@@ -11,10 +11,12 @@ require('dotenv').config({ path: path.join(__dirname, '.env') })
 
 const app = require('./app')
 const server = http.createServer(app)
+app.set('io', io)
 const User = require('./models/User')
 const Message = require('./models/Message')
 const CalendarEvent = require('./models/CalendarEvent')
 const Notification = require('./models/Notification')
+const Group = require('./models/Group')
 const { getFriendship, getConversationId } = require('./routes/messages')
 
 const io = new Server(server, {
@@ -463,6 +465,41 @@ io.on('connection', (socket) => {
     voiceCalls.delete(callId)
     clearVoiceRoom(call.roomId)
     return acknowledge({ ok: true })
+  })
+
+  socket.on('group:join', async ({ groupId } = {}, acknowledge = () => {}) => {
+    try {
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      const group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id name')
+      if (!group) return acknowledge({ error: 'You are not a member of this group.' })
+      socket.join(`group:${group._id}`)
+      return acknowledge({ chatId: `group:${group._id}`, group: { _id: group._id.toString(), name: group.name } })
+    } catch (error) {
+      console.error('Could not join group chat:', error.message)
+      return acknowledge({ error: 'Could not open this group chat.' })
+    }
+  })
+
+  socket.on('group:send', async ({ groupId, text } = {}, acknowledge = () => {}) => {
+    try {
+      const cleanText = typeof text === 'string' ? text.trim() : ''
+      if (!cleanText || cleanText.length > 2000) return acknowledge({ error: 'Messages must be between 1 and 2000 characters.' })
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      const group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id name members')
+      if (!group) return acknowledge({ error: 'You are not a member of this group.' })
+      const chatId = `group:${group._id}`
+      const message = await Message.create({ chatId, groupId: group._id.toString(), senderId: socket.userId, text: cleanText, readBy: [socket.userId] })
+      const savedMessage = { id: message._id.toString(), chatId, groupId: group._id.toString(), senderId: socket.userId, text: message.text, createdAt: message.createdAt }
+      io.to(`group:${group._id}`).emit('group:message', savedMessage)
+      for (const member of group.members) {
+        const memberId = member.userId.toString()
+        if (memberId !== socket.userId) io.to(`user:${memberId}`).emit('messages:received', { ...savedMessage, groupName: group.name })
+      }
+      return acknowledge({ message: savedMessage })
+    } catch (error) {
+      console.error('Could not send group message:', error.message)
+      return acknowledge({ error: 'Message could not be sent. Please try again.' })
+    }
   })
 
   socket.on('chat:join', async ({ friendId } = {}, acknowledge = () => {}) => {
