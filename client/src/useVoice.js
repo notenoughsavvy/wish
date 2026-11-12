@@ -22,6 +22,7 @@ export default function useVoice(userId) {
   const [sharingScreen, setSharingScreen] = useState(false)
   const [screenFrames, setScreenFrames] = useState({})
   const [screenShareIds, setScreenShareIds] = useState([])
+  const [roomMessages, setRoomMessages] = useState([])
   const [callState, setCallState] = useState('')
   const [incomingCall, setIncomingCall] = useState(null)
   const [incomingGroupCall, setIncomingGroupCall] = useState(null)
@@ -101,6 +102,7 @@ export default function useVoice(userId) {
     setSharingScreen(false)
     setScreenFrames({})
     setScreenShareIds([])
+    setRoomMessages([])
     setCallState('')
     setIncomingCall(null)
   }
@@ -212,6 +214,7 @@ export default function useVoice(userId) {
             listenOnly: joinListenOnly,
             participants: result.room.participants,
           }
+          setRoomMessages(Array.isArray(result.chatMessages) ? result.chatMessages : [])
           setRoom(currentRoomRef.current)
           setCallState(directCall ? 'connecting' : '')
           for (const peer of result.peers || []) {
@@ -266,6 +269,10 @@ export default function useVoice(userId) {
 
   useEffect(() => {
     const onRoomsUpdated = () => refreshRooms()
+    const onRoomChatMessage = ({ roomId, message }) => {
+      if (currentRoomRef.current?.id !== roomId || !message) return
+      setRoomMessages((current) => [...current, message].slice(-100))
+    }
     const onPeerJoined = ({ roomId, userId: peerId, name, hasMic, muted }) => {
       if (currentRoomRef.current?.id !== roomId) return
       setRoom((current) => current ? {
@@ -339,6 +346,7 @@ export default function useVoice(userId) {
     }
 
     socket.on('voice:rooms:updated', onRoomsUpdated)
+    socket.on('voice:chat:message', onRoomChatMessage)
     socket.on('voice:peer-joined', onPeerJoined)
     socket.on('voice:peer-left', onPeerLeft)
     socket.on('voice:peer-status', onPeerStatus)
@@ -357,6 +365,7 @@ export default function useVoice(userId) {
 
     return () => {
       socket.off('voice:rooms:updated', onRoomsUpdated)
+      socket.off('voice:chat:message', onRoomChatMessage)
       socket.off('voice:peer-joined', onPeerJoined)
       socket.off('voice:peer-left', onPeerLeft)
       socket.off('voice:peer-status', onPeerStatus)
@@ -657,6 +666,22 @@ export default function useVoice(userId) {
     }
   }
 
+  function sendRoomMessage(text) {
+    const roomId = currentRoomRef.current?.id
+    if (!roomId) return Promise.resolve(false)
+    return new Promise((resolve) => {
+      socket.emit('voice:chat:send', { roomId, text }, (result) => {
+        if (result?.error) {
+          setError(result.error)
+          resolve(false)
+          return
+        }
+        if (result?.message) setRoomMessages((current) => [...current, result.message].slice(-100))
+        resolve(true)
+      })
+    })
+  }
+
   function clearError() {
     setError('')
   }
@@ -665,6 +690,7 @@ export default function useVoice(userId) {
     userId,
     rooms,
     room,
+    roomMessages,
     localStream,
     remoteStreams,
     listenOnly,
@@ -692,5 +718,6 @@ export default function useVoice(userId) {
     toggleMute,
     toggleCamera,
     toggleScreenShare,
+    sendRoomMessage,
   }
 }
