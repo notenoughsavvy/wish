@@ -179,12 +179,11 @@ export default function ChatApp({ user, onLogout }) {
     }
   }, [notificationOpen])
 
+  /* eslint-disable react-hooks/set-state-in-effect -- GIF search loading follows the picker-triggered async request. */
   useEffect(() => {
     if (!gifPickerOpen) return undefined
     const controller = new AbortController()
     const timer = window.setTimeout(async () => {
-      // Loading state is tied to this effect-triggered network request.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGifLoading(true)
       setGifError('')
       const params = new URLSearchParams({ limit: '24' })
@@ -208,6 +207,7 @@ export default function ChatApp({ user, onLogout }) {
     }, gifQuery.trim() ? 300 : 0)
     return () => { window.clearTimeout(timer); controller.abort() }
   }, [gifPickerOpen, gifQuery, token])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => () => {
     if (audioRecorderRef.current?.state === 'recording') audioRecorderRef.current.stop()
