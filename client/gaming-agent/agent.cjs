@@ -1,12 +1,18 @@
 const http = require('node:http')
 const { execFile, spawn } = require('node:child_process')
 const { promisify } = require('node:util')
+const path = require('node:path')
 const collectMetrics = require('./metrics.cjs')
 
 const execFileAsync = promisify(execFile)
 const host = '127.0.0.1'
 const port = 43721
-const allowedOrigins = new Set(['http://localhost:5173', 'http://127.0.0.1:5173'])
+const allowedOrigins = new Set([
+  'https://wish-social-5ceg.onrender.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  ...(process.env.MAINSTREAM_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+])
 let latest = null
 let latestAt = 0
 let refreshPromise = null
