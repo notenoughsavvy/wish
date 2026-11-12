@@ -10,6 +10,15 @@ export function VoiceVideo({ stream, muted = false, className = '' }) {
   return <video ref={videoRef} className={`wish-voice-video ${className}`} autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
 }
 
+export function ScreenShareViewer({ name, stream, image, onClose }) {
+  return (
+    <div className="wish-screen-viewer" role="dialog" aria-modal="true" aria-label={`${name} screen share`}>
+      <header><strong>{name} · Screen share</strong><button type="button" onClick={onClose} aria-label="Close screen share">×</button></header>
+      <main>{image ? <img src={image} alt={`${name}'s shared screen`} /> : stream ? <VoiceVideo stream={stream} muted /> : <p>Waiting for the screen stream…</p>}</main>
+    </div>
+  )
+}
+
 export default function VoicePanel({ voice }) {
   const [expandedShare, setExpandedShare] = useState(null)
   const [roomName, setRoomName] = useState('')
