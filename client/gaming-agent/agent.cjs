@@ -33,7 +33,8 @@ async function findPresentMon() {
     for (const candidate of [
       `${process.env.ProgramFiles || 'C:\\Program Files'}\\Intel\\PresentMon\\PresentMon.exe`,
       `${process.env.LOCALAPPDATA || ''}\\Programs\\PresentMon\\PresentMon.exe`,
-      `${__dirname}\\PresentMon.exe`,
+      path.join(path.dirname(process.execPath), 'PresentMon.exe'),
+      path.join(__dirname, 'PresentMon.exe'),
     ]) {
       try { await execFileAsync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `if (Test-Path -LiteralPath '${candidate.replace(/'/g, "''")}') { exit 0 } else { exit 1 }`], { windowsHide: true, timeout: 2000 }); return candidate } catch { }
     }
