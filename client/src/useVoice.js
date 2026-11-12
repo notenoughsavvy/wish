@@ -483,7 +483,7 @@ export default function useVoice(userId) {
       return
     }
     if (!navigator.mediaDevices?.getDisplayMedia) {
-      setError('Screen sharing is not supported in this browser. Open WISH over HTTPS in a supported browser.')
+      setError('Screen sharing is not supported in this browser. Open Mainstream over HTTPS in a supported browser.')
       return
     }
 
