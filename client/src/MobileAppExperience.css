@@ -15,7 +15,6 @@
 @media(max-width:700px) {
   body:has(.wish-app) { min-width:320px;overflow:hidden;background:#f7f8fa; }
   .wish-app { width:100vw !important;height:100dvh !important;min-height:0 !important;overflow:hidden !important;background:#f7f8fa !important;color:#18212b !important; }
-  .wish-app .wish-wallpaper-stack { display:none !important; }
   .wish-app .wish-main { display:flex !important;flex-direction:column !important;width:100% !important;height:100dvh !important;min-height:0 !important;margin:0 !important;padding:env(safe-area-inset-top,0px) 0 calc(64px + env(safe-area-inset-bottom,0px)) !important;overflow:hidden !important;background:#f7f8fa !important; }
   .wish-app .wish-header { position:relative !important;z-index:3 !important;display:flex !important;flex:0 0 auto !important;min-height:70px !important;align-items:center !important;margin:0 !important;padding:12px 17px !important;border:0 !important;border-bottom:1px solid #edf0f2 !important;border-radius:0 !important;background:#fff !important;box-shadow:none !important; }
   .wish-app .wish-header .wish-eyebrow,.wish-app .wish-header>div:first-child>p { display:none !important; }
@@ -116,5 +115,7 @@
   .wish-app.chat-open .wish-chat-area { width:100% !important;max-width:none !important;height:100dvh !important;min-height:0 !important;padding:0 24px 16px !important;border:0 !important;border-radius:0 !important; }
   .wish-app.chat-open .wish-conversation-heading { margin:0 -24px !important;padding:14px 24px !important; }
   .wish-app.chat-open .wish-chat-back { display:flex !important;width:auto !important;min-width:92px !important;height:42px !important;flex:0 0 auto !important;align-items:center !important;justify-content:center !important;gap:7px !important;padding:0 12px !important;font-size:13px !important; }
-  .wish-app.chat-open .wish-chat-back::after { content:"Chats";font-size:12px;font-weight:700; }
+  .wish-app.chat-open .wish-chat-back::after { content:"Back";font-size:12px;font-weight:700; }
 }
+
+html.native-mainstream-app .wish-app .wish-wallpaper-stack { display:none !important; }
