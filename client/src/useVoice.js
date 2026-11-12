@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Capacitor, registerPlugin } from '@capacitor/core'
 import socket from './socket'
+
+const AndroidScreenShare = registerPlugin('AndroidScreenShare')
 
 const peerConfig = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
@@ -17,6 +20,8 @@ export default function useVoice(userId) {
   const [muted, setMuted] = useState(false)
   const [cameraOn, setCameraOn] = useState(false)
   const [sharingScreen, setSharingScreen] = useState(false)
+  const [screenFrames, setScreenFrames] = useState({})
+  const [screenShareIds, setScreenShareIds] = useState([])
   const [callState, setCallState] = useState('')
   const [incomingCall, setIncomingCall] = useState(null)
   const [error, setError] = useState('')
@@ -28,6 +33,8 @@ export default function useVoice(userId) {
   const joinAttemptRef = useRef(0)
   const localStreamRef = useRef(null)
   const screenStreamRef = useRef(null)
+  const androidScreenRef = useRef(false)
+  const androidFrameListenerRef = useRef(null)
   const cameraTrackRef = useRef(null)
   const listenOnlyRef = useRef(false)
   const peersRef = useRef(new Map())
@@ -59,6 +66,14 @@ export default function useVoice(userId) {
   }
 
   function resetLocalVoice() {
+    const roomId = currentRoomRef.current?.id
+    if (roomId) socket.emit('voice:screen:stop', { roomId })
+    if (androidScreenRef.current) {
+      androidScreenRef.current = false
+      AndroidScreenShare.stop().catch(() => {})
+      androidFrameListenerRef.current?.remove()
+      androidFrameListenerRef.current = null
+    }
     joinAttemptRef.current += 1
     joiningRoomRef.current = false
     for (const peer of peersRef.current.values()) peer.close()
@@ -80,6 +95,8 @@ export default function useVoice(userId) {
     setMuted(false)
     setCameraOn(false)
     setSharingScreen(false)
+    setScreenFrames({})
+    setScreenShareIds([])
     setCallState('')
     setIncomingCall(null)
   }
@@ -276,6 +293,20 @@ export default function useVoice(userId) {
         participants: current.participants.filter((person) => person.userId !== peerId),
       } : current)
     }
+    const onScreenStart = ({ roomId, userId: peerId }) => {
+      if (currentRoomRef.current?.id !== roomId || !peerId) return
+      setScreenShareIds((current) => current.includes(peerId) ? current : [...current, peerId])
+    }
+    const onScreenFrame = ({ roomId, userId: peerId, frame }) => {
+      if (currentRoomRef.current?.id !== roomId || !peerId || typeof frame !== 'string') return
+      setScreenShareIds((current) => current.includes(peerId) ? current : [...current, peerId])
+      setScreenFrames((current) => ({ ...current, [peerId]: `data:image/jpeg;base64,${frame}` }))
+    }
+    const onScreenStop = ({ roomId, userId: peerId }) => {
+      if (currentRoomRef.current?.id !== roomId || !peerId) return
+      setScreenShareIds((current) => current.filter((id) => id !== peerId))
+      setScreenFrames((current) => { const next = { ...current }; delete next[peerId]; return next })
+    }
     const onIncomingCall = (call) => {
       currentCallRef.current = call.callId
       setIncomingCall(call)
@@ -307,6 +338,9 @@ export default function useVoice(userId) {
     socket.on('voice:peer-left', onPeerLeft)
     socket.on('voice:peer-status', onPeerStatus)
     socket.on('voice:signal', handleSignal)
+    socket.on('voice:screen:start', onScreenStart)
+    socket.on('voice:screen:frame', onScreenFrame)
+    socket.on('voice:screen:stop', onScreenStop)
     socket.on('voice:call:incoming', onIncomingCall)
     socket.on('voice:call:accepted', onCallAccepted)
     socket.on('voice:call:declined', onCallDeclined)
@@ -321,6 +355,9 @@ export default function useVoice(userId) {
       socket.off('voice:peer-left', onPeerLeft)
       socket.off('voice:peer-status', onPeerStatus)
       socket.off('voice:signal', handleSignal)
+      socket.off('voice:screen:start', onScreenStart)
+      socket.off('voice:screen:frame', onScreenFrame)
+      socket.off('voice:screen:stop', onScreenStop)
       socket.off('voice:call:incoming', onIncomingCall)
       socket.off('voice:call:accepted', onCallAccepted)
       socket.off('voice:call:declined', onCallDeclined)
@@ -452,6 +489,18 @@ export default function useVoice(userId) {
   }
 
   async function stopScreenShare() {
+    const roomId = currentRoomRef.current?.id
+    if (androidScreenRef.current) {
+      androidScreenRef.current = false
+      await AndroidScreenShare.stop().catch(() => {})
+      androidFrameListenerRef.current?.remove()
+      androidFrameListenerRef.current = null
+      if (roomId) socket.emit('voice:screen:stop', { roomId })
+      setScreenShareIds((current) => current.filter((id) => id !== userId))
+      setScreenFrames((current) => { const next = { ...current }; delete next[userId]; return next })
+      setSharingScreen(false)
+      return
+    }
     const screenStream = screenStreamRef.current
     if (!screenStream) return
     const screenTrack = screenStream.getVideoTracks()[0]
@@ -472,14 +521,43 @@ export default function useVoice(userId) {
     const nextStream = new MediaStream([...audioTracks, ...(cameraTrack ? [cameraTrack] : [])])
     localStreamRef.current = nextStream.getTracks().length ? nextStream : null
     screenStreamRef.current = null
+    if (roomId) socket.emit('voice:screen:stop', { roomId })
+    setScreenShareIds((current) => current.filter((id) => id !== userId))
+    setScreenFrames((current) => { const next = { ...current }; delete next[userId]; return next })
     setLocalStream(localStreamRef.current)
     setSharingScreen(false)
   }
 
   async function toggleScreenShare() {
     if (!currentRoomRef.current) return
-    if (screenStreamRef.current) {
+    if (screenStreamRef.current || androidScreenRef.current) {
       await stopScreenShare()
+      return
+    }
+    if (Capacitor.getPlatform() === 'android') {
+      const roomId = currentRoomRef.current.id
+      try {
+        androidFrameListenerRef.current = await AndroidScreenShare.addListener('frame', ({ data }) => {
+          if (currentRoomRef.current?.id !== roomId || typeof data !== 'string' || data.length > 450_000) return
+          setScreenFrames((current) => ({ ...current, [userId]: `data:image/jpeg;base64,${data}` }))
+          socket.emit('voice:screen:frame', { roomId, frame: data })
+        })
+        await AndroidScreenShare.start()
+        if (currentRoomRef.current?.id !== roomId) {
+          await AndroidScreenShare.stop()
+          androidFrameListenerRef.current?.remove()
+          androidFrameListenerRef.current = null
+          return
+        }
+        androidScreenRef.current = true
+        socket.emit('voice:screen:start', { roomId })
+        setScreenShareIds((current) => current.includes(userId) ? current : [...current, userId])
+        setSharingScreen(true)
+      } catch (shareError) {
+        androidFrameListenerRef.current?.remove()
+        androidFrameListenerRef.current = null
+        setError(shareError.message || 'Android screen sharing could not start. Please allow screen capture when prompted.')
+      }
       return
     }
     if (!navigator.mediaDevices?.getDisplayMedia) {
@@ -513,6 +591,8 @@ export default function useVoice(userId) {
 
       screenStreamRef.current = screenStream
       screenTrack.onended = stopScreenShare
+      socket.emit('voice:screen:start', { roomId })
+      setScreenShareIds((current) => current.includes(userId) ? current : [...current, userId])
       const nextStream = new MediaStream([...(currentStream?.getAudioTracks() || []), screenTrack])
       localStreamRef.current = nextStream
       setLocalStream(nextStream)
@@ -538,6 +618,8 @@ export default function useVoice(userId) {
     muted,
     cameraOn,
     sharingScreen,
+    screenFrames,
+    screenShareIds,
     turnConfigured,
     callState,
     incomingCall,
