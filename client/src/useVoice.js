@@ -405,7 +405,7 @@ export default function useVoice(userId) {
 
   async function toggleCamera() {
     if (!currentRoomRef.current) return
-    if (screenStreamRef.current) stopScreenShare()
+    if (screenStreamRef.current) await stopScreenShare()
     const roomId = currentRoomRef.current.id
     if (cameraOn) {
       const currentStream = localStreamRef.current
@@ -445,7 +445,7 @@ export default function useVoice(userId) {
     }
   }
 
-  function stopScreenShare() {
+  async function stopScreenShare() {
     const screenStream = screenStreamRef.current
     if (!screenStream) return
     const screenTrack = screenStream.getVideoTracks()[0]
@@ -454,7 +454,7 @@ export default function useVoice(userId) {
     const cameraTrack = cameraTrackRef.current?.readyState === 'live' ? cameraTrackRef.current : null
     for (const [peerId, connection] of peersRef.current) {
       const sender = connection.getSenders().find((item) => item.track?.kind === 'video')
-      if (cameraTrack && sender) sender.replaceTrack(cameraTrack).catch(() => {})
+      if (cameraTrack && sender) await sender.replaceTrack(cameraTrack).catch(() => {})
       else if (sender) {
         connection.removeTrack(sender)
         createOffer(peerId, currentRoomRef.current?.id)
@@ -473,7 +473,7 @@ export default function useVoice(userId) {
   async function toggleScreenShare() {
     if (!currentRoomRef.current) return
     if (screenStreamRef.current) {
-      stopScreenShare()
+      await stopScreenShare()
       return
     }
     if (!navigator.mediaDevices?.getDisplayMedia) {
@@ -507,7 +507,7 @@ export default function useVoice(userId) {
 
       screenStreamRef.current = screenStream
       screenTrack.onended = stopScreenShare
-      const nextStream = new MediaStream([...(currentStream?.getAudioTracks() || []), ...(cameraTrack ? [] : []), screenTrack])
+      const nextStream = new MediaStream([...(currentStream?.getAudioTracks() || []), screenTrack])
       localStreamRef.current = nextStream
       setLocalStream(nextStream)
       setSharingScreen(true)
