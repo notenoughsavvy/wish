@@ -110,9 +110,9 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: |
           tag="gaming-companion-${GITHUB_SHA:0:12}"
-          gh release create "$tag" "${RUNNER_TEMP}/companion/Mainstream-Gaming-Companion.zip" \\
-            --repo notenoughsavvy/wish \\
-            --target "$GITHUB_SHA" \\
-            --title "Mainstream Gaming Companion" \\
-            --notes "Windows companion bundle includes PresentMon 2.6.0 for game FPS capture. Extract the ZIP, run the companion, then click Connect in Mainstream Gaming Analysis." \\
+          gh release create "$tag" "${RUNNER_TEMP}/companion/Mainstream-Gaming-Companion.zip" \
+            --repo notenoughsavvy/wish \
+            --target "$GITHUB_SHA" \
+            --title "Mainstream Gaming Companion" \
+            --notes "Windows companion bundle includes PresentMon 2.6.0 for game FPS capture. Extract the ZIP, run the companion, then click Connect in Mainstream Gaming Analysis." \
             --latest=false
