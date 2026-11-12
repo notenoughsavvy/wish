@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { apiFetch } from './apiFetch'
 import './Auth.css'
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\\/+$/, '')
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\/+$/, '')
 const API_URL = `${API_BASE}/auth`
 
 export default function Auth({ onLogin }) {
