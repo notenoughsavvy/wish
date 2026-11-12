@@ -11,7 +11,6 @@
 @keyframes mainstream-opening-pulse { 0%{transform:scale(.3);opacity:0}20%{opacity:.7}100%{transform:scale(1.35);opacity:0} }
 @media(prefers-reduced-motion:reduce) { .mainstream-opening,.mainstream-opening-rings i { animation:none; } }
 
-.wish-app[data-view="messages"] .wish-wallpaper-stack { display:none !important; }
 
 @media(max-width:700px) {
   body:has(.wish-app) { min-width:320px;overflow:hidden;background:#f7f8fa; }
@@ -109,4 +108,13 @@
   .wish-app .wish-calendar-mobile-week>button.selected { border-color:#a990ff !important;background:linear-gradient(145deg,#775edf,#e18cb8) !important;box-shadow:0 6px 18px #8260e944 !important; }
   .wish-app .wish-calendar-mobile-week>button.selected small { color:#f3eaff !important; }
   .wish-app .wish-calendar-mobile-week>button>i { position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#a992ff; }
+}
+
+@media(min-width:701px) {
+  .wish-app.chat-open .wish-sidebar { display:flex !important;flex:0 0 278px !important;width:278px !important;min-width:278px !important; }
+  .wish-app.chat-open .wish-main { flex:1 1 auto !important;width:auto !important;height:100dvh !important;min-height:0 !important;padding:0 !important;align-items:stretch !important;overflow:hidden !important; }
+  .wish-app.chat-open .wish-chat-area { width:100% !important;max-width:none !important;height:100dvh !important;min-height:0 !important;padding:0 24px 16px !important;border:0 !important;border-radius:0 !important; }
+  .wish-app.chat-open .wish-conversation-heading { margin:0 -24px !important;padding:14px 24px !important; }
+  .wish-app.chat-open .wish-chat-back { display:flex !important;width:auto !important;min-width:92px !important;height:42px !important;flex:0 0 auto !important;align-items:center !important;justify-content:center !important;gap:7px !important;padding:0 12px !important;font-size:13px !important; }
+  .wish-app.chat-open .wish-chat-back::after { content:"Chats";font-size:12px;font-weight:700; }
 }
