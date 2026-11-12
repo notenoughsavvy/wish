@@ -32,6 +32,11 @@ const userSchema = new mongoose.Schema({
     default: '',
   },
 
+  banner: {
+    type: String,
+    default: '',
+  },
+
   bio: {
     type: String,
     default: 'Hey! I am using Mainstream 💜',
