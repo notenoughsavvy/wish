@@ -255,12 +255,6 @@ io.on('connection', (socket) => {
       group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id members name')
       if (!group) return acknowledge({ error: 'Only group members can start a group call.' })
     }
-    let group = null
-    if (groupId) {
-      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
-      group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id members name')
-      if (!group) return acknowledge({ error: 'Only group members can start a group call.' })
-    }
     const id = crypto.randomBytes(4).toString('hex').toUpperCase()
     const room = {
       id,
