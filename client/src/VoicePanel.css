@@ -207,3 +207,31 @@
  .wish-meeting-rail[data-mobile-panel="people"] .wish-room-chat { display:none; }
  .wish-meeting-rail[data-mobile-panel="chat"] .wish-meeting-members { display:none; }
 }
+
+/* Desktop meeting layout gives the room chat a dedicated, readable right column. */
+@media(min-width:701px) {
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-page-heading { display:none; }
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-network-note,
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-footnote { display:none; }
+  .wish-meeting { height:min(78vh,850px);min-height:560px; }
+  .wish-meeting-layout { grid-template-columns:minmax(0,1fr) minmax(350px,390px); }
+  .wish-meeting-rail { overflow:hidden;gap:12px;padding:16px; }
+  .wish-meeting-members { max-height:31%;overflow-y:auto; }
+  .wish-room-chat { min-height:0; }
+  .wish-room-chat-heading { padding:15px 16px; }
+  .wish-room-chat-heading h3 { font-size:17px; }
+  .wish-room-chat-messages { gap:12px;padding:15px; }
+  .wish-room-chat-message { max-width:88%;padding:11px 13px 25px;border-radius:14px 14px 14px 5px; }
+  .wish-room-chat-message.mine { border-radius:14px 14px 5px 14px; }
+  .wish-room-chat-message strong { margin-bottom:5px;font-size:11px; }
+  .wish-room-chat-message p { font-size:14px;line-height:1.5; }
+  .wish-room-chat-message time { font-size:10px; }
+  .wish-room-chat-compose { gap:9px;padding:11px; }
+  .wish-room-chat-compose input { height:44px;padding:0 13px;font-size:14px; }
+  .wish-room-chat-compose button { min-width:64px; }
+}
+@media(max-width:700px) {
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-page-heading,
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-network-note,
+  .wish-voice-experience:has(.wish-meeting) > .wish-voice-footnote { display:none !important; }
+}
