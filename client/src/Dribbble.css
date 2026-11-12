@@ -791,6 +791,16 @@ html,body,#root { height:100%; overflow:hidden; }
   --wish-muted:#687d8b !important;
   --wish-accent:#5e87a7 !important;
   --wish-accent-2:#81A6C6 !important;
+  --theme-page:#f7f8f6 !important;
+  --theme-panel:#ffffff !important;
+  --theme-panel-solid:#ffffff !important;
+  --theme-soft:#edf4f7 !important;
+  --theme-text:#263847 !important;
+  --theme-muted:#687d8b !important;
+  --theme-accent:#81A6C6 !important;
+  --theme-accent-strong:#4e7594 !important;
+  --theme-border:#D2C4B4 !important;
+  --theme-shadow:#26384720 !important;
   color:#263847 !important;
   background:#f7f8f6 !important;
 }
@@ -854,6 +864,7 @@ html,body,#root { height:100%; overflow:hidden; }
 }
 .wish-app[data-background-themes="off"] .wish-main { background:#f7f8f6 !important; }
 .wish-app[data-background-themes="off"] .wish-wallpaper-stack { display:none !important; }
+.wish-app[data-background-themes="off"] .wish-main::before { display:none !important; animation:none !important; }
 .wish-app[data-background-themes="on"] .wish-main { background:transparent !important; }
 .wish-app .wish-message {
   max-width:min(84%,760px);
