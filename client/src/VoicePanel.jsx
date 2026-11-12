@@ -19,7 +19,7 @@ function RemoteAudio({ stream }) {
     audio.play().catch(() => {})
     return () => { audio.pause(); audio.srcObject = null }
   }, [stream])
-  return <audio ref={audioRef} autoPlay playsInline aria-label="Voice from room participant" />
+  return <audio ref={audioRef} autoPlay playsInline controls aria-label="Voice from room participant" />
 }
 
 export default function VoicePanel({ voice }) {
@@ -127,7 +127,8 @@ export default function VoicePanel({ voice }) {
         )}
       </div>
 
-      <p className="wish-voice-footnote">Voice is peer-to-peer and rooms support up to six people. Keep this page open while you’re connected.</p>
+      {voice.turnConfigured === false && <p className="wish-voice-network-note">Voice is connected, but this server has no TURN relay configured. Some networks block direct calls; add TURN_URLS, TURN_USERNAME, and TURN_CREDENTIAL to the server for reliable connections across networks.</p>}
+      <p className="wish-voice-footnote">Voice rooms support up to six people. Keep this page open while you’re connected.</p>
     </section>
   )
 }
