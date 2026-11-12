@@ -8,7 +8,7 @@ function AppPreview() {
   return <div className="landing-preview">
     <div className="landing-preview-phone">
       <div className="landing-phone-top"><span>9:41</span><span>●●● ◉ ▰</span></div>
-      <div className="landing-phone-title"><strong>Chats</strong><span>⌕　▣　•••</span></div>
+      <div className="landing-phone-title"><strong>Chats</strong><span>⌕ ▣ •••</span></div>
       <div className="landing-stories">{[['＋','You'],['N','Niranjan'],['H','Haritha'],['V','Vish']].map(([letter,label])=><div key={label}><i>{letter}</i><small>{label}</small></div>)}</div>
       <div className="landing-preview-tabs"><b>All</b><span>Favorites</span><span>Groups</span></div>
       <div className="landing-preview-chat"><i>N</i><span><b>Niranjan</b><small>Thanks, talk soon!</small></span><small>2m</small></div>
