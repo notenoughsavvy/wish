@@ -1,6 +1,14 @@
 name: Build Mainstream Desktop
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - "client/src/Landing.*"
+      - "client/src/App.jsx"
+      - "client/public/mainstream-mark.svg"
+      - ".github/workflows/desktop-app.yml"
   push:
     branches: [main]
     paths:
@@ -12,7 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   windows-installer:
@@ -24,23 +32,39 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22.18.0"
-          cache: npm
-          cache-dependency-path: desktop/package.json
       - name: Install desktop build tools
         run: npm install --prefix desktop --no-audit --no-fund
       - name: Build Windows installer
         run: npm run dist --prefix desktop
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mainstream-Desktop-Windows
+          path: desktop/dist/Mainstream-Desktop-Setup.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: windows-installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: Mainstream-Desktop-Windows
+          path: desktop-release
       - name: Publish desktop download
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-        shell: bash
         run: |
           tag="mainstream-desktop"
           if gh release view "$tag" --repo notenoughsavvy/wish >/dev/null 2>&1; then
-            gh release upload "$tag" desktop/dist/Mainstream-Desktop-Setup.exe --clobber --repo notenoughsavvy/wish
+            gh release upload "$tag" desktop-release/Mainstream-Desktop-Setup.exe --clobber --repo notenoughsavvy/wish
           else
-            gh release create "$tag" desktop/dist/Mainstream-Desktop-Setup.exe \
+            gh release create "$tag" desktop-release/Mainstream-Desktop-Setup.exe \
               --repo notenoughsavvy/wish \
               --title "Mainstream for Windows" \
               --notes "Install the Mainstream desktop app. It opens the live Mainstream service." \
