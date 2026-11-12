@@ -60,7 +60,7 @@ async function watchGameFps(game) {
   if (!executable) return
   monitoredPid = pid
   try {
-    presentMonProcess = spawn(executable, ['--process_id', String(pid), '--output_stdout', '--no_csv'], { windowsHide: true })
+    presentMonProcess = spawn(executable, ['--process_id', String(pid), '--output_stdout'], { windowsHide: true })
     let pending = ''
     let frameColumn = -1
     presentMonProcess.stdout.setEncoding('utf8')
