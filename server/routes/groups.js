@@ -12,6 +12,11 @@ router.use(protect)
 const memberMatch = (group, userId) => group.members.some((member) => member.userId.toString() === userId.toString())
 const groupRole = (group, userId) => group.members.find((member) => member.userId.toString() === userId.toString())?.role
 const canManage = (role) => role === 'admin' || role === 'moderator'
+const notifyGroupMembers = (io, group, event, extra = {}) => {
+  const payload = { groupId: group._id.toString(), ...extra }
+  io?.to('group:' + group._id).emit(event, payload)
+  for (const member of group.members) io?.to('user:' + member.userId).emit(event, payload)
+}
 
 async function presentGroup(group, currentUserId) {
   const ids = group.members.map((member) => member.userId)
@@ -40,8 +45,9 @@ router.get('/invitations', async (req, res) => {
   try {
     const groups = await Group.find({ 'invitations.userId': req.user._id }).sort({ updatedAt: -1 })
     return res.json({ invitations: await Promise.all(groups.map(async (group) => {
-      const owner = await User.findById(group.ownerId).select('name').lean()
-      return { groupId: group._id.toString(), name: group.name, description: group.description, invitedBy: owner?.name || 'A friend' }
+      const invitation = group.invitations.find((item) => item.userId.equals(req.user._id))
+      const inviter = invitation ? await User.findById(invitation.invitedBy).select('name').lean() : null
+      return { groupId: group._id.toString(), name: group.name, description: group.description, invitedBy: inviter?.name || 'A friend' }
     })) })
   } catch (error) {
     return res.status(500).json({ message: 'Could not load group invitations.' })
@@ -107,6 +113,7 @@ router.post('/:groupId/invitations', async (req, res) => {
 
 router.post('/:groupId/invitations/respond', async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.groupId) || !['accept', 'decline'].includes(req.body.action)) return res.status(400).json({ message: 'Choose a valid invitation action.' })
     const group = await Group.findById(req.params.groupId)
     if (!group) return res.status(404).json({ message: 'Group not found.' })
     const index = group.invitations.findIndex((item) => item.userId.toString() === req.user._id.toString())
@@ -115,7 +122,7 @@ router.post('/:groupId/invitations/respond', async (req, res) => {
     if (req.body.action === 'accept') group.members.push({ userId: req.user._id, role: 'member' })
     await group.save()
     const io = req.app.get('io')
-    io?.to(`group:${group._id}`).emit('group:members-updated', { groupId: group._id.toString() })
+    notifyGroupMembers(io, group, 'group:members-updated')
     return res.json({ message: req.body.action === 'accept' ? 'You joined the group.' : 'Invitation declined.' })
   } catch (error) {
     return res.status(500).json({ message: 'Could not respond to this invitation.' })
@@ -130,7 +137,7 @@ router.patch('/:groupId', async (req, res) => {
     if (typeof req.body.name === 'string' && req.body.name.trim()) group.name = req.body.name.trim().slice(0, 60)
     if (typeof req.body.description === 'string') group.description = req.body.description.trim().slice(0, 500)
     await group.save()
-    req.app.get('io')?.to(`group:${group._id}`).emit('group:details-updated', { groupId: group._id.toString() })
+    notifyGroupMembers(req.app.get('io'), group, 'group:details-updated')
     return res.json({ group: await presentGroup(group, req.user._id) })
   } catch (error) {
     return res.status(500).json({ message: 'Could not update this group.' })
@@ -139,6 +146,7 @@ router.patch('/:groupId', async (req, res) => {
 
 router.patch('/:groupId/members/:userId/role', async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.groupId) || !mongoose.isValidObjectId(req.params.userId)) return res.status(400).json({ message: 'Choose a valid group member.' })
     const group = await Group.findById(req.params.groupId)
     if (!group) return res.status(404).json({ message: 'Group not found.' })
     if (groupRole(group, req.user._id) !== 'admin') return res.status(403).json({ message: 'Only the group admin can change roles.' })
@@ -147,7 +155,7 @@ router.patch('/:groupId/members/:userId/role', async (req, res) => {
     if (!['moderator', 'member'].includes(req.body.role)) return res.status(400).json({ message: 'Choose a valid role.' })
     member.role = req.body.role
     await group.save()
-    req.app.get('io')?.to(`group:${group._id}`).emit('group:members-updated', { groupId: group._id.toString() })
+    notifyGroupMembers(req.app.get('io'), group, 'group:members-updated')
     return res.json({ message: 'Group role updated.' })
   } catch (error) {
     return res.status(500).json({ message: 'Could not update this role.' })
