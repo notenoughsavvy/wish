@@ -40,6 +40,8 @@ export default function VoicePanel({ voice, onBack }) {
   const [creating, setCreating] = useState(false)
   const [joining, setJoining] = useState(false)
   const [listenOnly, setListenOnly] = useState(false)
+  const [roomDraft, setRoomDraft] = useState('')
+  const roomChatEndRef = useRef(null)
 
   async function createRoom(event) {
     event.preventDefault()
@@ -62,6 +64,17 @@ export default function VoicePanel({ voice, onBack }) {
   }
 
   const cancelJoining = () => { setJoining(false); voice.endVoice() }
+
+  useEffect(() => {
+    roomChatEndRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
+  }, [voice.roomMessages?.length])
+
+  async function sendRoomChat(event) {
+    event.preventDefault()
+    const text = roomDraft.trim()
+    if (!text) return
+    if (await voice.sendRoomMessage(text)) setRoomDraft('')
+  }
 
   return (
     <section className="wish-voice-view wish-voice-experience">
@@ -108,13 +121,22 @@ export default function VoicePanel({ voice, onBack }) {
                 })}
               </div>
             </main>
-            <aside className="wish-meeting-rail"><div className="wish-section-heading"><div><span>IN THIS ROOM</span><h3>Participants</h3></div><span className="wish-participant-count">{voice.room.participants.length}</span></div>
-              {(voice.room.participants || []).map(person => {
-                const isSelf = person.userId === voice.userId
-                const muted = isSelf ? voice.muted : person.muted
-                return <div className="wish-meeting-participant" key={person.userId}><span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span><span><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{!person.hasMic ? 'Listening only' : muted ? 'Microphone off' : 'Microphone on'}</small></span><i>{!person.hasMic ? '🎧' : muted ? '🔇' : '🎙️'}</i></div>
-              })}
-              <p className="wish-meeting-rail-note">Your friends can join from the open rooms list.</p>
+            <aside className="wish-meeting-rail">
+              <section className="wish-meeting-members"><div className="wish-section-heading"><div><span>IN THIS ROOM</span><h3>Participants</h3></div><span className="wish-participant-count">{voice.room.participants.length}</span></div>
+                {(voice.room.participants || []).map(person => {
+                  const isSelf = person.userId === voice.userId
+                  const muted = isSelf ? voice.muted : person.muted
+                  return <div className="wish-meeting-participant" key={person.userId}><span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span><span><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{!person.hasMic ? 'Listening only' : muted ? 'Microphone off' : 'Microphone on'}</small></span><i>{!person.hasMic ? '🎧' : muted ? '🔇' : '🎙️'}</i></div>
+                })}
+              </section>
+              <section className="wish-room-chat" aria-label="Voice room chat">
+                <div className="wish-room-chat-heading"><div><span>ROOM CHAT</span><h3>Messages</h3></div><small>Only room participants</small></div>
+                <div className="wish-room-chat-messages" aria-live="polite">
+                  {(voice.roomMessages || []).length ? voice.roomMessages.map((message) => <article className={message.userId === voice.userId ? 'wish-room-chat-message mine' : 'wish-room-chat-message'} key={message.id}><strong>{message.userId === voice.userId ? 'You' : message.name}</strong><p>{message.text}</p><time>{new Date(message.timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time></article>) : <p className="wish-room-chat-empty">Say hello to everyone in the room.</p>}
+                  <div ref={roomChatEndRef} />
+                </div>
+                <form className="wish-room-chat-compose" onSubmit={sendRoomChat}><input value={roomDraft} onChange={(event) => setRoomDraft(event.target.value)} maxLength={2000} placeholder="Message the room…" aria-label="Message the voice room" /><button type="submit" disabled={!roomDraft.trim()} aria-label="Send room message">Send</button></form>
+              </section>
             </aside>
           </div>
           <footer className="wish-voice-controls wish-meeting-controls">
