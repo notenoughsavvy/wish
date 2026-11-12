@@ -112,3 +112,34 @@
  .wish-meeting-screen-preview img,.wish-meeting-screen-preview video { max-height:36vh; }
 }
 @media(prefers-reduced-motion:reduce) { .wish-meeting-rings::before,.wish-meeting-rings::after,.wish-sonar i,.wish-voice-joining { animation:none; } }
+
+/* In-room text chat */
+.wish-meeting-rail { display:flex;flex-direction:column;min-height:0;gap:14px; }
+.wish-meeting-members { flex:0 0 auto;max-height:42%;overflow:auto; }
+.wish-room-chat { display:flex;flex:1;flex-direction:column;min-height:190px;overflow:hidden;border:1px solid #ffffff18;border-radius:14px;background:#111622; }
+.wish-room-chat-heading { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-bottom:1px solid #ffffff14; }
+.wish-room-chat-heading span { color:#aeb8cd;font-size:9px;font-weight:800;letter-spacing:.13em; }
+.wish-room-chat-heading h3 { margin:3px 0 0;color:#fff;font-size:15px; }
+.wish-room-chat-heading>small { color:var(--meeting-muted);font-size:10px; }
+.wish-room-chat-messages { display:flex;flex:1;flex-direction:column;gap:9px;min-height:0;padding:11px;overflow:auto;overscroll-behavior:contain; }
+.wish-room-chat-message { position:relative;align-self:flex-start;max-width:94%;padding:8px 10px 22px;border-radius:12px 12px 12px 4px;background:#252c3d;color:#f4f6fb; }
+.wish-room-chat-message.mine { align-self:flex-end;border-radius:12px 12px 4px 12px;background:#3c69c8; }
+.wish-room-chat-message strong { display:block;margin-bottom:3px;color:#dce5ff;font-size:10px; }
+.wish-room-chat-message p { margin:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap; }
+.wish-room-chat-message time { position:absolute;right:9px;bottom:5px;color:#c4cbe0;font-size:9px; }
+.wish-room-chat-empty { margin:auto;color:var(--meeting-muted);font-size:12px;text-align:center; }
+.wish-room-chat-compose { display:flex;gap:7px;padding:9px;border-top:1px solid #ffffff14; }
+.wish-room-chat-compose input { flex:1;min-width:0;height:38px;padding:0 11px;border:1px solid #ffffff20;border-radius:11px;background:#1b2130;color:white;font:inherit;font-size:12px; }
+.wish-room-chat-compose input::placeholder { color:#aeb8cd; }
+.wish-room-chat-compose button { padding:0 12px;border:0;border-radius:11px;background:#526fd8;color:white;font-weight:700;cursor:pointer; }
+.wish-room-chat-compose button:disabled { opacity:.45;cursor:default; }
+@media(max-width:800px) {
+ .wish-meeting-rail { max-height:42%;min-height:230px;gap:8px; }
+ .wish-meeting-members { max-height:105px;overflow:auto; }
+ .wish-room-chat { flex:1;min-height:120px; }
+ .wish-room-chat-heading { padding:8px 10px; }
+ .wish-room-chat-messages { gap:6px;padding:8px; }
+ .wish-room-chat-message { max-width:88%; }
+ .wish-room-chat-message p { font-size:12px; }
+ .wish-room-chat-compose { padding:7px; }
+}
