@@ -1343,3 +1343,29 @@ html,body,#root { height:100%; overflow:hidden; }
     max-height:calc(100dvh - 144px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
   }
 }
+
+
+/* Keep a public profile photo above the banner where it overlaps the edge. */
+.wish-app .wish-public-profile { isolation:isolate; }
+.wish-app .wish-public-profile-banner {
+  position:relative !important;
+  z-index:0 !important;
+  flex:0 0 clamp(170px,22vw,240px) !important;
+  min-height:0 !important;
+  height:clamp(170px,22vw,240px) !important;
+}
+.wish-app .wish-public-profile-content {
+  position:relative !important;
+  z-index:2 !important;
+}
+.wish-app .wish-public-profile-avatar {
+  position:relative !important;
+  z-index:3 !important;
+  display:block;
+}
+@media (max-width:700px) {
+  .wish-app .wish-public-profile-banner {
+    flex-basis:170px !important;
+    height:170px !important;
+  }
+}
