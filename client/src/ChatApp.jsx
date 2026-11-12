@@ -119,7 +119,13 @@ export default function ChatApp({ user, onLogout }) {
   const [showThemePicker, setShowThemePicker] = useState(false)
   const [selectedFriendId, setSelectedFriendId] = useState(null)
   const selectedFriend = friends.find((friend) => friend._id === selectedFriendId) || null
-  const setSelectedFriend = (friend) => setSelectedFriendId(friend?._id || null)
+  const setSelectedFriend = (friend) => {
+    const friendId = friend?._id || ''
+    setSelectedFriendId(friendId || null)
+    const key = `mainstreamConversationBannerVisibility:${themeUserKey}:${friendId || sharedWishId || 'default'}`
+    const saved = localStorage.getItem(key)
+    setConversationBannerVisibility(saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)))
+  }
   const [messages, setMessages] = useState([])
   const [draft, setDraft] = useState('')
   const [messageFontStyle, setMessageFontStyle] = useState('default')
@@ -179,7 +185,6 @@ export default function ChatApp({ user, onLogout }) {
     }
   }, [notificationOpen])
 
-  /* eslint-disable react-hooks/set-state-in-effect -- GIF search loading follows the picker-triggered async request. */
   useEffect(() => {
     if (!gifPickerOpen) return undefined
     const controller = new AbortController()
@@ -207,7 +212,6 @@ export default function ChatApp({ user, onLogout }) {
     }, gifQuery.trim() ? 300 : 0)
     return () => { window.clearTimeout(timer); controller.abort() }
   }, [gifPickerOpen, gifQuery, token])
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => () => {
     if (audioRecorderRef.current?.state === 'recording') audioRecorderRef.current.stop()
