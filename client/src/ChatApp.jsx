@@ -95,6 +95,7 @@ export default function ChatApp({ user, onLogout }) {
   const [profileUser, setProfileUser] = useState(null)
   const [backgroundThemesEnabled, setBackgroundThemesEnabled] = useState(() => localStorage.getItem(`mainstreamBackgroundThemes:${themeUserKey}`) !== 'false')
   const [glassmorphismEnabled, setGlassmorphismEnabled] = useState(() => localStorage.getItem(`mainstreamGlassmorphism:${themeUserKey}`) !== 'false')
+  const [conversationBannerVisibility, setConversationBannerVisibility] = useState(38)
   const [bannerPositionX, setBannerPositionX] = useState(Number(user?.bannerPositionX ?? 50))
   const [bannerPositionY, setBannerPositionY] = useState(Number(user?.bannerPositionY ?? 50))
   const [bannerZoom, setBannerZoom] = useState(Number(user?.bannerZoom ?? 1))
@@ -158,6 +159,20 @@ export default function ChatApp({ user, onLogout }) {
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
+
+  useEffect(() => {
+    const key = `mainstreamConversationBannerVisibility:${themeUserKey}:${selectedFriend?._id || 'default'}`
+    const saved = localStorage.getItem(key)
+    setConversationBannerVisibility(saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)))
+  }, [selectedFriend?._id, themeUserKey])
+
+  useEffect(() => {
+    if (!selectedFriend) return
+    const current = friends.find((friend) => friend._id === selectedFriend._id)
+    if (current && (current.banner !== selectedFriend.banner || current.bannerPositionX !== selectedFriend.bannerPositionX || current.bannerPositionY !== selectedFriend.bannerPositionY || current.bannerZoom !== selectedFriend.bannerZoom)) {
+      setSelectedFriend(current)
+    }
+  }, [friends, selectedFriend])
 
   useEffect(() => {
     setBannerPositionX(Number(profile.bannerPositionX ?? 50))
@@ -747,6 +762,12 @@ export default function ChatApp({ user, onLogout }) {
     localStorage.setItem(`mainstreamGlassmorphism:${themeUserKey}`, String(enabled))
   }
 
+  function changeConversationBannerVisibility(value) {
+    const visibility = Math.max(0, Math.min(80, Number(value)))
+    setConversationBannerVisibility(visibility)
+    if (selectedFriend?._id) localStorage.setItem(`mainstreamConversationBannerVisibility:${themeUserKey}:${selectedFriend._id}`, String(visibility))
+  }
+
   function changeTheme(themeId) {
     const nextTheme = messageThemes.find((item) => item.id === themeId)
     const currentTheme = messageThemes.find((item) => item.id === messageTheme)
@@ -924,6 +945,9 @@ export default function ChatApp({ user, onLogout }) {
             onBackgroundThemesChange={changeBackgroundThemes}
             glassmorphismEnabled={glassmorphismEnabled}
             onGlassmorphismChange={changeGlassmorphism}
+            friendBannerAvailable={Boolean(selectedFriend?.banner)}
+            conversationBannerVisibility={conversationBannerVisibility}
+            onConversationBannerVisibilityChange={changeConversationBannerVisibility}
           />
           </ThemePickerBoundary>
         )}
@@ -1068,6 +1092,7 @@ export default function ChatApp({ user, onLogout }) {
           </section>
         ) : (
           <section className="wish-chat-area">
+            {selectedFriend?.banner && <div className="wish-conversation-banner" aria-hidden="true" style={{ '--conversation-banner-opacity': conversationBannerVisibility / 100 }}><img src={imageUrl(selectedFriend.banner)} style={bannerImageStyle(selectedFriend)} alt="" /></div>}
             {selectedFriend ? (
               <>
                 <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={`View ${selectedFriend.name}'s profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
