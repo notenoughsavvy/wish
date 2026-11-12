@@ -19,14 +19,14 @@ function imageUrl(path) {
 }
 
 function profileBannerStyle(person) {
-  return person?.banner ? undefined : { backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
+  return person?.banner ? { '--profile-banner-image': `url(\"${imageUrl(person.banner)}\")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
 }
 
 function bannerImageStyle(person) {
   const x = Number.isFinite(Number(person?.bannerPositionX)) ? Number(person.bannerPositionX) : 50
   const y = Number.isFinite(Number(person?.bannerPositionY)) ? Number(person.bannerPositionY) : 50
-  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 1
-  return { objectPosition: `${x}% ${y}%`, transform: `scale(${zoom})` }
+  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 0.78
+  return { objectPosition: `${x}% ${y}%`, objectFit: zoom < 1 ? 'contain' : 'cover', transform: `scale(${zoom})` }
 }
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
 const MESSAGE_FONT_STYLES = {
@@ -177,7 +177,7 @@ export default function ChatApp({ user, onLogout }) {
   useEffect(() => {
     setBannerPositionX(Number(profile.bannerPositionX ?? 50))
     setBannerPositionY(Number(profile.bannerPositionY ?? 50))
-    setBannerZoom(Number(profile.bannerZoom ?? 1))
+    setBannerZoom(Number(profile.bannerZoom ?? 0.78))
   }, [profile.bannerPositionX, profile.bannerPositionY, profile.bannerZoom])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
@@ -536,7 +536,7 @@ export default function ChatApp({ user, onLogout }) {
       setProfile(data.user)
       setBannerPositionX(50)
       setBannerPositionY(50)
-      setBannerZoom(1)
+      setBannerZoom(0.78)
       localStorage.setItem('wishUser', JSON.stringify(data.user))
       setNotice('Your banner has been updated!')
     } catch (uploadError) {
@@ -973,7 +973,7 @@ export default function ChatApp({ user, onLogout }) {
               <div className="wish-banner-editor">
                 <label>Profile banner</label>
                 <div className="wish-banner-preview" style={profileBannerStyle(profile)}>
-                  {profile.banner && <img src={imageUrl(profile.banner)} style={bannerImageStyle({ ...profile, bannerPositionX, bannerPositionY, bannerZoom })} alt="" />}
+                  {profile.banner && <img className="wish-banner-subject" src={imageUrl(profile.banner)} style={bannerImageStyle({ ...profile, bannerPositionX, bannerPositionY, bannerZoom })} alt="" />}
                   <span>{profile.banner ? 'Preview your banner crop' : 'Choose a banner image for your profile'}</span>
                 </div>
                 <label className="wish-upload-button">Change banner<input ref={bannerInputRef} type="file" accept="image/*" onChange={uploadBanner} hidden /></label>
@@ -981,7 +981,7 @@ export default function ChatApp({ user, onLogout }) {
                 {profile.banner && <div className="wish-banner-crop-controls">
                   <label>Horizontal focus <input aria-label="Banner horizontal focus" type="range" min="0" max="100" value={bannerPositionX} onChange={(event) => setBannerPositionX(Number(event.target.value))} /></label>
                   <label>Vertical focus <input aria-label="Banner vertical focus" type="range" min="0" max="100" value={bannerPositionY} onChange={(event) => setBannerPositionY(Number(event.target.value))} /></label>
-                  <label>Zoom <input aria-label="Banner zoom" type="range" min="1" max="2.4" step="0.05" value={bannerZoom} onChange={(event) => setBannerZoom(Number(event.target.value))} /></label>
+                  <label>Zoom <input aria-label="Banner zoom" type="range" min="0.45" max="2.4" step="0.05" value={bannerZoom} onChange={(event) => setBannerZoom(Number(event.target.value))} /></label>
                   <button type="button" className="wish-save" disabled={saving} onClick={saveBannerCrop}>{saving ? 'Saving…' : 'Save banner framing'}</button>
                 </div>}
               </div>
@@ -1012,7 +1012,7 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-profile-view">
             <button className="wish-profile-back" type="button" onClick={() => navigateTo('messages')}>← Back to messages</button>
             <article className="wish-public-profile">
-              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`}>{profileUser.banner && <img src={imageUrl(profileUser.banner)} style={bannerImageStyle(profileUser)} alt="" />}</div>
+              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`}>{profileUser.banner && <img className="wish-banner-subject" src={imageUrl(profileUser.banner)} style={bannerImageStyle(profileUser)} alt="" />}</div>
               <div className="wish-public-profile-content">
                 <Avatar person={profileUser} className="wish-public-profile-avatar" />
                 <div className="wish-public-profile-heading">
