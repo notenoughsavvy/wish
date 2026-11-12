@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-function VoiceVideo({ stream, muted = false }) {
+export function VoiceVideo({ stream, muted = false }) {
   const videoRef = useRef(null)
   useEffect(() => {
     const video = videoRef.current
@@ -8,18 +8,6 @@ function VoiceVideo({ stream, muted = false }) {
     return () => { if (video) video.srcObject = null }
   }, [stream])
   return <video ref={videoRef} className="wish-voice-video" autoPlay playsInline muted={muted} aria-label={muted ? 'Your camera or screen preview' : 'Friend camera or shared screen'} />
-}
-
-function RemoteAudio({ stream }) {
-  const audioRef = useRef(null)
-  useEffect(() => {
-    const audio = audioRef.current
-    if (!audio) return
-    audio.srcObject = stream
-    audio.play().catch(() => {})
-    return () => { audio.pause(); audio.srcObject = null }
-  }, [stream])
-  return <audio ref={audioRef} autoPlay playsInline controls aria-label="Voice from room participant" />
 }
 
 export default function VoicePanel({ voice }) {
@@ -76,7 +64,6 @@ export default function VoicePanel({ voice }) {
               const hasLiveVideo = stream?.getVideoTracks().some((track) => track.readyState === 'live')
               return <div className="wish-voice-person" key={person.userId}>
                 {hasLiveVideo ? <VoiceVideo stream={stream} muted /> : <span className="wish-voice-avatar">{person.name?.charAt(0)?.toUpperCase() || 'W'}</span>}
-                {!isSelf && stream?.getAudioTracks().length > 0 && <RemoteAudio stream={stream} />}
                 <span className="wish-voice-person-details"><strong>{person.name}{isSelf ? ' (you)' : ''}</strong><small>{isSelf && voice.sharingScreen ? '🖥 Sharing your screen' : hasLiveVideo ? (isSelf ? '📷 Camera on' : '📷 Camera or screen on') : !person.hasMic ? '🎧 No mic · listening only' : person.muted ? '🔇 Mic muted' : '🎙 Mic ready'}</small></span>
                 {voice.remoteStreams[person.userId] && <span className="wish-speaking-indicator" title="Voice connected">♫</span>}
               </div>
