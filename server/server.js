@@ -11,7 +11,6 @@ require('dotenv').config({ path: path.join(__dirname, '.env') })
 
 const app = require('./app')
 const server = http.createServer(app)
-app.set('io', io)
 const User = require('./models/User')
 const Message = require('./models/Message')
 const CalendarEvent = require('./models/CalendarEvent')
@@ -250,6 +249,12 @@ io.on('connection', (socket) => {
       return acknowledge({ error: 'There are too many active voice rooms. Try again later.' })
     }
 
+    let group = null
+    if (groupId) {
+      if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
+      group = await Group.findOne({ _id: groupId, 'members.userId': socket.userId }).select('_id members name')
+      if (!group) return acknowledge({ error: 'Only group members can start a group call.' })
+    }
     let group = null
     if (groupId) {
       if (!mongoose.isValidObjectId(groupId)) return acknowledge({ error: 'Choose a valid group.' })
