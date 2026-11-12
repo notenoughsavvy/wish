@@ -106,7 +106,7 @@ router.post('/avatar', protect, upload.single('avatar'), async (req, res) => {
   }
 })
 
-// SEARCH USERS BY GMAIL OR WISH ID
+// SEARCH USERS BY GMAIL OR Mainstream ID
 router.get('/search', protect, async (req, res) => {
   try {
     const q = typeof req.query.q === 'string'
@@ -142,7 +142,7 @@ router.post('/friends/request', protect, async (req, res) => {
       : ''
 
     if (!identifier) {
-      return res.status(400).json({ message: 'Enter a Gmail or WISH ID' })
+      return res.status(400).json({ message: 'Enter a Gmail or Mainstream ID' })
     }
 
     const cleanIdentifier = identifier
