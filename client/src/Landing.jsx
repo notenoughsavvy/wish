@@ -1,6 +1,8 @@
 import './Landing.css'
 
 const releasesUrl = 'https://github.com/notenoughsavvy/wish/releases'
+const androidDownloadUrl = 'https://github.com/notenoughsavvy/wish/releases/download/mainstream-android-23401b81-43208547970/Mainstream-Android.apk'
+const desktopDownloadUrl = 'https://github.com/notenoughsavvy/wish/releases/download/mainstream-desktop/Mainstream-Desktop-Setup.exe'
 
 function AppPreview() {
   return <div className="landing-preview">
@@ -42,7 +44,7 @@ export default function LandingPage({ onSignIn, onGetStarted }) {
     </section>
 
     <section className="landing-download" id="download"><span className="landing-kicker">TAKE MAINSTREAM WITH YOU</span><h2>Choose your way to connect.</h2><p>Install Mainstream on Android or Windows. Sign in with your account to get started.</p>
-      <div className="landing-download-grid"><article><span>◉</span><div><h3>Android app</h3><p>Install the latest Mainstream APK.</p></div><a href={releasesUrl} target="_blank" rel="noreferrer">Get Android app ↗</a></article><article><span>▣</span><div><h3>Windows desktop</h3><p>Get the installable Mainstream desktop app.</p></div><a href={releasesUrl} target="_blank" rel="noreferrer">Get Windows app ↗</a></article></div>
+      <div className="landing-download-grid"><article><span>◉</span><div><h3>Android app</h3><p>Install the latest Mainstream APK.</p></div><a href={androidDownloadUrl}>Get Android app ↗</a></article><article><span>▣</span><div><h3>Windows desktop</h3><p>Get the installable Mainstream desktop app.</p></div><a href={desktopDownloadUrl}>Get Windows app ↗</a></article></div>
       <a className="landing-all-releases" href={releasesUrl} target="_blank" rel="noreferrer">See all Mainstream downloads</a>
     </section>
 
