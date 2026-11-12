@@ -7,6 +7,7 @@ const messageSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  groupId: { type: mongoose.Schema.Types.ObjectId, ref: 'Group', default: null },
   chatId: {
     type: String,
     required: true,
