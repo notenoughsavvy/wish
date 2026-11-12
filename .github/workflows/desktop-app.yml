@@ -1,0 +1,48 @@
+name: Build Mainstream Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - "client/src/Landing.*"
+      - "client/src/App.jsx"
+      - "client/public/mainstream-mark.svg"
+      - ".github/workflows/desktop-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+          cache: npm
+          cache-dependency-path: desktop/package.json
+      - name: Install desktop build tools
+        run: npm install --prefix desktop --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run dist --prefix desktop
+      - name: Publish desktop download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          tag="mainstream-desktop"
+          if gh release view "$tag" --repo notenoughsavvy/wish >/dev/null 2>&1; then
+            gh release upload "$tag" desktop/dist/Mainstream-Desktop-Setup.exe --clobber --repo notenoughsavvy/wish
+          else
+            gh release create "$tag" desktop/dist/Mainstream-Desktop-Setup.exe \
+              --repo notenoughsavvy/wish \
+              --title "Mainstream for Windows" \
+              --notes "Install the Mainstream desktop app. It opens the live Mainstream service." \
+              --latest=false
+          fi
