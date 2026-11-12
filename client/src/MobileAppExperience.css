@@ -1,0 +1,101 @@
+.mainstream-opening { position:fixed;z-index:30000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#342b72 0,#19163b 36%,#101323 100%);color:white;font-family:'Manrope','DM Sans',sans-serif;animation:mainstream-opening-in .3s ease-out; }
+.mainstream-opening-mark { position:relative;z-index:1;display:grid;place-items:center;width:76px;height:76px;border:1px solid #ffffff45;border-radius:24px;background:#ffffff12;box-shadow:0 12px 48px #05061288; }
+.mainstream-opening-mark img { width:48px;height:48px;object-fit:contain; }
+.mainstream-opening-rings { position:absolute;top:calc(50% - 115px);left:50%;width:170px;height:170px;transform:translateX(-50%); }
+.mainstream-opening-rings i { position:absolute;inset:0;border:2px solid #e9e4ffbb;border-radius:50%;animation:mainstream-opening-pulse 2.3s ease-out infinite; }
+.mainstream-opening-rings i:nth-child(2) { animation-delay:.76s; }
+.mainstream-opening-rings i:nth-child(3) { animation-delay:1.52s; }
+.mainstream-opening>strong { z-index:1;margin-top:16px;font-size:23px;letter-spacing:.12em; }
+.mainstream-opening>small { z-index:1;color:#c0bddb;font-size:12px;letter-spacing:.04em; }
+@keyframes mainstream-opening-in { from{opacity:0}to{opacity:1} }
+@keyframes mainstream-opening-pulse { 0%{transform:scale(.3);opacity:0}20%{opacity:.7}100%{transform:scale(1.35);opacity:0} }
+@media(prefers-reduced-motion:reduce) { .mainstream-opening,.mainstream-opening-rings i { animation:none; } }
+
+.wish-app[data-view="messages"] .wish-wallpaper-stack { display:none !important; }
+
+@media(max-width:700px) {
+  body:has(.wish-app) { min-width:320px;overflow:hidden;background:#f7f8fa; }
+  .wish-app { width:100vw !important;height:100dvh !important;min-height:0 !important;overflow:hidden !important;background:#f7f8fa !important;color:#18212b !important; }
+  .wish-app .wish-wallpaper-stack { display:none !important; }
+  .wish-app .wish-main { display:flex !important;flex-direction:column !important;width:100% !important;height:100dvh !important;min-height:0 !important;margin:0 !important;padding:env(safe-area-inset-top,0px) 0 calc(64px + env(safe-area-inset-bottom,0px)) !important;overflow:hidden !important;background:#f7f8fa !important; }
+  .wish-app .wish-header { position:relative !important;z-index:3 !important;display:flex !important;flex:0 0 auto !important;min-height:70px !important;align-items:center !important;margin:0 !important;padding:12px 17px !important;border:0 !important;border-bottom:1px solid #edf0f2 !important;border-radius:0 !important;background:#fff !important;box-shadow:none !important; }
+  .wish-app .wish-header .wish-eyebrow,.wish-app .wish-header>div:first-child>p { display:none !important; }
+  .wish-app .wish-header h2 { margin:0 !important;color:#17212b !important;font-size:26px !important;letter-spacing:-.04em !important; }
+  .wish-app .wish-header-actions { gap:6px !important; }
+  .wish-app .wish-header-actions>* { min-height:38px !important;padding:7px 9px !important;font-size:12px !important; }
+  .wish-app .wish-header-actions .wish-theme-trigger { display:none !important; }
+  .wish-app .wish-header-actions .wish-profile-button { min-width:38px !important;width:38px !important;overflow:hidden !important;padding:0 !important;font-size:0 !important; }
+  .wish-app .wish-header-actions .wish-profile-button::after { content:"•••";font-size:19px !important;letter-spacing:1px; }
+  .wish-app .wish-mobile-friend-strip { display:flex !important;flex:0 0 auto !important;gap:14px !important;margin:0 !important;padding:13px 16px 12px !important;overflow-x:auto !important;border-bottom:1px solid #edf0f2 !important;background:#fff !important;scrollbar-width:none; }
+  .wish-app .wish-mobile-friend-strip::-webkit-scrollbar { display:none; }
+  .wish-app .wish-mobile-friend-strip>button { position:relative !important;display:flex !important;flex:0 0 56px !important;flex-direction:column !important;align-items:center !important;gap:6px !important;padding:0 !important;border:0 !important;background:transparent !important;color:#556271 !important;font-size:11px !important; }
+  .wish-app .wish-mobile-friend-strip .wish-avatar { width:48px !important;height:48px !important;border:2px solid #fff !important;box-shadow:0 0 0 1px #e4e8ed !important; }
+  .wish-app .wish-mobile-friend-strip>button.selected .wish-avatar { box-shadow:0 0 0 2px #1685ea !important; }
+  .wish-app .wish-mobile-friend-strip>button>span:last-of-type { max-width:58px !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important; }
+  .wish-app .wish-mobile-friend-strip>button>i { position:absolute;top:-3px;right:1px;display:grid;min-width:16px;height:16px;place-items:center;border-radius:12px;background:#1685ea;color:#fff;font-size:9px;font-style:normal; }
+  .wish-app .wish-sidebar { position:fixed !important;z-index:50 !important;inset:auto 0 0 !important;display:block !important;width:100% !important;height:calc(64px + env(safe-area-inset-bottom,0px)) !important;min-height:0 !important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px)) !important;border:0 !important;border-top:1px solid #e7e9ec !important;border-radius:18px 18px 0 0 !important;background:rgba(255,255,255,.98) !important;box-shadow:0 -8px 28px #17253612 !important;backdrop-filter:blur(18px); }
+  .wish-app .wish-brand,.wish-app .wish-sidebar-heading,.wish-app .wish-message-inbox-tools,.wish-app .wish-sidebar-friend-list,.wish-app .wish-sidebar-group-list,.wish-app .wish-empty-sidebar,.wish-app .wish-menu>.wish-label,.wish-app .wish-account-card { display:none !important; }
+  .wish-app .wish-menu { display:flex !important;flex-flow:row nowrap !important;justify-content:space-around !important;align-items:center !important;gap:4px !important;width:100% !important;height:100% !important;overflow:hidden !important;padding:0 !important; }
+  .wish-app .wish-menu-item { display:flex !important;flex:1 1 0 !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:3px !important;min-width:0 !important;min-height:48px !important;padding:5px 2px !important;border:0 !important;border-radius:13px !important;background:transparent !important;color:#65717e !important;font-size:10px !important;line-height:1.1 !important;text-align:center !important;white-space:nowrap !important; }
+  .wish-app .wish-menu-item>span:first-child { font-size:19px !important;line-height:1 !important; }
+  .wish-app .wish-menu-item.active { background:#eef5fb !important;color:#087fe5 !important; }
+  .wish-app .wish-menu-item .wish-count { position:absolute !important;margin:0 0 0 30px !important;min-width:15px !important;height:15px !important;padding:1px 4px !important;font-size:9px !important; }
+  .wish-app .wish-inbox-view { display:flex !important;flex-direction:column !important;width:100% !important;max-width:none !important;height:100% !important;min-height:0 !important;gap:10px !important;padding:12px 15px 10px !important;background:#fff !important; }
+  .wish-app .wish-inbox-search-row { flex:0 0 auto !important;gap:8px !important; }
+  .wish-app .wish-inbox-search-row input { height:43px !important;padding:0 15px !important;border:0 !important;border-radius:23px !important;background:#f1f2f4 !important;color:#202b36 !important;font-size:14px !important; }
+  .wish-app .wish-inbox-search-row>button { flex:0 0 42px !important;height:42px !important;border-radius:50% !important;background:#f1f2f4 !important;color:#263746 !important;font-size:23px !important; }
+  .wish-app .wish-inbox-filter-row { display:flex !important;flex:0 0 auto !important;gap:7px !important;overflow-x:auto !important;padding:1px 0 5px !important;scrollbar-width:none; }
+  .wish-app .wish-inbox-filter-row button { flex:0 0 auto !important;min-height:32px !important;padding:6px 14px !important;border:1px solid #e1e4e8 !important;border-radius:18px !important;background:#fff !important;color:#33404d !important;font-size:12px !important; }
+  .wish-app .wish-inbox-filter-row button[aria-selected="true"] { border-color:#1685ea !important;background:#1685ea !important;color:#fff !important; }
+  .wish-app .wish-inbox-conversations { flex:1 1 auto !important;min-height:0 !important;overflow-x:hidden !important;overflow-y:auto !important;padding-bottom:10px !important; }
+  .wish-app .wish-inbox-conversation { display:flex !important;min-height:76px !important;gap:12px !important;padding:9px 3px !important;border-bottom:1px solid #eef0f2 !important;border-radius:0 !important;background:#fff !important; }
+  .wish-app .wish-inbox-conversation>.wish-avatar,.wish-app .wish-inbox-conversation>.wish-group-avatar { width:52px !important;height:52px !important;flex:0 0 52px !important; }
+  .wish-app .wish-inbox-conversation-copy strong { color:#17212b !important;font-size:15px !important; }
+  .wish-app .wish-inbox-conversation-copy small { color:#687482 !important;font-size:13px !important; }
+  .wish-app.chat-open .wish-main { padding-bottom:0 !important; }
+  .wish-app.chat-open .wish-sidebar,.wish-app.chat-open .wish-mobile-friend-strip { display:none !important; }
+  .wish-app.chat-open .wish-chat-area { display:flex !important;flex:1 1 auto !important;width:100% !important;height:auto !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:#fff !important; }
+  .wish-app.chat-open .wish-conversation-heading { min-height:64px !important;gap:9px !important;margin:0 !important;padding:8px 12px !important;border-bottom:1px solid #eceef0 !important;background:#fff !important;box-shadow:0 3px 12px #17253608 !important; }
+  .wish-app.chat-open .wish-chat-back { width:38px !important;height:38px !important;flex:0 0 38px !important;border:0 !important;border-radius:50% !important;background:#f2f3f5 !important;color:#263746 !important; }
+  .wish-app.chat-open .wish-conversation-heading .wish-avatar { width:42px !important;height:42px !important;flex:0 0 42px !important; }
+  .wish-app.chat-open .wish-conversation-title strong { color:#18212b !important;font-size:15px !important; }
+  .wish-app.chat-open .wish-conversation-title span,.wish-app.chat-open .wish-conversation-title small { color:#687482 !important;font-size:11px !important; }
+  .wish-app.chat-open .wish-messages { flex:1 1 auto !important;min-height:0 !important;padding:18px 14px !important;background:#fff !important; }
+  .wish-app.chat-open .wish-message { max-width:min(84%,430px) !important;margin:6px 0 !important;padding:12px 14px !important;border:0 !important;border-radius:18px !important;box-shadow:none !important;font-size:14px !important;line-height:1.48 !important; }
+  .wish-app.chat-open .wish-message.theirs { border-bottom-left-radius:6px !important;background:#f1f2f4 !important;color:#202a34 !important; }
+  .wish-app.chat-open .wish-message.mine { border-bottom-right-radius:6px !important;background:#1685ea !important;color:#fff !important; }
+  .wish-app.chat-open .wish-message>span,.wish-app.chat-open .wish-message time { color:inherit !important;opacity:.72 !important;font-size:10px !important; }
+  .wish-app.chat-open .wish-message p { margin:5px 0 2px !important;color:inherit !important;overflow-wrap:anywhere !important; }
+  .wish-app.chat-open .wish-message-composer-tools { display:flex !important;flex:0 0 auto !important;flex-wrap:nowrap !important;gap:7px !important;padding:8px 12px 5px !important;overflow-x:auto !important;background:#fff !important;scrollbar-width:none; }
+  .wish-app.chat-open .wish-message-composer-tools button,.wish-app.chat-open .wish-message-composer-tools select { flex:0 0 auto !important;min-height:38px !important;padding:7px 12px !important;border:1px solid #e5e8eb !important;border-radius:20px !important;background:#f8f9fa !important;color:#283746 !important;font-size:12px !important; }
+  .wish-app.chat-open .wish-message-form { flex:0 0 auto !important;gap:8px !important;margin:5px 12px calc(10px + env(safe-area-inset-bottom,0px)) !important;padding:6px !important;border:0 !important;border-radius:24px !important;background:#f2f3f5 !important; }
+  .wish-app.chat-open .wish-message-form input { min-width:0 !important;min-height:44px !important;padding:9px 12px !important;border:0 !important;border-radius:22px !important;background:transparent !important;color:#202a34 !important;font-size:14px !important; }
+  .wish-app.chat-open .wish-message-form input::placeholder { color:#7c8792 !important; }
+  .wish-app.chat-open .wish-message-form button { min-height:44px !important;padding:0 15px !important;border:0 !important;border-radius:50% !important;background:#087fe5 !important;color:#fff !important;font-size:0 !important; }
+  .wish-app.chat-open .wish-message-form button::after { content:"➤";font-size:17px !important; }
+  .wish-app .wish-calendar { display:flex !important;flex-direction:column !important;gap:14px !important;width:100% !important;height:100% !important;min-height:0 !important;margin:0 !important;padding:18px 15px 25px !important;overflow:auto !important;border:0 !important;border-radius:0 !important;background:#17192f !important;color:#f8f7ff !important; }
+  .wish-app .wish-calendar-topline { display:flex !important;flex:0 0 auto !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;margin:0 !important; }
+  .wish-app .wish-calendar-topline h2 { margin:4px 0 !important;color:#fff !important;font-size:27px !important; }
+  .wish-app .wish-calendar-topline p { display:none !important; }
+  .wish-app .wish-calendar-topline .wish-cal-kicker { color:#a9a3c7 !important; }
+  .wish-app .wish-calendar-controls { gap:7px !important; }
+  .wish-app .wish-cal-theme-button { display:none !important; }
+  .wish-app .wish-calendar-topline .wish-cal-add { min-height:39px !important;padding:8px 12px !important;border-radius:13px !important; }
+  .wish-app .wish-calendar-layout { display:flex !important;flex:1 0 auto !important;flex-direction:column !important;gap:12px !important;min-height:0 !important; }
+  .wish-app .wish-calendar-board { display:flex !important;flex:0 0 auto !important;flex-direction:column !important;gap:12px !important;width:100% !important;min-width:0 !important;padding:13px !important;border:1px solid #34364e !important;border-radius:18px !important;background:#20223d !important;color:#f6f5ff !important;box-shadow:none !important; }
+  .wish-app .wish-calendar-month { display:flex !important;flex:0 0 auto !important;align-items:center !important;gap:7px !important; }
+  .wish-app .wish-calendar-month h3 { flex:1 !important;color:#f8f7ff !important;font-size:16px !important;text-align:center !important; }
+  .wish-app .wish-calendar-month>button { min-width:35px !important;height:35px !important;border:1px solid #3b3d57 !important;border-radius:11px !important;background:#1b1d35 !important;color:#f6f5ff !important; }
+  .wish-app .wish-calendar-month .wish-cal-today { min-width:48px !important;font-size:11px !important; }
+  .wish-app .wish-calendar-grid,.wish-app .wish-calendar-legend { display:none !important; }
+  .wish-app .wish-calendar-agenda { flex:1 0 auto !important;width:100% !important;min-width:0 !important;min-height:190px !important;padding:16px !important;border:1px solid #34364e !important;border-radius:18px !important;background:#20223d !important;color:#f6f5ff !important;box-shadow:none !important; }
+  .wish-app .wish-calendar-agenda h3 { margin:5px 0 12px !important;color:#fff !important;font-size:17px !important; }
+  .wish-app .wish-calendar-agenda .wish-cal-kicker { color:#aaa4ca !important; }
+  .wish-app .wish-cal-empty { padding:18px 0 !important;color:#aaabc2 !important; }
+  .wish-app .wish-cal-event { display:grid !important;grid-template-columns:65px minmax(0,1fr) !important;gap:4px 10px !important;width:100% !important;margin:8px 0 !important;padding:12px !important;border:1px solid #373b59 !important;border-radius:14px !important;background:#292d4b !important;color:#fff !important;text-align:left !important; }
+  .wish-app .wish-cal-event time { grid-row:span 2 !important;align-self:center !important;color:#c0b4ff !important;font-size:12px !important; }
+  .wish-app .wish-cal-event strong { color:#fff !important;font-size:13px !important; }
+  .wish-app .wish-cal-event small { color:#b3b5cb !important;font-size:11px !important; }
+  .wish-app .wish-cal-event.selected { border-color:#a78bfa !important;background:#39345f !important; }
+  .wish-app .wish-cal-event-detail { margin-top:12px !important;padding:14px !important;border:1px solid #3a3c5a !important;border-radius:14px !important;background:#191c33 !important;color:#f8f7ff !important; }
+}
