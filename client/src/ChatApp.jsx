@@ -565,8 +565,9 @@ export default function ChatApp({ user, onLogout }) {
       } else if (channel === 'whatsapp') {
         window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer')
       } else if (channel === 'discord') {
+        const discordWindow = window.open('https://discord.com/channels/@me', '_blank', 'noopener,noreferrer')
         await navigator.clipboard.writeText(message)
-        window.open('https://discord.com/channels/@me', '_blank', 'noopener,noreferrer')
+        if (!discordWindow) throw new Error('Discord could not be opened')
         setNotice('Invite copied. Paste it into a Discord chat.')
       }
     } catch {
