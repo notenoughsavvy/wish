@@ -57,7 +57,7 @@ router.get('/me', protect, (req, res) => {
 // UPDATE PROFILE
 router.patch('/me', protect, async (req, res) => {
   try {
-    const { name, bio } = req.body
+    const { name, bio, bannerPositionX, bannerPositionY, bannerZoom } = req.body
 
     if (name !== undefined) {
       if (!name.trim()) {
@@ -71,6 +71,17 @@ router.patch('/me', protect, async (req, res) => {
         return res.status(400).json({ message: 'Bio must be under 160 characters' })
       }
       req.user.bio = bio.trim()
+    }
+
+    for (const [field, value, min, max] of [
+      ['bannerPositionX', bannerPositionX, 0, 100],
+      ['bannerPositionY', bannerPositionY, 0, 100],
+      ['bannerZoom', bannerZoom, 1, 2.4],
+    ]) {
+      if (value === undefined) continue
+      const number = Number(value)
+      if (!Number.isFinite(number)) return res.status(400).json({ message: 'Banner crop settings must be numbers' })
+      req.user[field] = Math.max(min, Math.min(max, number))
     }
 
     await req.user.save()
@@ -111,6 +122,9 @@ router.post('/banner', protect, upload.single('banner'), async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ message: 'Please select an image' })
     req.user.banner = `/uploads/${req.file.filename}`
+    req.user.bannerPositionX = 50
+    req.user.bannerPositionY = 50
+    req.user.bannerZoom = 1
     await req.user.save()
     res.json({ message: 'Profile banner updated!', banner: req.user.banner, user: req.user })
   } catch (error) {
