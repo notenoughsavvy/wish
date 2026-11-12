@@ -70,7 +70,7 @@ async function watchGameFps(game) {
       pending = lines.pop() || ''
       for (const line of lines) {
         const columns = line.split(',').map((value) => value.trim())
-        if (frameColumn < 0) { frameColumn = columns.indexOf('MsBetweenPresents'); continue }
+        if (frameColumn < 0) { frameColumn = columns.findIndex((value) => value.toLowerCase() === 'msbetweenpresents'); continue }
         const frameMs = Number(columns[frameColumn])
         if (Number.isFinite(frameMs) && frameMs > 0.5 && frameMs < 1000) {
           frameTimes.push(frameMs)
