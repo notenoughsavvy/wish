@@ -33,7 +33,7 @@ const storage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     const extension = path.extname(file.originalname)
-    cb(null, `${req.user._id}-${Date.now()}${extension}`)
+    cb(null, `${req.user._id}-${file.fieldname}-${Date.now()}${extension}`)
   }
 })
 
@@ -106,6 +106,19 @@ router.post('/avatar', protect, upload.single('avatar'), async (req, res) => {
   }
 })
 
+// UPLOAD PROFILE BANNER
+router.post('/banner', protect, upload.single('banner'), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ message: 'Please select an image' })
+    req.user.banner = `/uploads/${req.file.filename}`
+    await req.user.save()
+    res.json({ message: 'Profile banner updated!', banner: req.user.banner, user: req.user })
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: 'Banner upload failed' })
+  }
+})
+
 // SEARCH USERS BY GMAIL OR Mainstream ID
 router.get('/search', protect, async (req, res) => {
   try {
@@ -125,7 +138,7 @@ router.get('/search', protect, async (req, res) => {
         { wishId: query },
         { name: query }
       ]
-    }).select('name email wishId avatar bio').limit(20)
+    }).select('name email wishId avatar bio banner').limit(20)
 
     res.json({ users })
   } catch (error) {
@@ -278,7 +291,7 @@ router.patch('/friends/requests/:id', protect, async (req, res) => {
 router.get('/friends', protect, async (req, res) => {
   try {
     const user = await User.findById(req.user._id)
-      .populate('friends', 'name email wishId avatar bio')
+      .populate('friends', 'name email wishId avatar bio banner')
 
     res.json({ friends: user.friends })
   } catch (error) {
