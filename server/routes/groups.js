@@ -58,6 +58,21 @@ router.post('/', async (req, res) => {
   }
 })
 
+router.get('/:groupId/messages', async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.groupId)) return res.status(400).json({ message: 'Choose a valid group.' })
+    const group = await Group.findOne({ _id: req.params.groupId, 'members.userId': req.user._id })
+    if (!group) return res.status(403).json({ message: 'You are not a member of this group.' })
+    const Message = require('../models/Message')
+    const messages = await Message.find({ chatId: `group:${group._id}` }).sort({ createdAt: -1 }).limit(100).lean()
+    const senders = await User.find({ _id: { $in: [...new Set(messages.map((item) => item.senderId))] } }).select('name').lean()
+    const names = Object.fromEntries(senders.map((person) => [person._id.toString(), person.name]))
+    return res.json({ messages: messages.reverse().map((item) => ({ ...item, id: item._id.toString(), senderName: names[item.senderId] || 'Group member' })), group: await presentGroup(group, req.user._id) })
+  } catch (error) {
+    return res.status(500).json({ message: 'Could not load group messages.' })
+  }
+})
+
 router.post('/:groupId/invitations', async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.groupId) || !mongoose.isValidObjectId(req.body.userId)) return res.status(400).json({ message: 'Choose a valid friend.' })
