@@ -19,14 +19,14 @@ function imageUrl(path) {
 }
 
 function profileBannerStyle(person) {
-  return person?.banner ? undefined : { backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
+  return person?.banner ? { '--profile-banner-image': `url(\"${imageUrl(person.banner)}\")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
 }
 
 function bannerImageStyle(person) {
   const x = Number.isFinite(Number(person?.bannerPositionX)) ? Number(person.bannerPositionX) : 50
   const y = Number.isFinite(Number(person?.bannerPositionY)) ? Number(person.bannerPositionY) : 50
-  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 1
-  return { objectPosition: `${x}% ${y}%`, transform: `scale(${zoom})` }
+  const zoom = Number.isFinite(Number(person?.bannerZoom)) ? Number(person.bannerZoom) : 0.8
+  return { objectPosition: `${x}% ${y}%`, objectFit: zoom < 1 ? 'contain' : 'cover', transform: `scale(${zoom})` }
 }
 const EmojiPicker = lazy(() => import('emoji-picker-react'))
 const MESSAGE_FONT_STYLES = {
@@ -95,6 +95,7 @@ export default function ChatApp({ user, onLogout }) {
   const [profileUser, setProfileUser] = useState(null)
   const [backgroundThemesEnabled, setBackgroundThemesEnabled] = useState(() => localStorage.getItem(`mainstreamBackgroundThemes:${themeUserKey}`) !== 'false')
   const [glassmorphismEnabled, setGlassmorphismEnabled] = useState(() => localStorage.getItem(`mainstreamGlassmorphism:${themeUserKey}`) !== 'false')
+  const [conversationBannerVisibility, setConversationBannerVisibility] = useState(38)
   const [bannerPositionX, setBannerPositionX] = useState(Number(user?.bannerPositionX ?? 50))
   const [bannerPositionY, setBannerPositionY] = useState(Number(user?.bannerPositionY ?? 50))
   const [bannerZoom, setBannerZoom] = useState(Number(user?.bannerZoom ?? 1))
@@ -160,9 +161,23 @@ export default function ChatApp({ user, onLogout }) {
   useEffect(() => { friendsRef.current = friends }, [friends])
 
   useEffect(() => {
+    const key = `mainstreamConversationBannerVisibility:${themeUserKey}:${selectedFriend?._id || 'default'}`
+    const saved = localStorage.getItem(key)
+    setConversationBannerVisibility(saved === null ? 38 : Math.max(0, Math.min(80, Number(saved) || 0)))
+  }, [selectedFriend?._id, themeUserKey])
+
+  useEffect(() => {
+    if (!selectedFriend) return
+    const current = friends.find((friend) => friend._id === selectedFriend._id)
+    if (current && (current.banner !== selectedFriend.banner || current.bannerPositionX !== selectedFriend.bannerPositionX || current.bannerPositionY !== selectedFriend.bannerPositionY || current.bannerZoom !== selectedFriend.bannerZoom)) {
+      setSelectedFriend(current)
+    }
+  }, [friends, selectedFriend])
+
+  useEffect(() => {
     setBannerPositionX(Number(profile.bannerPositionX ?? 50))
     setBannerPositionY(Number(profile.bannerPositionY ?? 50))
-    setBannerZoom(Number(profile.bannerZoom ?? 1))
+    setBannerZoom(Number(profile.bannerZoom ?? 0.8))
   }, [profile.bannerPositionX, profile.bannerPositionY, profile.bannerZoom])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
@@ -521,7 +536,7 @@ export default function ChatApp({ user, onLogout }) {
       setProfile(data.user)
       setBannerPositionX(50)
       setBannerPositionY(50)
-      setBannerZoom(1)
+      setBannerZoom(0.8)
       localStorage.setItem('wishUser', JSON.stringify(data.user))
       setNotice('Your banner has been updated!')
     } catch (uploadError) {
@@ -747,6 +762,12 @@ export default function ChatApp({ user, onLogout }) {
     localStorage.setItem(`mainstreamGlassmorphism:${themeUserKey}`, String(enabled))
   }
 
+  function changeConversationBannerVisibility(value) {
+    const visibility = Math.max(0, Math.min(80, Number(value)))
+    setConversationBannerVisibility(visibility)
+    if (selectedFriend?._id) localStorage.setItem(`mainstreamConversationBannerVisibility:${themeUserKey}:${selectedFriend._id}`, String(visibility))
+  }
+
   function changeTheme(themeId) {
     const nextTheme = messageThemes.find((item) => item.id === themeId)
     const currentTheme = messageThemes.find((item) => item.id === messageTheme)
@@ -924,6 +945,9 @@ export default function ChatApp({ user, onLogout }) {
             onBackgroundThemesChange={changeBackgroundThemes}
             glassmorphismEnabled={glassmorphismEnabled}
             onGlassmorphismChange={changeGlassmorphism}
+            friendBannerAvailable={Boolean(selectedFriend?.banner)}
+            conversationBannerVisibility={conversationBannerVisibility}
+            onConversationBannerVisibilityChange={changeConversationBannerVisibility}
           />
           </ThemePickerBoundary>
         )}
@@ -949,7 +973,7 @@ export default function ChatApp({ user, onLogout }) {
               <div className="wish-banner-editor">
                 <label>Profile banner</label>
                 <div className="wish-banner-preview" style={profileBannerStyle(profile)}>
-                  {profile.banner && <img src={imageUrl(profile.banner)} style={bannerImageStyle({ ...profile, bannerPositionX, bannerPositionY, bannerZoom })} alt="" />}
+                  {profile.banner && <img className="wish-banner-subject" src={imageUrl(profile.banner)} style={bannerImageStyle({ ...profile, bannerPositionX, bannerPositionY, bannerZoom })} alt="" />}
                   <span>{profile.banner ? 'Preview your banner crop' : 'Choose a banner image for your profile'}</span>
                 </div>
                 <label className="wish-upload-button">Change banner<input ref={bannerInputRef} type="file" accept="image/*" onChange={uploadBanner} hidden /></label>
@@ -957,7 +981,7 @@ export default function ChatApp({ user, onLogout }) {
                 {profile.banner && <div className="wish-banner-crop-controls">
                   <label>Horizontal focus <input aria-label="Banner horizontal focus" type="range" min="0" max="100" value={bannerPositionX} onChange={(event) => setBannerPositionX(Number(event.target.value))} /></label>
                   <label>Vertical focus <input aria-label="Banner vertical focus" type="range" min="0" max="100" value={bannerPositionY} onChange={(event) => setBannerPositionY(Number(event.target.value))} /></label>
-                  <label>Zoom <input aria-label="Banner zoom" type="range" min="1" max="2.4" step="0.05" value={bannerZoom} onChange={(event) => setBannerZoom(Number(event.target.value))} /></label>
+                  <label>Zoom <input aria-label="Banner zoom" type="range" min="0.45" max="2.4" step="0.05" value={bannerZoom} onChange={(event) => setBannerZoom(Number(event.target.value))} /></label>
                   <button type="button" className="wish-save" disabled={saving} onClick={saveBannerCrop}>{saving ? 'Saving…' : 'Save banner framing'}</button>
                 </div>}
               </div>
@@ -988,7 +1012,7 @@ export default function ChatApp({ user, onLogout }) {
           <section className="wish-profile-view">
             <button className="wish-profile-back" type="button" onClick={() => navigateTo('messages')}>← Back to messages</button>
             <article className="wish-public-profile">
-              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`}>{profileUser.banner && <img src={imageUrl(profileUser.banner)} style={bannerImageStyle(profileUser)} alt="" />}</div>
+              <div className="wish-public-profile-banner" style={profileBannerStyle(profileUser)} aria-label={`${profileUser.name}'s banner`}>{profileUser.banner && <img className="wish-banner-subject" src={imageUrl(profileUser.banner)} style={bannerImageStyle(profileUser)} alt="" />}</div>
               <div className="wish-public-profile-content">
                 <Avatar person={profileUser} className="wish-public-profile-avatar" />
                 <div className="wish-public-profile-heading">
@@ -1068,6 +1092,7 @@ export default function ChatApp({ user, onLogout }) {
           </section>
         ) : (
           <section className="wish-chat-area">
+            {selectedFriend?.banner && <div className="wish-conversation-banner" aria-hidden="true" style={{ '--conversation-banner-opacity': conversationBannerVisibility / 100 }}><img src={imageUrl(selectedFriend.banner)} style={bannerImageStyle(selectedFriend)} alt="" /></div>}
             {selectedFriend ? (
               <>
                 <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={`View ${selectedFriend.name}'s profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>

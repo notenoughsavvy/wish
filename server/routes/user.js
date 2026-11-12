@@ -76,7 +76,7 @@ router.patch('/me', protect, async (req, res) => {
     for (const [field, value, min, max] of [
       ['bannerPositionX', bannerPositionX, 0, 100],
       ['bannerPositionY', bannerPositionY, 0, 100],
-      ['bannerZoom', bannerZoom, 1, 2.4],
+      ['bannerZoom', bannerZoom, 0.45, 2.4],
     ]) {
       if (value === undefined) continue
       const number = Number(value)
@@ -85,6 +85,7 @@ router.patch('/me', protect, async (req, res) => {
     }
 
     await req.user.save()
+    notifyFriendData(req, req.user.friends)
 
     res.json({
       message: 'Profile updated!',
@@ -124,8 +125,9 @@ router.post('/banner', protect, upload.single('banner'), async (req, res) => {
     req.user.banner = `/uploads/${req.file.filename}`
     req.user.bannerPositionX = 50
     req.user.bannerPositionY = 50
-    req.user.bannerZoom = 1
+    req.user.bannerZoom = 0.8
     await req.user.save()
+    notifyFriendData(req, req.user.friends)
     res.json({ message: 'Profile banner updated!', banner: req.user.banner, user: req.user })
   } catch (error) {
     console.error(error)
