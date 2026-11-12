@@ -1,0 +1,30 @@
+{
+  "name": "mainstream-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mainstream desktop companion",
+  "main": "electron.cjs",
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.3.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.mainstream.desktop",
+    "productName": "Mainstream",
+    "artifactName": "Mainstream-Desktop-Setup.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["electron.cjs", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mainstream"
+    }
+  }
+}

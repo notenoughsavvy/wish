@@ -6,8 +6,8 @@ import './Auth.css'
 const API_BASE = (import.meta.env.VITE_API_URL || 'https://wish-social-5ceg.onrender.com/api').replace(/\/+$/, '')
 const API_URL = `${API_BASE}/auth`
 
-export default function Auth({ onLogin }) {
-  const [mode, setMode] = useState('login')
+export default function Auth({ onLogin, onBack, initialMode = 'login' }) {
+  const [mode, setMode] = useState(initialMode)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -57,6 +57,7 @@ export default function Auth({ onLogin }) {
       <div className="auth-decoration auth-decoration-two" />
 
       <section className="auth-card">
+        {onBack && <button className="auth-back" type="button" onClick={onBack}>← Back to Mainstream</button>}
         <div className="auth-brand">
           <div className="auth-logo">M</div>
           <h1>Mainstream</h1>
