@@ -16,6 +16,7 @@ export default function useVoice(userId) {
   const [listenOnly, setListenOnly] = useState(false)
   const [muted, setMuted] = useState(false)
   const [cameraOn, setCameraOn] = useState(false)
+  const [sharingScreen, setSharingScreen] = useState(false)
   const [callState, setCallState] = useState('')
   const [incomingCall, setIncomingCall] = useState(null)
   const [error, setError] = useState('')
@@ -25,6 +26,8 @@ export default function useVoice(userId) {
   const joiningRoomRef = useRef(false)
   const joinAttemptRef = useRef(0)
   const localStreamRef = useRef(null)
+  const screenStreamRef = useRef(null)
+  const cameraTrackRef = useRef(null)
   const listenOnlyRef = useRef(false)
   const peersRef = useRef(new Map())
   const candidateQueueRef = useRef(new Map())
@@ -60,6 +63,9 @@ export default function useVoice(userId) {
     peersRef.current.clear()
     candidateQueueRef.current.clear()
     localStreamRef.current?.getTracks().forEach((track) => track.stop())
+    screenStreamRef.current?.getTracks().forEach((track) => { track.onended = null; track.stop() })
+    screenStreamRef.current = null
+    cameraTrackRef.current = null
     localStreamRef.current = null
     listenOnlyRef.current = false
     currentRoomRef.current = null
@@ -70,6 +76,7 @@ export default function useVoice(userId) {
     setRoom(null)
     setMuted(false)
     setCameraOn(false)
+    setSharingScreen(false)
     setCallState('')
     setIncomingCall(null)
   }
@@ -86,10 +93,11 @@ export default function useVoice(userId) {
       if (candidate) socket.emit('voice:signal', { roomId, toUserId: peerId, candidate })
     }
     connection.ontrack = (event) => {
-      const remoteStream = event.streams?.[0] || new MediaStream([event.track])
-      setRemoteStreams((current) => current[peerId] === remoteStream
-        ? current
-        : { ...current, [peerId]: remoteStream })
+      setRemoteStreams((current) => {
+        const tracks = event.streams?.[0]?.getTracks() || [event.track]
+        const merged = new Map([...(current[peerId]?.getTracks() || []), ...tracks].map((track) => [track.id, track]))
+        return { ...current, [peerId]: new MediaStream([...merged.values()]) }
+      })
     }
     connection.onconnectionstatechange = () => {
       if (connection.connectionState === 'connected' && currentRoomRef.current?.directCall) {
@@ -397,6 +405,7 @@ export default function useVoice(userId) {
 
   async function toggleCamera() {
     if (!currentRoomRef.current) return
+    if (screenStreamRef.current) stopScreenShare()
     const roomId = currentRoomRef.current.id
     if (cameraOn) {
       const currentStream = localStreamRef.current
@@ -407,6 +416,7 @@ export default function useVoice(userId) {
         createOffer(peerId, roomId)
       }
       currentStream?.getVideoTracks().forEach((track) => track.stop())
+      cameraTrackRef.current = null
       const nextStream = new MediaStream(currentStream?.getAudioTracks() || [])
       localStreamRef.current = nextStream.getTracks().length ? nextStream : null
       setLocalStream(localStreamRef.current)
@@ -421,6 +431,7 @@ export default function useVoice(userId) {
         videoTrack?.stop()
         return
       }
+      cameraTrackRef.current = videoTrack
       const nextStream = new MediaStream([...(localStreamRef.current?.getTracks() || []), videoTrack])
       localStreamRef.current = nextStream
       setLocalStream(nextStream)
@@ -431,6 +442,79 @@ export default function useVoice(userId) {
       }
     } catch (cameraError) {
       setError(cameraError.name === 'NotAllowedError' ? 'Allow camera access in your browser to share video.' : 'Could not access a camera on this device.')
+    }
+  }
+
+  function stopScreenShare() {
+    const screenStream = screenStreamRef.current
+    if (!screenStream) return
+    const screenTrack = screenStream.getVideoTracks()[0]
+    if (screenTrack) screenTrack.onended = null
+
+    const cameraTrack = cameraTrackRef.current?.readyState === 'live' ? cameraTrackRef.current : null
+    for (const [peerId, connection] of peersRef.current) {
+      const sender = connection.getSenders().find((item) => item.track?.kind === 'video')
+      if (cameraTrack && sender) sender.replaceTrack(cameraTrack).catch(() => {})
+      else if (sender) {
+        connection.removeTrack(sender)
+        createOffer(peerId, currentRoomRef.current?.id)
+      }
+    }
+
+    screenStream.getTracks().forEach((track) => track.stop())
+    const audioTracks = localStreamRef.current?.getAudioTracks() || []
+    const nextStream = new MediaStream([...audioTracks, ...(cameraTrack ? [cameraTrack] : [])])
+    localStreamRef.current = nextStream.getTracks().length ? nextStream : null
+    screenStreamRef.current = null
+    setLocalStream(localStreamRef.current)
+    setSharingScreen(false)
+  }
+
+  async function toggleScreenShare() {
+    if (!currentRoomRef.current) return
+    if (screenStreamRef.current) {
+      stopScreenShare()
+      return
+    }
+    if (!navigator.mediaDevices?.getDisplayMedia) {
+      setError('Screen sharing is not supported in this browser. Open WISH over HTTPS in a supported browser.')
+      return
+    }
+
+    const roomId = currentRoomRef.current.id
+    try {
+      const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false })
+      const screenTrack = screenStream.getVideoTracks()[0]
+      if (!screenTrack || currentRoomRef.current?.id !== roomId) {
+        screenStream.getTracks().forEach((track) => track.stop())
+        return
+      }
+
+      const cameraTrack = cameraTrackRef.current?.readyState === 'live' ? cameraTrackRef.current : null
+      const currentStream = localStreamRef.current
+      if (cameraTrack) {
+        for (const connection of peersRef.current.values()) {
+          const sender = connection.getSenders().find((item) => item.track?.kind === 'video')
+          if (sender) await sender.replaceTrack(screenTrack)
+        }
+      } else {
+        const streamForPeer = currentStream || new MediaStream()
+        for (const [peerId, connection] of peersRef.current) {
+          connection.addTrack(screenTrack, streamForPeer)
+          createOffer(peerId, roomId)
+        }
+      }
+
+      screenStreamRef.current = screenStream
+      screenTrack.onended = stopScreenShare
+      const nextStream = new MediaStream([...(currentStream?.getAudioTracks() || []), ...(cameraTrack ? [] : []), screenTrack])
+      localStreamRef.current = nextStream
+      setLocalStream(nextStream)
+      setSharingScreen(true)
+    } catch (shareError) {
+      if (shareError.name !== 'NotAllowedError') {
+        setError('Could not share your screen. Check browser permissions and try again.')
+      }
     }
   }
 
@@ -447,6 +531,7 @@ export default function useVoice(userId) {
     listenOnly,
     muted,
     cameraOn,
+    sharingScreen,
     callState,
     incomingCall,
     error,
@@ -460,5 +545,6 @@ export default function useVoice(userId) {
     endVoice,
     toggleMute,
     toggleCamera,
+    toggleScreenShare,
   }
 }
