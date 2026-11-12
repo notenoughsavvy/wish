@@ -112,4 +112,4 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Mainstream Gaming Companion" \
             --notes "Windows companion build for Mainstream Gaming Analysis. Download the ZIP, extract it, start the companion, then click Connect to companion in Gaming Analysis. For FPS, install PresentMon and run the included administrator launcher." \
-            --latest
+            --latest=false
