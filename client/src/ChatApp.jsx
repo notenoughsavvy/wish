@@ -19,7 +19,7 @@ function imageUrl(path) {
 }
 
 function profileBannerStyle(person) {
-  return person?.banner ? { '--profile-banner-image': `url(\"${imageUrl(person.banner)}\")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
+  return person?.banner ? { '--profile-banner-image': `url("${imageUrl(person.banner)}")` } : { '--profile-banner-image': 'none', backgroundImage: 'linear-gradient(135deg, #81A6C6, #AACDDC 58%, #F3E3D0)' }
 }
 
 function bannerImageStyle(person) {
