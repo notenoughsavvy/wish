@@ -7,7 +7,6 @@ import { messageThemes, defaultMessageTheme } from './messageThemes'
 import CursorTrail from './CursorTrail'
 import CalendarView from './CalendarView'
 import GamingAnalysis from './GamingAnalysis'
-import MessageWidgets from './MessageWidgets'
 import { apiFetch } from './apiFetch'
 import './App.css'
 import './Dribbble.css'
@@ -896,7 +895,6 @@ export default function ChatApp({ user, onLogout }) {
           </section>
         ) : (
           <section className="wish-chat-area">
-            <MessageWidgets userId={myId} />
             {selectedFriend ? (
               <>
                 <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><Avatar person={selectedFriend} /><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
