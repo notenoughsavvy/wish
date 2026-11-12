@@ -2,6 +2,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 const Group = require('../models/Group')
 const User = require('../models/User')
+const Message = require('../models/Message')
 const protect = require('../middleware/auth')
 const { getFriendship } = require('./messages')
 
@@ -21,6 +22,7 @@ async function presentGroup(group, currentUserId) {
     ownerId: group.ownerId.toString(), currentRole: groupRole(group, currentUserId),
     members: group.members.map((member) => ({ user: byId.get(member.userId.toString()), role: member.role, joinedAt: member.joinedAt })),
     createdAt: group.createdAt, updatedAt: group.updatedAt,
+    unread: await Message.countDocuments({ groupId: group._id, senderId: { $ne: currentUserId.toString() }, readBy: { $ne: currentUserId.toString() } }),
   }
 }
 
@@ -63,7 +65,6 @@ router.get('/:groupId/messages', async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.groupId)) return res.status(400).json({ message: 'Choose a valid group.' })
     const group = await Group.findOne({ _id: req.params.groupId, 'members.userId': req.user._id })
     if (!group) return res.status(403).json({ message: 'You are not a member of this group.' })
-    const Message = require('../models/Message')
     const messages = await Message.find({ chatId: `group:${group._id}` }).sort({ createdAt: -1 }).limit(100).lean()
     const senders = await User.find({ _id: { $in: [...new Set(messages.map((item) => item.senderId))] } }).select('name').lean()
     const names = Object.fromEntries(senders.map((person) => [person._id.toString(), person.name]))
@@ -71,6 +72,16 @@ router.get('/:groupId/messages', async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: 'Could not load group messages.' })
   }
+})
+
+router.patch('/:groupId/messages/read', async (req, res) => {
+  try {
+    const group = await Group.findOne({ _id: req.params.groupId, 'members.userId': req.user._id }).select('_id')
+    if (!group) return res.status(403).json({ message: 'You are not a member of this group.' })
+    const userId = req.user._id.toString()
+    await Message.updateMany({ groupId: group._id, senderId: { $ne: userId }, readBy: { $ne: userId } }, { $addToSet: { readBy: userId } })
+    return res.json({ message: 'Group chat marked as read.' })
+  } catch (error) { return res.status(500).json({ message: 'Could not mark group messages as read.' }) }
 })
 
 router.post('/:groupId/invitations', async (req, res) => {
