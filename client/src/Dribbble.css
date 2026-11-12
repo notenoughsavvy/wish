@@ -1281,3 +1281,91 @@ html,body,#root { height:100%; overflow:hidden; }
 .wish-app[data-view="calendar"] .wish-calendar > * {
   max-height:none;
 }
+
+
+/* Keep the wallpaper layer spanning the full flexible workspace. */
+.wish-app {
+  width:100% !important;
+  max-width:100vw !important;
+  min-width:0 !important;
+}
+.wish-app .wish-main {
+  flex:1 1 0% !important;
+  width:auto !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:100dvh !important;
+  align-self:stretch;
+}
+.wish-app .wish-main > .wish-wallpaper-stack {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:100% !important;
+  z-index:0 !important;
+  overflow:hidden !important;
+}
+.wish-app[data-background-themes="on"] .wish-wallpaper-stack {
+  opacity:1 !important;
+}
+.wish-app[data-background-themes="on"] .wish-wallpaper-stack img.visible {
+  inset:-3% !important;
+  width:106% !important;
+  height:106% !important;
+  object-fit:cover !important;
+  object-position:center !important;
+}
+
+/* The theme picker is an anchored floating panel, never a flex item in the page. */
+.wish-app .wish-main > :not(.wish-wallpaper-stack):not(.wish-theme-picker) {
+  position:relative;
+  z-index:1;
+}
+.wish-app .wish-main > .wish-theme-picker {
+  position:fixed !important;
+  z-index:1200 !important;
+  top:calc(106px + env(safe-area-inset-top,0px)) !important;
+  right:clamp(16px,2.4vw,36px) !important;
+  left:auto !important;
+  width:min(380px,calc(100vw - 32px)) !important;
+  max-height:min(78vh,calc(100dvh - 124px - env(safe-area-inset-top,0px))) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+}
+@media (max-width:700px) {
+  .wish-app .wish-main > .wish-theme-picker {
+    top:calc(62px + env(safe-area-inset-top,0px)) !important;
+    right:10px !important;
+    left:auto !important;
+    width:min(380px,calc(100vw - 20px)) !important;
+    max-height:calc(100dvh - 144px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+  }
+}
+
+
+/* Keep a public profile photo above the banner where it overlaps the edge. */
+.wish-app .wish-public-profile { isolation:isolate; }
+.wish-app .wish-public-profile-banner {
+  position:relative !important;
+  z-index:0 !important;
+  flex:0 0 clamp(170px,22vw,240px) !important;
+  min-height:0 !important;
+  height:clamp(170px,22vw,240px) !important;
+}
+.wish-app .wish-public-profile-content {
+  position:relative !important;
+  z-index:2 !important;
+}
+.wish-app .wish-public-profile-avatar {
+  position:relative !important;
+  z-index:3 !important;
+  display:block;
+}
+@media (max-width:700px) {
+  .wish-app .wish-public-profile-banner {
+    flex-basis:170px !important;
+    height:170px !important;
+  }
+}
