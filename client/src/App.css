@@ -3705,3 +3705,34 @@ html.native-mainstream-app .wish-app .wish-cal-theme-picker {
   border-color:#c8d7e1 !important;
 }
 html.native-mainstream-app .wish-app .wish-cal-theme-picker button { background:#f4f7fa !important; }
+
+html.native-mainstream-app .wish-app .wish-cal-kicker,
+html.native-mainstream-app .wish-app .wish-cal-detail-time { color:#365f7c !important;font-weight:800 !important; }
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-event-detail {
+  background:#e8f0f5 !important;
+  color:#203446 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-event-detail :is(h4,p,small,label) {
+  color:#2d465b !important;
+  font-weight:600 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-modal {
+  background:#ffffff !important;
+  color:#203446 !important;
+  border-color:#c8d7e1 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-modal :is(h3,label,.wish-cal-modal-close) {
+  color:#203446 !important;
+  font-weight:700 !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-modal :is(input,textarea,select) {
+  background:#ffffff !important;
+  color:#203446 !important;
+  border-color:#aebfcd !important;
+}
+html.native-mainstream-app .wish-app .wish-calendar .wish-cal-theme-button {
+  background:#e7eff5 !important;
+  color:#203446 !important;
+  border-color:#b8cad8 !important;
+  font-weight:750 !important;
+}
