@@ -86,6 +86,20 @@ export default function ChatApp({ user, onLogout }) {
   const themeUserKey = user?._id || user?.id || 'default'
   const [profile, setProfile] = useState(user || {})
   const [friends, setFriends] = useState([])
+  const [groups, setGroups] = useState([])
+  const [groupInvitations, setGroupInvitations] = useState([])
+  const [groupUnread, setGroupUnread] = useState({})
+  const groupsRef = useRef([])
+  const [messageFilter, setMessageFilter] = useState('all')
+  const [messageSearch, setMessageSearch] = useState('')
+  const [selectedGroupId, setSelectedGroupId] = useState(null)
+  const selectedGroup = groups.find((group) => group._id === selectedGroupId) || null
+  const [createGroupOpen, setCreateGroupOpen] = useState(false)
+  const [manageGroupOpen, setManageGroupOpen] = useState(false)
+  const [groupNameDraft, setGroupNameDraft] = useState('')
+  const [groupDescriptionDraft, setGroupDescriptionDraft] = useState('')
+  const [groupInviteIds, setGroupInviteIds] = useState([])
+  const [groupBusy, setGroupBusy] = useState(false)
   const [unreadCounts, setUnreadCounts] = useState({})
   const [onlineIds, setOnlineIds] = useState(() => new Set())
   const [requests, setRequests] = useState([])
@@ -168,6 +182,7 @@ export default function ChatApp({ user, onLogout }) {
   const [audioPlaybackBlocked, setAudioPlaybackBlocked] = useState(false)
 
   useEffect(() => { friendsRef.current = friends }, [friends])
+  useEffect(() => { groupsRef.current = groups }, [groups])
 
   // Dismiss the notification popover when the user taps anywhere outside it.
   useEffect(() => {
@@ -245,9 +260,9 @@ export default function ChatApp({ user, onLogout }) {
   const friendIds = useMemo(() => new Set(friends.map((friend) => friend._id)), [friends])
 
   useEffect(() => {
-    activeConversationRef.current = activeView === 'messages' ? selectedFriend?._id || null : null
+    activeConversationRef.current = activeView === 'messages' ? selectedFriend?._id || (selectedGroupId ? 'group:' + selectedGroupId : null) : null
     currentUserIdRef.current = myId
-  }, [activeView, selectedFriend?._id, myId])
+  }, [activeView, selectedFriend?._id, selectedGroupId, myId])
 
   const api = useCallback(async (path, options = {}) => {
     const isForm = options.body instanceof FormData
@@ -315,6 +330,14 @@ export default function ChatApp({ user, onLogout }) {
   }, [])
 
   useEffect(() => {
+    let ignore = false
+    Promise.all([api('/groups'), api('/groups/invitations')]).then(([groupData, inviteData]) => {
+      if (!ignore) { setGroups(groupData.groups || []); setGroupInvitations(inviteData.invitations || []) }
+    }).catch((loadError) => { if (!ignore) setError(loadError.message) })
+    return () => { ignore = true }
+  }, [api])
+
+  useEffect(() => {
     socket.auth = { token }
     socket.connect()
     const onConnect = () => {
@@ -334,6 +357,14 @@ export default function ChatApp({ user, onLogout }) {
     }
     const onReceivedMessage = (message) => {
       if (message.senderId === currentUserIdRef.current) return
+      if (message.groupId) {
+        const groupId = message.groupId.toString()
+        if (activeConversationRef.current === 'group:' + groupId) return
+        setGroupUnread((current) => ({ ...current, [groupId]: (current[groupId] || 0) + 1 }))
+        const group = groupsRef.current.find((item) => item._id === groupId)
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && document.visibilityState === 'hidden') new Notification(group?.name || message.groupName || 'Group message', { body: message.text || 'New message' })
+        return
+      }
       const friendId = message.senderId
       if (activeConversationRef.current === friendId) {
         api(`/messages/${friendId}/read`, { method: 'PATCH' })
@@ -363,6 +394,11 @@ export default function ChatApp({ user, onLogout }) {
       })
     }
     const onNotification = (notification) => setNotifications((current) => [notification, ...current.filter((item) => item._id !== notification._id)].slice(0, 30))
+    const onGroupInvitation = (invite) => {
+      setGroupInvitations((current) => current.some((item) => item.groupId === invite.groupId) ? current : [invite, ...current])
+      setMessageToasts((current) => [...current, { senderId: 'invite:' + invite.groupId, senderName: invite.name, count: 1, text: invite.invitedBy + ' invited you to a group' }].slice(-3))
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && document.visibilityState === 'hidden') new Notification('Group invite: ' + invite.name, { body: invite.invitedBy + ' invited you to join' })
+    }
     const onCalendarUpdated = () => window.dispatchEvent(new Event('wish-calendar-updated'))
     socket.on('connect', onConnect)
     socket.on('disconnect', onDisconnect)
@@ -371,6 +407,7 @@ export default function ChatApp({ user, onLogout }) {
     socket.on('messages:received', onReceivedMessage)
     socket.on('presence:update', onPresenceUpdate)
     socket.on('notification:new', onNotification)
+    socket.on('group:invitation', onGroupInvitation)
     socket.on('calendar:updated', onCalendarUpdated)
     return () => {
       socket.off('connect', onConnect)
@@ -380,6 +417,7 @@ export default function ChatApp({ user, onLogout }) {
       socket.off('messages:received', onReceivedMessage)
       socket.off('presence:update', onPresenceUpdate)
       socket.off('notification:new', onNotification)
+      socket.off('group:invitation', onGroupInvitation)
       socket.off('calendar:updated', onCalendarUpdated)
       socket.disconnect()
     }
@@ -434,6 +472,18 @@ export default function ChatApp({ user, onLogout }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedFriend?._id, myId, activeView])
 
+  useEffect(() => {
+    if (!selectedGroup || !myId || activeView !== 'messages') return undefined
+    const groupId = selectedGroup._id
+    let ignore = false
+    setLoadingMessages(true); setChatReady(false)
+    api('/groups/' + groupId + '/messages').then((data) => { if (!ignore) { setMessages(data.messages || []); setGroupUnread((current) => ({ ...current, [groupId]: 0 })) } }).catch((loadError) => { if (!ignore) setError(loadError.message) }).finally(() => { if (!ignore) setLoadingMessages(false) })
+    const join = () => socket.emit('group:join', { groupId }, (result) => { if (ignore) return; setChatReady(!result?.error); if (result?.error) setError(result.error) })
+    const onMessage = (message) => { if (message.groupId !== groupId) return; setMessages((current) => current.some((item) => item.id === message.id || item._id === message.id) ? current : [...current, message]) }
+    const refresh = () => api('/groups').then((data) => { if (!ignore) setGroups(data.groups || []) }).catch(() => {})
+    socket.on('group:message', onMessage); socket.on('group:members-updated', refresh); socket.on('group:details-updated', refresh); socket.on('connect', join); if (socket.connected) join()
+    return () => { ignore = true; socket.off('group:message', onMessage); socket.off('group:members-updated', refresh); socket.off('group:details-updated', refresh); socket.off('connect', join) }
+  }, [selectedGroup?._id, myId, activeView, api])
   useEffect(() => {
     const friendIdsForPresence = friends.map((friend) => friend._id)
     if (!friendIdsForPresence.length) return undefined
@@ -620,7 +670,15 @@ export default function ChatApp({ user, onLogout }) {
   async function sendMessage(event) {
     event.preventDefault()
     const text = draft.trim()
-    if ((!text && !pendingAttachment) || !selectedFriend || sending) return
+    if ((!text && !pendingAttachment) || (!selectedFriend && !selectedGroup) || sending) return
+    if (selectedGroup) {
+      if (pendingAttachment) { setError('Group file sharing is not available yet.'); return }
+      setSending(true); setError('')
+      try { const result = await new Promise((resolve) => socket.emit('group:send', { groupId: selectedGroup._id, text }, resolve)); if (result?.error) throw new Error(result.error); setDraft(''); setEmojiPickerOpen(false) }
+      catch (sendError) { setError(sendError.message || 'Could not send group message.') }
+      finally { setSending(false) }
+      return
+    }
     setSending(true)
     setError('')
     try {
@@ -722,6 +780,7 @@ export default function ChatApp({ user, onLogout }) {
   }
 
   function openConversation(friend) {
+    setSelectedGroupId(null)
     setEditing(false)
     wasAtMessageBottomRef.current = true
     setMessages([])
@@ -733,6 +792,21 @@ export default function ChatApp({ user, onLogout }) {
     setNotificationOpen(false)
     setMessageToasts((current) => current.filter((toast) => toast.senderId !== friend._id))
   }
+
+  function openGroup(group) {
+    setEditing(false); setSelectedFriend(null); setSelectedGroupId(group._id); setMessages([]); setLoadingMessages(true); setChatReady(false); setActiveView('messages'); setError(''); setMessageToasts((items) => items.filter((item) => item.senderId !== 'invite:' + group._id)); setGroupUnread((current) => ({ ...current, [group._id]: 0 }))
+  }
+  async function reloadGroupData() { const [groupData, inviteData] = await Promise.all([api('/groups'), api('/groups/invitations')]); setGroups(groupData.groups || []); setGroupInvitations(inviteData.invitations || []) }
+  async function createGroup(event) {
+    event.preventDefault(); if (!groupNameDraft.trim() || groupBusy) return; setGroupBusy(true); setError('')
+    try { const result = await api('/groups', { method: 'POST', body: JSON.stringify({ name: groupNameDraft, description: groupDescriptionDraft }) }); const group = result.group; for (const userId of groupInviteIds) await api('/groups/' + group._id + '/invitations', { method: 'POST', body: JSON.stringify({ userId }) }); await reloadGroupData(); setCreateGroupOpen(false); setGroupNameDraft(''); setGroupDescriptionDraft(''); setGroupInviteIds([]); openGroup(group) }
+    catch (groupError) { setError(groupError.message) } finally { setGroupBusy(false) }
+  }
+  async function respondToGroupInvitation(groupId, action) { try { await api('/groups/' + groupId + '/invitations/respond', { method: 'POST', body: JSON.stringify({ action }) }); await reloadGroupData() } catch (groupError) { setError(groupError.message) } }
+  async function inviteFriendToGroup(group, friend) { try { await api('/groups/' + group._id + '/invitations', { method: 'POST', body: JSON.stringify({ userId: friend._id }) }); setNotice('Invite sent to ' + friend.name + '.') } catch (groupError) { setError(groupError.message) } }
+  async function changeGroupRole(group, member, role) { try { await api('/groups/' + group._id + '/members/' + member.user._id + '/role', { method: 'PATCH', body: JSON.stringify({ role }) }); await reloadGroupData() } catch (groupError) { setError(groupError.message) } }
+  async function editGroup(group) { const name = window.prompt('Group name', group.name); if (!name?.trim()) return; const description = window.prompt('Group description', group.description || ''); try { await api('/groups/' + group._id, { method: 'PATCH', body: JSON.stringify({ name, description: description || '' }) }); await reloadGroupData() } catch (groupError) { setError(groupError.message) } }
+  async function enableMessageNotifications() { if (typeof Notification === 'undefined') { setNotice('Notifications are not supported in this app environment.'); return } const permission = await Notification.requestPermission(); setNotice(permission === 'granted' ? 'Message notifications are enabled while Mainstream is connected.' : 'Allow notifications in your device settings to receive alerts.') }
 
   function navigateTo(view) {
     setEditing(false)
@@ -832,9 +906,17 @@ export default function ChatApp({ user, onLogout }) {
   const unreadNotifications = notifications.filter((item) => !item.readAt).length
   const unreadNotificationTotal = unreadNotifications + totalUnread
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
+  const favoriteIds = new Set(JSON.parse(localStorage.getItem('mainstreamFavorites:' + myId) || '[]'))
+  const visibleMessageFriends = friends.filter((friend) => {
+    const matchesSearch = !messageSearch || friend.name.toLowerCase().includes(messageSearch.toLowerCase()) || (friend.wishId || '').toLowerCase().includes(messageSearch.toLowerCase())
+    const matchesFilter = messageFilter === 'all' || (messageFilter === 'unread' && unreadCounts[friend._id] > 0) || (messageFilter === 'favorites' && favoriteIds.has(friend._id)) || messageFilter === 'groups'
+    return matchesSearch && matchesFilter
+  })
+  const visibleGroups = groups.filter((group) => (!messageSearch || group.name.toLowerCase().includes(messageSearch.toLowerCase())) && (messageFilter === 'all' || messageFilter === 'groups' || (messageFilter === 'unread' && groupUnread[group._id] > 0)))
+  function toggleFavorite(friend) { const next = new Set(favoriteIds); if (next.has(friend._id)) next.delete(friend._id); else next.add(friend._id); localStorage.setItem('mainstreamFavorites:' + myId, JSON.stringify([...next])); setMessageFilter((value) => value === 'favorites' ? 'all' : value) }
 
   return (
-    <div className="wish-app" ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-glassmorphism={glassmorphismEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
+    <div className={`wish-app ${selectedFriend || selectedGroup ? "chat-open" : ""}`} ref={appRef} data-view={activeView} data-theme={messageTheme} data-wallpaper={activeTheme.wallpaper} data-background-themes={backgroundThemesEnabled ? 'on' : 'off'} data-glassmorphism={glassmorphismEnabled ? 'on' : 'off'} data-motion={ambientMotion ? 'on' : 'off'} data-cursor={cursorTrail ? 'on' : 'off'} style={activeTheme.style}>
       {cursorTrail && activeView === 'messages' && <CursorTrail targetRef={appRef} effect={cursorEffect} />}
       {messageToasts.length > 0 && <div className="wish-message-toast-stack" aria-live="polite" aria-label="New message notifications">{messageToasts.map((toast) => <button key={toast.senderId} className="wish-message-toast" onClick={() => { const friend = friendsRef.current.find((item) => item._id === toast.senderId); if (friend) openConversation(friend) }}><span className="wish-message-toast-icon">✉</span><span><b>{toast.senderName} · {toast.count} new {toast.count === 1 ? 'message' : 'messages'}</b><small>{toast.text}</small></span><i>›</i></button>)}</div>}
       <aside className="wish-sidebar">
@@ -848,8 +930,9 @@ export default function ChatApp({ user, onLogout }) {
             <p className="wish-label">YOUR FRIENDS</p>
             <button aria-label="Find friends" title="Find friends" onClick={() => navigateTo('friends')}>＋</button>
           </div>
+          {activeView === 'messages' && <div className="wish-message-inbox-tools"><input type="search" value={messageSearch} onChange={(event) => setMessageSearch(event.target.value)} placeholder="Search or start a new chat" aria-label="Search conversations" /><div className="wish-message-filters" role="tablist" aria-label="Filter conversations">{['all', 'unread', 'favorites', 'groups'].map((filter) => <button type="button" role="tab" aria-selected={messageFilter === filter} className={messageFilter === filter ? 'active' : ''} key={filter} onClick={() => setMessageFilter(filter)}>{filter === 'all' ? 'All' : filter === 'unread' ? 'Unread' : filter === 'favorites' ? 'Favourites' : 'Groups ' + groups.length}</button>)}<button type="button" className="wish-create-group-button" aria-label="Create a group" onClick={() => setCreateGroupOpen(true)}>＋</button></div>{groupInvitations.map((invite) => <div className="wish-inbox-invite" key={invite.groupId}><span><b>{invite.name}</b><small>Invite from {invite.invitedBy}</small></span><button onClick={() => respondToGroupInvitation(invite.groupId, 'accept')}>Join</button><button onClick={() => respondToGroupInvitation(invite.groupId, 'decline')}>×</button></div>)}{typeof Notification !== 'undefined' && Notification.permission !== 'granted' && <button className="wish-notification-opt-in" onClick={enableMessageNotifications}>🔔 Enable message alerts</button>}</div>}
           <div className="wish-friend-list">
-            {friends.length ? friends.map((friend) => (
+            {visibleMessageFriends.length ? visibleMessageFriends.map((friend) => (
               <button
                 className={`wish-chat-item ${selectedFriend?._id === friend._id && activeView === 'messages' ? 'selected' : ''}`}
                 key={friend._id}
@@ -859,8 +942,9 @@ export default function ChatApp({ user, onLogout }) {
                 <span><strong>{friend.name}</strong><small>{onlineIds.has(friend._id) ? 'Online now' : friend.wishId || friend.email}</small></span>
                 {unreadCounts[friend._id] > 0 && <span className="wish-unread-count">{unreadCounts[friend._id]}</span>}
               </button>
-            )) : <p className="wish-empty-sidebar">Add friends to start chatting.</p>}
+            )) : <p className="wish-empty-sidebar">{messageFilter === 'groups' ? 'Groups are listed below.' : 'No chats match this filter.'}</p>}
           </div>
+          <div className="wish-sidebar-group-list"><p className="wish-label">GROUP CHATS <button type="button" onClick={() => setCreateGroupOpen(true)} aria-label="Create group">＋</button></p>{visibleGroups.map((group) => <button type="button" key={group._id} className={`wish-chat-item wish-group-chat-item ${selectedGroupId === group._id && activeView === 'messages' ? 'selected' : ''}`} onClick={() => openGroup(group)}><span className="wish-group-avatar">👥</span><span><strong>{group.name}</strong><small>{group.description || group.members.length + ' members'}</small></span>{groupUnread[group._id] > 0 && <span className="wish-unread-count">{groupUnread[group._id]}</span>}</button>)}</div>
           <p className="wish-label">YOUR SPACE</p>
           <button className={`wish-menu-item ${activeView === 'messages' ? 'active' : ''}`} onClick={() => navigateTo('messages')}>
             <span>💬</span> Messages
@@ -894,13 +978,13 @@ export default function ChatApp({ user, onLogout }) {
         <header className="wish-header">
           <div>
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
-            <h2>{editing ? 'My Profile' : activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || 'Messages'}</h2>
+            <h2>{editing ? 'My Profile' : activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || selectedGroup?.name || 'Messages'}</h2>
             <p>{editing ? 'Update your profile, banner, and Mainstream ID.' : activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
               ? 'Discover friends by name, email, or Mainstream ID.'
               : activeView === 'voice' ? 'Talk live with friends while you play.'
                 : activeView === 'calendar' ? 'Plan events together and keep everyone in the loop.'
                 : activeView === 'gaming' ? 'Your crew’s hardware and live gaming stats.'
-                : selectedFriend ? `A little corner just for you and ${selectedFriend.name}.` : 'Connect with a friend to start a conversation.'}</p>
+                : selectedFriend ? `A little corner just for you and ${selectedFriend.name}.` : selectedGroup ? selectedGroup.description || `${selectedGroup.members.length} members · ${selectedGroup.currentRole}` : 'Connect with a friend to start a conversation.'}</p>
           </div>
           <div className="wish-header-actions">
             <div className="wish-notification-wrap" ref={notificationWrapRef}>
@@ -1086,9 +1170,14 @@ export default function ChatApp({ user, onLogout }) {
         ) : (
           <section className="wish-chat-area">
             {selectedFriend?.banner && <div className="wish-conversation-banner" aria-hidden="true" style={{ '--conversation-banner-opacity': conversationBannerVisibility / 100 }}><img src={imageUrl(selectedFriend.banner)} style={bannerImageStyle(selectedFriend)} alt="" /></div>}
-            {selectedFriend ? (
+            {(selectedFriend || selectedGroup) ? (
               <>
-                <div className="wish-conversation-heading"><button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setMessages([]); setError('') }}>←</button><button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={`View ${selectedFriend.name}'s profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button><div><strong>{selectedFriend.name}</strong><span>{onlineIds.has(selectedFriend._id) ? 'Online now' : selectedFriend.wishId || selectedFriend.email}</span></div><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo('friends')}>View friends</button></div>
+                <div className="wish-conversation-heading">
+                  <button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError("") }}>←</button>
+                  {selectedFriend ? <button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={"View " + selectedFriend.name + " profile"} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button> : <span className="wish-group-avatar wish-conversation-avatar">👥</span>}
+                  <div className="wish-conversation-title"><strong>{selectedGroup?.name || selectedFriend?.name}</strong><span>{selectedGroup ? selectedGroup.members.length + " members · " + selectedGroup.currentRole : onlineIds.has(selectedFriend._id) ? "Online now" : selectedFriend.wishId || selectedFriend.email}</span>{selectedGroup?.description && <small>{selectedGroup.description}</small>}</div>
+                  {selectedGroup ? <><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startGroupCall(selectedGroup)}>♩ Group call</button>{selectedGroup.currentRole === "admin" && <button type="button" onClick={() => editGroup(selectedGroup)}>Group details</button>}{selectedGroup.currentRole !== "member" && <button type="button" onClick={() => setManageGroupOpen(true)}>＋ Invite</button>}{selectedGroup.currentRole === "admin" && <button type="button" onClick={() => { const member = selectedGroup.members.find((item) => item.role === "member"); if (member) changeGroupRole(selectedGroup, member, "moderator"); else setNotice("Invite friends before assigning roles.") }}>Roles</button>}</> : <><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo("friends")}>View friends</button></>}
+                </div>
                 <div className="wish-messages" ref={messagesContainerRef} onScroll={handleMessagesScroll} aria-live="polite">
                   {loadingMessages ? <div className="wish-chat-empty"><span>✦</span><p>Opening your conversation…</p></div>
                     : messages.length ? messages.map((item) => {
@@ -1098,7 +1187,7 @@ export default function ChatApp({ user, onLogout }) {
                       const isRemoteGif = isImage && /^https:\/\/(?:media\d*|i)\.giphy\.com\//i.test(item.attachment.url)
                       const isAudio = item.attachment?.mimeType?.startsWith('audio/')
                       return <div className={`wish-message ${mine ? 'mine' : 'theirs'} ${item.type === 'event' ? 'wish-event-message' : ''}`} key={item.id || item._id}>
-                        <span>{mine ? 'You' : selectedFriend.name}</span>
+                        <span>{mine ? 'You' : (item.senderName || (selectedGroup ? selectedGroup.members.find((member) => member.user._id === item.senderId)?.user.name : selectedFriend?.name) || selectedFriend?.name || 'Group member')}</span>
                         {item.type === 'event' ? <article className="wish-chat-event-card"><small>🗓 SHARED EVENT</small><h4>{item.eventTitle}</h4><time>{item.eventStartsAt && new Date(item.eventStartsAt).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time><p>{item.eventDescription || 'No description added.'}</p><small>Created by {item.eventCreatorName}</small></article> : <>
                           {attachmentUrl && (isImage
                             ? <><a className="wish-message-image-link" href={attachmentUrl} target="_blank" rel="noreferrer"><img className={`wish-message-image ${isRemoteGif ? 'wish-message-gif' : ''}`} src={attachmentUrl} alt={item.attachment.name || 'Shared image'} loading="lazy" /></a>{isRemoteGif && <a className="wish-gif-attribution" href="https://giphy.com" target="_blank" rel="noreferrer">GIF via GIPHY</a>}</>
@@ -1109,7 +1198,7 @@ export default function ChatApp({ user, onLogout }) {
                         </>}
                         <time>{new Date(item.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
                       </div>
-                    }) : <div className="wish-chat-empty"><span>🌷</span><h3>Say hello to {selectedFriend.name}</h3><p>Your messages will stay here so you can pick up anytime.</p></div>}
+                    }) : <div className="wish-chat-empty"><span>🌷</span><h3>{selectedGroup ? 'Start the ' + selectedGroup.name + ' conversation' : 'Say hello to ' + selectedFriend?.name}</h3><p>Your messages will stay here so you can pick up anytime.</p></div>}
                 </div>
                 <div className="wish-message-composer-tools">
                   <button type="button" className={emojiPickerOpen ? 'active' : ''} aria-label="Emoji keyboard" aria-expanded={emojiPickerOpen} onClick={() => { setGifPickerOpen(false); setEmojiPickerOpen((open) => !open) }}>😊 <span>Emoji</span></button>
@@ -1132,16 +1221,38 @@ export default function ChatApp({ user, onLogout }) {
                 </section>}
                 {pendingAttachment && <div className="wish-pending-attachment"><span>📎 {pendingAttachment.name}</span><button type="button" aria-label="Remove attachment" onClick={() => setPendingAttachment(null)}>×</button></div>}
                 <form className="wish-message-form" onSubmit={sendMessage}>
-                  <input style={MESSAGE_FONT_STYLES[messageFontStyle] || MESSAGE_FONT_STYLES.default} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={recordingAudio ? 'Recording voice message…' : `Write ${selectedFriend.name} a message…`} maxLength={2000} aria-label="Message" />
+                  <input style={MESSAGE_FONT_STYLES[messageFontStyle] || MESSAGE_FONT_STYLES.default} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={recordingAudio ? 'Recording voice message…' : 'Write ' + (selectedGroup?.name || selectedFriend?.name) + ' a message…'} maxLength={2000} aria-label="Message" />
                   <button type="submit" disabled={(!draft.trim() && !pendingAttachment) || sending || !chatReady}>{sending ? 'Sending…' : 'Send ✨'}</button>
                 </form>
               </>
             ) : (
-              <div className="wish-chat-empty wish-first-chat"><span>💌</span><h2>Your conversations start here</h2><p>Pick a friend from your sidebar to start chatting. Add people from Friends &amp; discovery whenever you’re ready.</p></div>
+              <div className="wish-inbox-view">
+                <div className="wish-inbox-search-row"><input type="search" value={messageSearch} onChange={(event) => setMessageSearch(event.target.value)} placeholder="⌕  Search or start a new chat" aria-label="Search chats" /><button type="button" onClick={() => setCreateGroupOpen(true)} aria-label="Create a group" title="Create group">＋</button></div>
+                <div className="wish-inbox-filter-row" role="tablist" aria-label="Filter chats">{["all", "unread", "favorites", "groups"].map((filter) => <button type="button" role="tab" aria-selected={messageFilter === filter} className={messageFilter === filter ? "active" : ""} key={filter} onClick={() => setMessageFilter(filter)}>{filter === "all" ? "All" : filter === "unread" ? "Unread" : filter === "favorites" ? "Favourites" : "Groups " + groups.length}</button>)}</div>
+                {groupInvitations.length > 0 && <section className="wish-inbox-invites"><strong>Group invitations</strong>{groupInvitations.map((invite) => <article key={invite.groupId}><span>👥</span><div><b>{invite.name}</b><small>Invited by {invite.invitedBy}</small></div><button onClick={() => respondToGroupInvitation(invite.groupId, "accept")}>Join</button><button onClick={() => respondToGroupInvitation(invite.groupId, "decline")}>×</button></article>)}</section>}
+                <div className="wish-inbox-conversations">{visibleGroups.map((group) => <button type="button" className="wish-inbox-conversation" key={group._id} onClick={() => openGroup(group)}><span className="wish-group-avatar">👥</span><span className="wish-inbox-conversation-copy"><strong>{group.name}</strong><small>{group.description || group.members.length + " members"}</small></span>{groupUnread[group._id] > 0 && <i>{groupUnread[group._id]}</i>}</button>)}{visibleMessageFriends.map((friend) => <button type="button" className="wish-inbox-conversation" key={friend._id} onClick={() => openConversation(friend)}><Avatar person={friend} /><span className="wish-inbox-conversation-copy"><strong>{friend.name}</strong><small>{unreadCounts[friend._id] ? unreadCounts[friend._id] + " unread messages" : friend.wishId || "Start a conversation"}</small></span><span className="wish-inbox-presence">{onlineIds.has(friend._id) ? "Online" : ""}</span>{unreadCounts[friend._id] > 0 && <i>{unreadCounts[friend._id]}</i>}</button>)}{visibleGroups.length === 0 && visibleMessageFriends.length === 0 && <div className="wish-inbox-empty"><span>💌</span><h2>Your chats, all in one place</h2><p>Choose a filter, search for someone, or create a group.</p><button type="button" onClick={() => setCreateGroupOpen(true)}>＋ Create a group</button></div>}</div>
+                {typeof Notification !== "undefined" && Notification.permission !== "granted" && <button className="wish-notification-opt-in" onClick={enableMessageNotifications}>🔔 Enable message alerts</button>}
+              </div>
             )}
           </section>
         )}
       </main>
+
+      {createGroupOpen && <div className="wish-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCreateGroupOpen(false) }}><form className="wish-group-create-modal" role="dialog" aria-modal="true" aria-labelledby="wish-create-group-title" onSubmit={createGroup}>
+        <header><div><span className="wish-eyebrow">BRING YOUR CIRCLE TOGETHER</span><h2 id="wish-create-group-title">Create a group</h2></div><button type="button" onClick={() => setCreateGroupOpen(false)} aria-label="Close">×</button></header>
+        <label>Group name<input autoFocus value={groupNameDraft} onChange={(event) => setGroupNameDraft(event.target.value)} placeholder="Weekend plans" maxLength={60} required /></label>
+        <label>Description<textarea value={groupDescriptionDraft} onChange={(event) => setGroupDescriptionDraft(event.target.value)} placeholder="What is this group for?" maxLength={500} rows={3} /></label>
+        <fieldset><legend>Invite friends</legend>{friends.map((friend) => <label key={friend._id} className="wish-group-invite-option"><input type="checkbox" checked={groupInviteIds.includes(friend._id)} onChange={(event) => setGroupInviteIds((ids) => event.target.checked ? [...ids, friend._id] : ids.filter((id) => id !== friend._id))} /><Avatar person={friend} /><span>{friend.name}</span></label>)}{friends.length === 0 && <p>Add friends before creating a group.</p>}</fieldset>
+        <footer><button type="button" onClick={() => setCreateGroupOpen(false)}>Cancel</button><button type="submit" disabled={groupBusy || !groupNameDraft.trim()}>{groupBusy ? "Creating…" : "Create group"}</button></footer>
+      </form></div>}
+      {manageGroupOpen && selectedGroup && <div className="wish-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setManageGroupOpen(false) }}><section className="wish-group-create-modal wish-group-manage-modal" role="dialog" aria-modal="true" aria-labelledby="wish-manage-group-title">
+        <header><div><span className="wish-eyebrow">GROUP MEMBERS</span><h2 id="wish-manage-group-title">{selectedGroup.name}</h2></div><button type="button" onClick={() => setManageGroupOpen(false)} aria-label="Close">×</button></header>
+        <p>{selectedGroup.description || "Invite your friends to this conversation."}</p>
+        <div className="wish-group-member-list">{selectedGroup.members.map((member) => <div className="wish-group-member-row" key={member.user._id}><Avatar person={member.user} /><span><strong>{member.user.name}</strong><small>{member.role}</small></span>{selectedGroup.currentRole === "admin" && member.role !== "admin" && <select aria-label={"Role for " + member.user.name} value={member.role} onChange={(event) => changeGroupRole(selectedGroup, member, event.target.value)}><option value="member">Member</option><option value="moderator">Moderator</option></select>}</div>)}</div>
+        {selectedGroup.currentRole !== "member" && <><label>Invite a friend<select value="" onChange={(event) => { const friend = friends.find((item) => item._id === event.target.value); if (friend) inviteFriendToGroup(selectedGroup, friend) }}><option value="">Choose a friend…</option>{friends.filter((friend) => !selectedGroup.members.some((member) => member.user._id === friend._id)).map((friend) => <option value={friend._id} key={friend._id}>{friend.name}</option>)}</select></label><p className="wish-group-help">Invited friends will see a join request in Messages.</p></>}
+        <footer><button type="button" onClick={() => setManageGroupOpen(false)}>Done</button></footer>
+      </section></div>}
+      {voice.incomingGroupCall && <div className="wish-call-backdrop"><section className="wish-call-dialog" role="dialog" aria-modal="true" aria-label="Incoming group call"><span className="wish-call-orb">♫</span><span className="wish-eyebrow">{voice.incomingGroupCall.groupName}</span><h2>{voice.incomingGroupCall.callerName} started a group call</h2><p>Join the conversation with your group.</p><div><button className="wish-accept-call" onClick={voice.joinGroupCall}>Join call</button><button className="wish-decline-call" onClick={voice.dismissGroupCall}>Not now</button></div></section></div>}
 
       <button className="wish-logout" onClick={onLogout}>Log out</button>
 
