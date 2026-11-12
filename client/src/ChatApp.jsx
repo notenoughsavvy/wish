@@ -610,6 +610,7 @@ export default function ChatApp({ user, onLogout }) {
 
   function openConversation(friend) {
     setEditing(false)
+    wasAtMessageBottomRef.current = true
     setMessages([])
     setLoadingMessages(true)
     setChatReady(false)
