@@ -3794,3 +3794,37 @@ html.native-mainstream-app .wish-app .wish-calendar .wish-cal-theme-button {
   .wish-app .wish-mobile-conversation-back span { color:#20394b !important;font-size:13px;font-weight:800; }
   .wish-app .wish-conversation-heading .wish-chat-back { display:none !important; }
 }
+
+
+/* Mobile chat identity bar: always keep navigation and the friend's avatar visible. */
+.wish-mobile-active-chat-header { display:none; }
+@media (max-width:760px) {
+  .wish-app .wish-header-copy.is-active-chat { flex:1 1 auto; min-width:0; }
+  .wish-app .wish-header-copy.is-active-chat > .wish-eyebrow,
+  .wish-app .wish-header-copy.is-active-chat > h2,
+  .wish-app .wish-header-copy.is-active-chat > p { display:none !important; }
+  .wish-app .wish-mobile-active-chat-header {
+    display:flex !important; align-items:center; width:100%; min-width:0; min-height:54px; gap:9px;
+  }
+  .wish-app .wish-mobile-chat-back-button {
+    display:inline-flex !important; flex:0 0 auto; align-items:center; justify-content:center; gap:5px;
+    min-width:72px; min-height:44px; padding:0 10px; border:1px solid #c8d7e1 !important;
+    border-radius:14px; background:#fff !important; color:#20394b !important;
+    font-size:14px !important; font-weight:800 !important; box-shadow:0 3px 12px rgba(32,57,75,.12);
+  }
+  .wish-app .wish-mobile-chat-back-button span:first-child { font-size:21px; line-height:1; }
+  .wish-app .wish-mobile-chat-back-button span:last-child { font-size:13px; color:#20394b !important; }
+  .wish-app .wish-mobile-chat-avatar {
+    display:grid !important; flex:0 0 44px; width:44px; height:44px; padding:0; place-items:center;
+    overflow:hidden; border:2px solid #fff; border-radius:50%; background:#eaf2f6;
+    box-shadow:0 2px 8px rgba(32,57,75,.16);
+  }
+  .wish-app .wish-mobile-chat-avatar .wish-avatar { width:40px; height:40px; flex-basis:40px; }
+  .wish-app .wish-mobile-chat-identity {
+    display:grid; flex:1 1 auto; min-width:0; gap:2px; text-align:left;
+  }
+  .wish-app .wish-mobile-chat-identity strong { overflow:hidden; color:var(--theme-text,#20394b) !important; font-size:14px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+  .wish-app .wish-mobile-chat-identity small { overflow:hidden; color:var(--theme-muted,#526a7e) !important; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+  .wish-app .wish-mobile-conversation-back,
+  .wish-app .wish-conversation-heading .wish-chat-back { display:none !important; }
+}
