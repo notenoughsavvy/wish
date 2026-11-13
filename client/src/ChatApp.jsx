@@ -1016,8 +1016,12 @@ export default function ChatApp({ user, onLogout }) {
       <main className="wish-main">
         <WallpaperLayer src={activeWallpaper.image} motion={ambientMotion} enabled={backgroundThemesEnabled} />
         <header className="wish-header">
-          <div>
-            {activeView === 'messages' && (selectedFriend || selectedGroup) && <button type="button" className="wish-mobile-conversation-back" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError('') }}>← <span>Back to chats</span></button>}
+          <div className={activeView === 'messages' && (selectedFriend || selectedGroup) ? 'wish-header-copy is-active-chat' : 'wish-header-copy'}>
+            {activeView === 'messages' && (selectedFriend || selectedGroup) && <div className="wish-mobile-active-chat-header">
+              <button type="button" className="wish-mobile-chat-back-button" aria-label="Back to chats" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError('') }}><span aria-hidden="true">←</span><span>Chats</span></button>
+              {selectedFriend ? <button type="button" className="wish-mobile-chat-avatar" aria-label={`Open ${selectedFriend.name} profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button> : <span className="wish-mobile-chat-avatar"><span className="wish-avatar wish-avatar-fallback">{selectedGroup?.name?.charAt(0)?.toUpperCase() || 'G'}</span></span>}
+              <span className="wish-mobile-chat-identity"><strong>{selectedFriend?.name || selectedGroup?.name}</strong><small>{selectedFriend?.wishId || selectedFriend?.mainstreamId || (selectedGroup ? `${selectedGroup.members.length} members` : '')}</small></span>
+            </div>}
             <span className="wish-eyebrow">YOUR PEOPLE, YOUR SPACE</span>
             <h2>{editing ? 'My Profile' : activeView === 'profile' ? (profileUser?.name || 'Friend profile') : activeView === 'friends' ? 'Find your people' : activeView === 'voice' ? 'Voice rooms' : activeView === 'calendar' ? 'Friends calendar' : activeView === 'gaming' ? 'Gaming Analysis' : selectedFriend?.name || selectedGroup?.name || 'Messages'}</h2>
             <p>{editing ? 'Update your profile, banner, and Mainstream ID.' : activeView === 'profile' ? 'A little more about your friend.' : activeView === 'friends'
