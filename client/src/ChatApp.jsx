@@ -194,6 +194,21 @@ export default function ChatApp({ user, onLogout }) {
     return () => { cancelled = true }
   }, [])
   useEffect(() => { groupsRef.current = groups }, [groups])
+  useEffect(() => {
+    if (!selectedFriendId && !selectedGroupId) return undefined
+    const target = selectedFriendId || `group:${selectedGroupId}`
+    const currentState = window.history.state && typeof window.history.state === 'object' ? window.history.state : {}
+    window.history.pushState({ ...currentState, mainstreamChatTarget: target }, '', window.location.href)
+    const handlePhoneBack = () => {
+      setSelectedFriend(null)
+      setSelectedGroupId(null)
+      setMessages([])
+      setError('')
+      setActiveView('messages')
+    }
+    window.addEventListener('popstate', handlePhoneBack)
+    return () => window.removeEventListener('popstate', handlePhoneBack)
+  }, [selectedFriendId, selectedGroupId])
   const showMessageNotification = useCallback(async (title, body) => {
     try {
       if (Capacitor.isNativePlatform()) {
@@ -1018,7 +1033,7 @@ export default function ChatApp({ user, onLogout }) {
         <header className="wish-header">
           <div className={activeView === 'messages' && (selectedFriend || selectedGroup) ? 'wish-header-copy is-active-chat' : 'wish-header-copy'}>
             {activeView === 'messages' && (selectedFriend || selectedGroup) && <div className="wish-mobile-active-chat-header" style={{ display: "flex", alignItems: "center", width: "100%", minWidth: 0, minHeight: 56, gap: 10 }}>
-              <button type="button" className="wish-mobile-chat-back-button" aria-label="Back to chats" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError('') }} style={{ display: "inline-flex", flex: "0 0 auto", alignItems: "center", justifyContent: "center", gap: 6, minWidth: 76, minHeight: 44, padding: "0 12px", border: "1px solid #c8d7e1", borderRadius: 14, background: "#fff", color: "#20394b", fontSize: 14, fontWeight: 800, lineHeight: 1, boxShadow: "0 3px 12px rgba(32,57,75,.12)", position: "relative", zIndex: 5, visibility: "visible", opacity: 1 }}><span aria-hidden="true" style={{ fontSize: 22 }}>←</span><span style={{ color: "#20394b", fontSize: 13 }}>Chats</span></button>
+              <button type="button" className="wish-mobile-chat-back-button" aria-label="Back to chats" onClick={() => { const target = selectedFriendId || (selectedGroupId ? `group:${selectedGroupId}` : ''); if (window.history.state?.mainstreamChatTarget === target) window.history.back(); else { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError(''); setActiveView('messages') } }} style={{ display: "inline-flex", flex: "0 0 auto", alignItems: "center", justifyContent: "center", gap: 6, minWidth: 76, minHeight: 44, padding: "0 12px", border: "1px solid #c8d7e1", borderRadius: 14, background: "#fff", color: "#20394b", fontSize: 14, fontWeight: 800, lineHeight: 1, boxShadow: "0 3px 12px rgba(32,57,75,.12)", position: "relative", zIndex: 5, visibility: "visible", opacity: 1 }}><span aria-hidden="true" style={{ fontSize: 22 }}>←</span><span style={{ color: "#20394b", fontSize: 13 }}>Chats</span></button>
               {selectedFriend ? <button type="button" className="wish-mobile-chat-avatar" aria-label={`Open ${selectedFriend.name} profile`} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button> : <span className="wish-mobile-chat-avatar"><span className="wish-avatar wish-avatar-fallback">{selectedGroup?.name?.charAt(0)?.toUpperCase() || 'G'}</span></span>}
               <span className="wish-mobile-chat-identity"><strong>{selectedFriend?.name || selectedGroup?.name}</strong><small>{selectedFriend?.wishId || selectedFriend?.mainstreamId || (selectedGroup ? `${selectedGroup.members.length} members` : '')}</small></span>
             </div>}
@@ -1218,7 +1233,7 @@ export default function ChatApp({ user, onLogout }) {
             {(selectedFriend || selectedGroup) ? (
               <>
                 <div className="wish-conversation-heading">
-                  <button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError("") }}>← <span className="wish-chat-back-label">Back</span></button>
+                  <button type="button" className="wish-chat-back" aria-label="Back to conversations" onClick={() => { const target = selectedFriendId || (selectedGroupId ? `group:${selectedGroupId}` : ''); if (window.history.state?.mainstreamChatTarget === target) window.history.back(); else { setSelectedFriend(null); setSelectedGroupId(null); setMessages([]); setError(''); setActiveView('messages') } }}>← <span className="wish-chat-back-label">Back</span></button>
                   {selectedFriend ? <button type="button" className="wish-profile-picture-link wish-conversation-avatar" aria-label={"View " + selectedFriend.name + " profile"} onClick={() => openFriendProfile(selectedFriend)}><Avatar person={selectedFriend} /></button> : <span className="wish-group-avatar wish-conversation-avatar">👥</span>}
                   <div className="wish-conversation-title"><strong>{selectedGroup?.name || selectedFriend?.name}</strong><span>{selectedGroup ? selectedGroup.members.length + " members · " + selectedGroup.currentRole : onlineIds.has(selectedFriend._id) ? "Online now" : selectedFriend.wishId || selectedFriend.email}</span>{selectedGroup?.description && <small>{selectedGroup.description}</small>}</div>
                   {selectedGroup ? <><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startGroupCall(selectedGroup)}>♩ Group call</button>{selectedGroup.currentRole === "admin" && <button type="button" onClick={() => editGroup(selectedGroup)}>Group details</button>}{selectedGroup.currentRole !== "member" && <button type="button" onClick={() => setManageGroupOpen(true)}>＋ Invite</button>}{selectedGroup.currentRole === "admin" && <button type="button" onClick={() => setManageGroupOpen(true)}>Members & roles</button>}</> : <><button className="wish-call-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend)}>♩ Voice call</button><button className="wish-listen-button" disabled={!socketConnected || Boolean(voice.callState) || Boolean(voice.room)} onClick={() => voice.startCall(selectedFriend, true)}>Call listen-only</button><button onClick={() => navigateTo("friends")}>View friends</button></>}
