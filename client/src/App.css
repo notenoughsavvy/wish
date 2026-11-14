@@ -3828,3 +3828,17 @@ html.native-mainstream-app .wish-app .wish-calendar .wish-cal-theme-button {
   .wish-app .wish-mobile-conversation-back,
   .wish-app .wish-conversation-heading .wish-chat-back { display:none !important; }
 }
+
+
+/* Keep notification popovers readable in every theme. */
+.wish-notification-popper { background: #fff !important; color: #000 !important; border-color: #d9e1e7 !important; box-shadow: 0 16px 42px rgba(20,35,50,.18) !important; }
+.wish-notification-popper, .wish-notification-popper * { color: #000 !important; }
+.wish-notification-popper > div { background: #fff !important; }
+.wish-notification-popper > button { background: #fff !important; color: #000 !important; }
+.wish-notification-popper > button.unread { background: #f1f5f7 !important; }
+.wish-notification-popper > button:hover { background: #eaf0f4 !important; }
+.wish-notification-popper > p { color: #000 !important; }
+
+/* Keep calendar agenda events scrolling inside the agenda panel. */
+.wish-calendar-agenda { display: flex; flex-direction: column; min-height: 0; }
+.wish-calendar-events-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 4px; }
