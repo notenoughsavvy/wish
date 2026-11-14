@@ -180,3 +180,11 @@ html.native-mainstream-app .wish-app .wish-mobile-chat-avatar .wish-avatar { wid
 html.native-mainstream-app .wish-app .wish-mobile-chat-identity { display:grid !important; flex:1 1 auto !important; min-width:0 !important; gap:2px !important; text-align:left !important; }
 html.native-mainstream-app .wish-app .wish-mobile-chat-identity strong { overflow:hidden !important; color:#20394b !important; font-size:15px !important; font-weight:800 !important; text-overflow:ellipsis !important; white-space:nowrap !important; }
 html.native-mainstream-app .wish-app .wish-mobile-chat-identity small { overflow:hidden !important; color:#526a7e !important; font-size:12px !important; text-overflow:ellipsis !important; white-space:nowrap !important; }
+
+
+@media(max-width:700px) {
+  .wish-app .wish-calendar { overflow: hidden !important; }
+  .wish-app .wish-calendar-layout { flex: 1 1 auto !important; min-height: 0 !important; overflow: hidden !important; }
+  .wish-app .wish-calendar-agenda { display: flex !important; flex: 1 1 0 !important; flex-direction: column !important; min-height: 190px !important; max-height: min(52dvh, 560px) !important; overflow: hidden !important; }
+  .wish-app .wish-calendar-events-scroll { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important; }
+}
