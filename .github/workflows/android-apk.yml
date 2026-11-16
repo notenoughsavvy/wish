@@ -35,6 +35,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       VITE_API_URL: ${{ inputs.api_url || 'https://wish-social-5ceg.onrender.com/api' }}
     steps:
@@ -73,38 +75,18 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Prepare download
-        run: cp client/android/app/build/outputs/apk/debug/app-debug.apk Mainstream-Android.apk
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Mainstream-Android
-          path: Mainstream-Android.apk
-          if-no-files-found: error
-          retention-days: 30
-
-  publish:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Download APK artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: Mainstream-Android
-          path: ${{ runner.temp }}/mainstream-android
-
       - name: Publish Android APK release
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
-          tag="$(gh api repos/notenoughsavvy/wish/releases/latest --jq .tag_name)"
-          [[ "$tag" == mainstream-android-* ]] || { echo "Latest release is not the Android release: $tag"; exit 1; }
-          gh release upload "$tag" "${RUNNER_TEMP}/mainstream-android/Mainstream-Android.apk" \
-            --repo notenoughsavvy/wish \
-            --clobber
+          apk="client/android/app/build/outputs/apk/debug/app-debug.apk"
+          tag="mainstream-android"
+          if gh release view "$tag" --repo notenoughsavvy/wish >/dev/null 2>&1; then
+            gh release upload "$tag" "$apk#Mainstream-Android.apk" --clobber --repo notenoughsavvy/wish
+          else
+            gh release create "$tag" "$apk#Mainstream-Android.apk" \
+              --repo notenoughsavvy/wish \
+              --title "Mainstream for Android" \
+              --notes "Install the latest Mainstream Android app."
+          fi
