@@ -395,8 +395,12 @@ export default function ChatApp({ user, onLogout }) {
       setSocketConnected(false)
       setChatReady(false)
     }
-    const onConnectError = () => {
+    const onConnectError = (connectError) => {
       setSocketConnected(false)
+      if (/authentication required|invalid or expired login session|user not found/i.test(connectError?.message || '')) {
+        onLogout()
+        return
+      }
       setError('Mainstream lost connection and is reconnecting. Your chats will resume automatically.')
     }
     const onFriendsUpdated = () => {
