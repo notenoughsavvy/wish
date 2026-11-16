@@ -68,6 +68,51 @@ router.get('/unread', protect, async (req, res) => {
   }
 })
 
+// Recent conversations power the Messages inbox (latest message first).
+router.get('/inbox', protect, async (req, res) => {
+  try {
+    const userId = req.user._id.toString()
+    const user = await User.findById(userId).select('friends')
+    if (!user) return res.status(404).json({ message: 'Account not found.' })
+    const friendIds = user.friends.map((id) => id.toString())
+    if (!friendIds.length) return res.json({ conversations: [] })
+
+    const chatIds = friendIds.map((friendId) => getConversationId(userId, friendId))
+    const [recentMessages, friends] = await Promise.all([
+      Message.aggregate([
+        { $match: { chatId: { $in: chatIds } } },
+        { $sort: { createdAt: -1 } },
+        { $group: { _id: '$chatId', message: { $first: '$$ROOT' } } },
+        { $sort: { 'message.createdAt': -1 } },
+      ]),
+      User.find({ _id: { $in: friendIds } }).select('name wishId avatar'),
+    ])
+    const friendsById = new Map(friends.map((friend) => [friend._id.toString(), friend]))
+    const conversations = recentMessages.flatMap(({ _id, message }) => {
+      const friendId = _id.split(':').find((id) => id !== userId)
+      const friend = friendsById.get(friendId)
+      if (!friend) return []
+      return [{
+        friendId,
+        friend: { _id: friendId, name: friend.name, wishId: friend.wishId, avatar: friend.avatar },
+        lastMessage: {
+          text: message.text || '',
+          type: message.type || 'text',
+          senderId: message.senderId,
+          attachmentName: message.attachment?.name || '',
+          attachmentMimeType: message.attachment?.mimeType || '',
+          eventTitle: message.eventTitle || '',
+          createdAt: message.createdAt,
+        },
+      }]
+    })
+    return res.json({ conversations })
+  } catch (error) {
+    console.error('Could not load conversation inbox:', error.message)
+    return res.status(500).json({ message: 'Could not load your recent conversations.' })
+  }
+})
+
 router.post('/attachments', protect, (req, res, next) => {
   attachmentUpload.single('file')(req, res, (error) => {
     if (error) return res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ message: error.message || 'Could not upload this attachment.' })

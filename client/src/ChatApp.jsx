@@ -89,6 +89,7 @@ export default function ChatApp({ user, onLogout }) {
   const themeUserKey = user?._id || user?.id || 'default'
   const [profile, setProfile] = useState(user || {})
   const [friends, setFriends] = useState([])
+  const [recentConversations, setRecentConversations] = useState([])
   const [groups, setGroups] = useState([])
   const [groupInvitations, setGroupInvitations] = useState([])
   const [groupUnread, setGroupUnread] = useState({})
@@ -369,6 +370,17 @@ export default function ChatApp({ user, onLogout }) {
     Promise.all([api('/groups'), api('/groups/invitations')]).then(([groupData, inviteData]) => {
       if (!ignore) { setGroups(groupData.groups || []); setGroupInvitations(inviteData.invitations || []) }
     }).catch((loadError) => { if (!ignore) setError(loadError.message) })
+    return () => { ignore = true }
+  }, [api])
+
+  useEffect(() => {
+    let ignore = false
+    api('/messages/inbox').then((data) => {
+      if (!ignore) setRecentConversations(Array.isArray(data.conversations) ? data.conversations : [])
+    }).catch((loadError) => {
+      // Keep friend-based chat entry usable if an older server is still deploying.
+      console.warn('Could not load recent conversations:', loadError.message)
+    })
     return () => { ignore = true }
   }, [api])
 
@@ -962,12 +974,14 @@ export default function ChatApp({ user, onLogout }) {
   const unreadNotifications = notifications.filter((item) => !item.readAt).length
   const unreadNotificationTotal = unreadNotifications + totalUnread
   const unreadMessageFriends = friends.filter((friend) => unreadCounts[friend._id] > 0)
+  const recentConversationByFriend = new Map(recentConversations.map((conversation) => [conversation.friendId, conversation]))
+  const recentFriendOrder = new Map(recentConversations.map((conversation, index) => [conversation.friendId, index]))
   const favoriteIds = new Set(JSON.parse(localStorage.getItem('mainstreamFavorites:' + myId) || '[]'))
   const visibleMessageFriends = friends.filter((friend) => {
     const matchesSearch = !messageSearch || friend.name.toLowerCase().includes(messageSearch.toLowerCase()) || (friend.wishId || '').toLowerCase().includes(messageSearch.toLowerCase())
     const matchesFilter = messageFilter === 'all' || (messageFilter === 'unread' && unreadCounts[friend._id] > 0) || (messageFilter === 'favorites' && favoriteIds.has(friend._id)) || messageFilter === 'groups'
     return matchesSearch && matchesFilter
-  })
+  }).sort((first, second) => (recentFriendOrder.get(first._id) ?? Number.MAX_SAFE_INTEGER) - (recentFriendOrder.get(second._id) ?? Number.MAX_SAFE_INTEGER))
   const visibleGroups = groups.filter((group) => (!messageSearch || group.name.toLowerCase().includes(messageSearch.toLowerCase())) && (messageFilter === 'all' || messageFilter === 'groups' || (messageFilter === 'unread' && groupUnread[group._id] > 0)))
 
   return (
@@ -1292,7 +1306,7 @@ export default function ChatApp({ user, onLogout }) {
                 <div className="wish-inbox-search-row"><input type="search" value={messageSearch} onChange={(event) => setMessageSearch(event.target.value)} placeholder="⌕  Search or start a new chat" aria-label="Search chats" /><button type="button" onClick={() => setCreateGroupOpen(true)} aria-label="Create a group" title="Create group">＋</button></div>
                 <div className="wish-inbox-filter-row" role="tablist" aria-label="Filter chats">{["all", "unread", "favorites", "groups"].map((filter) => <button type="button" role="tab" aria-selected={messageFilter === filter} className={messageFilter === filter ? "active" : ""} key={filter} onClick={() => setMessageFilter(filter)}>{filter === "all" ? "All" : filter === "unread" ? "Unread" : filter === "favorites" ? "Favourites" : "Groups " + groups.length}</button>)}</div>
                 {groupInvitations.length > 0 && <section className="wish-inbox-invites"><strong>Group invitations</strong>{groupInvitations.map((invite) => <article key={invite.groupId}><span>👥</span><div><b>{invite.name}</b><small>Invited by {invite.invitedBy}</small></div><button onClick={() => respondToGroupInvitation(invite.groupId, "accept")}>Join</button><button onClick={() => respondToGroupInvitation(invite.groupId, "decline")}>×</button></article>)}</section>}
-                <div className="wish-inbox-conversations">{visibleGroups.map((group) => <button type="button" className="wish-inbox-conversation" key={group._id} onClick={() => openGroup(group)}><span className="wish-group-avatar">👥</span><span className="wish-inbox-conversation-copy"><strong>{group.name}</strong><small>{group.description || group.members.length + " members"}</small></span>{groupUnread[group._id] > 0 && <i>{groupUnread[group._id]}</i>}</button>)}{visibleMessageFriends.map((friend) => <button type="button" className="wish-inbox-conversation" key={friend._id} onClick={() => openConversation(friend)}><Avatar person={friend} /><span className="wish-inbox-conversation-copy"><strong>{friend.name}</strong><small>{unreadCounts[friend._id] ? unreadCounts[friend._id] + " unread messages" : friend.wishId || "Start a conversation"}</small></span><span className="wish-inbox-presence">{onlineIds.has(friend._id) ? "Online" : ""}</span>{unreadCounts[friend._id] > 0 && <i>{unreadCounts[friend._id]}</i>}</button>)}{visibleGroups.length === 0 && visibleMessageFriends.length === 0 && <div className="wish-inbox-empty"><span>💌</span><h2>Your chats, all in one place</h2><p>Choose a filter, search for someone, or create a group.</p><button type="button" onClick={() => setCreateGroupOpen(true)}>＋ Create a group</button></div>}</div>
+                <div className="wish-inbox-conversations">{visibleGroups.map((group) => <button type="button" className="wish-inbox-conversation" key={group._id} onClick={() => openGroup(group)}><span className="wish-group-avatar">👥</span><span className="wish-inbox-conversation-copy"><strong>{group.name}</strong><small>{group.description || group.members.length + " members"}</small></span>{groupUnread[group._id] > 0 && <i>{groupUnread[group._id]}</i>}</button>)}{visibleMessageFriends.map((friend) => { const preview = recentConversationByFriend.get(friend._id)?.lastMessage; const previewText = preview ? (preview.senderId === myId ? 'You: ' : '') + (preview.text || (preview.attachmentName ? `📎 ${preview.attachmentName}` : preview.eventTitle ? `📅 ${preview.eventTitle}` : preview.attachmentMimeType?.startsWith('audio/') ? '🎤 Voice message' : 'New message')) : unreadCounts[friend._id] ? `${unreadCounts[friend._id]} unread messages` : friend.wishId || 'Start a conversation'; return <button type="button" className="wish-inbox-conversation" key={friend._id} onClick={() => openConversation(friend)}><Avatar person={friend} /><span className="wish-inbox-conversation-copy"><strong>{friend.name}</strong><small>{previewText}</small></span><span className="wish-inbox-presence">{preview ? new Date(preview.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : onlineIds.has(friend._id) ? 'Online' : ''}</span>{unreadCounts[friend._id] > 0 && <i>{unreadCounts[friend._id]}</i>}</button> })}{visibleGroups.length === 0 && visibleMessageFriends.length === 0 && <div className="wish-inbox-empty"><span>💌</span><h2>Your chats, all in one place</h2><p>Choose a filter, search for someone, or create a group.</p><button type="button" onClick={() => setCreateGroupOpen(true)}>＋ Create a group</button></div>}</div>
                 {typeof Notification !== "undefined" && Notification.permission !== "granted" && <button className="wish-notification-opt-in" onClick={enableMessageNotifications}>🔔 Enable message alerts</button>}
               </div>
             )}
